@@ -1,0 +1,43 @@
+{
+  "lat": 28.7041,
+  "lon": 77.1025,
+  "timezone": "Asia/Kolkata",
+  "current": {
+    "dt": 1710000000,
+    "temp": 30.5,
+    "feels_like": 33.1,
+    "uvi": 6.2,
+    "humidity": 42,
+    "pressure": 1008,
+    "visibility": 10000,
+    "wind_speed": 2.8,
+    "wind_deg": 140
+  },
+  "hourly": [
+    {"dt": 1710000000, "temp": 30.5, "feels_like": 33.1, "weather": [{"id":800,"main":"Clear","description":"clear sky"}]},
+    {"dt": 1710003600, "temp": 30.1, "feels_like": 32.8, "weather": [{"id":800,"main":"Clear","description":"clear sky"}]},
+    {"dt": 1710007200, "temp": 29.6, "feels_like": 31.9, "weather": [{"id":801,"main":"Clouds","description":"few clouds"}]},
+    {"dt": 1710010800, "temp": 29.0, "feels_like": 31.0, "weather": [{"id":802,"main":"Clouds","description":"scattered clouds"}]},
+    {"dt": 1710014400, "temp": 28.4, "feels_like": 30.0, "weather": [{"id":803,"main":"Clouds","description":"broken clouds"}]},
+    {"dt": 1710018000, "temp": 27.9, "feels_like": 29.5, "weather": [{"id":803,"main":"Clouds","description":"broken clouds"}]},
+    {"dt": 1710021600, "temp": 27.5, "feels_like": 29.0, "weather": [{"id":804,"main":"Clouds","description":"overcast"}]},
+    {"dt": 1710025200, "temp": 27.2, "feels_like": 28.7, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710028800, "temp": 27.0, "feels_like": 28.4, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710032400, "temp": 26.8, "feels_like": 28.1, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710036000, "temp": 26.7, "feels_like": 27.9, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710039600, "temp": 26.6, "feels_like": 27.7, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710043200, "temp": 26.5, "feels_like": 27.5, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710046800, "temp": 26.4, "feels_like": 27.3, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710050400, "temp": 26.3, "feels_like": 27.1, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710054000, "temp": 26.2, "feels_like": 27.0, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710057600, "temp": 26.1, "feels_like": 26.9, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710061200, "temp": 26.0, "feels_like": 26.7, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710064800, "temp": 25.9, "feels_like": 26.5, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710068400, "temp": 25.8, "feels_like": 26.3, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710072000, "temp": 25.7, "feels_like": 26.1, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710075600, "temp": 25.6, "feels_like": 26.0, "weather": [{"id":500,"main":"Rain","description":"light rain"}]},
+    {"dt": 1710079200, "temp": 25.5, "feels_like": 25.8, "weather": [{"id":500,"main":"Rain","description":"light rain"}]}
+  ],
+  "daily": [],
+  "alerts": []
+}
