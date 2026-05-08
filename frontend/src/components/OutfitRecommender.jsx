@@ -30,10 +30,9 @@ export default function OutfitRecommender({ weather, selectedCity }) {
       return;
     }
 
-    // 🛑 QUOTA PROTECTION
-    const minuteKey = `ai_calls_${new Date().getMinutes()}`;
+    const minuteKey = `ai_outfit_calls_${new Date().getMinutes()}`;
     const minuteCalls = parseInt(localStorage.getItem(minuteKey) || "0");
-    if (minuteCalls >= 3) return; // Silent skip to prioritize insights/chat
+    if (minuteCalls >= 5) return;
 
     setLoading(true);
     try {
@@ -50,7 +49,7 @@ export default function OutfitRecommender({ weather, selectedCity }) {
       `;
 
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${API_KEY}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -61,21 +60,34 @@ export default function OutfitRecommender({ weather, selectedCity }) {
         }
       );
 
-      const data = await response.json();
-      
-      if (!data.candidates || !data.candidates[0] || !data.candidates[0].content || !data.candidates[0].content.parts || !data.candidates[0].content.parts[0]) {
-        throw new Error("Unexpected API response format");
+      if (!response.ok) {
+        const errBody = await response.json().catch(() => ({}));
+        throw new Error(errBody?.error?.message || `API error ${response.status}`);
       }
 
-      const result = JSON.parse(data.candidates[0].content.parts[0].text);
+      const data = await response.json();
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) throw new Error("Empty response from AI");
+
+      let result;
+      try {
+        result = JSON.parse(rawText);
+      } catch {
+        const outfitMatch = rawText.match(/"outfit"\s*:\s*"([^"]+)"/);
+        const tipMatch = rawText.match(/"tip"\s*:\s*"([^"]+)"/);
+        result = {
+          outfit: outfitMatch?.[1] || rawText.slice(0, 120),
+          tip: tipMatch?.[1] || "Stay weather-aware today!",
+        };
+      }
       setRecommendation(result);
       sessionStorage.setItem(cacheKey, JSON.stringify(result));
       
       // Update rate limit tracker
       localStorage.setItem(minuteKey, (minuteCalls + 1).toString());
     } catch (error) {
-      console.error("Outfit AI Error:", error);
-      setError(`AI Error: ${error.message}`);
+      console.error("Outfit AI Error:", error.message || error.toString());
+      setError(`AI Error: ${error.message || "Unknown error"}`);
       // Fallback
       setRecommendation({
         outfit: weather.temperature > 25 ? "Light cotton clothes" : "Comfortable layers",

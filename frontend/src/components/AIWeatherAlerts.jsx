@@ -29,10 +29,9 @@ export default function AIWeatherAlerts({ forecast, selectedCity }) {
       return;
     }
 
-    // 🛑 QUOTA PROTECTION
-    const minuteKey = `ai_calls_${new Date().getMinutes()}`;
+    const minuteKey = `ai_alerts_calls_${new Date().getMinutes()}`;
     const minuteCalls = parseInt(localStorage.getItem(minuteKey) || "0");
-    if (minuteCalls >= 4) return; // Prioritize other AI features
+    if (minuteCalls >= 5) return;
 
     setLoading(true);
     try {
@@ -51,7 +50,7 @@ export default function AIWeatherAlerts({ forecast, selectedCity }) {
       `;
 
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${API_KEY}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -62,15 +61,26 @@ export default function AIWeatherAlerts({ forecast, selectedCity }) {
         }
       );
 
+      if (!response.ok) {
+        const errBody = await response.json().catch(() => ({}));
+        throw new Error(errBody?.error?.message || `API error ${response.status}`);
+      }
+
       const data = await response.json();
-      const result = JSON.parse(data.candidates[0].content.parts[0].text);
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) throw new Error("Empty response from AI");
+
+      let result;
+      try {
+        result = JSON.parse(rawText);
+      } catch {
+        result = [{ severity: "info", title: "Stable Conditions", description: "No major weather alerts detected." }];
+      }
       setAlerts(result);
       sessionStorage.setItem(cacheKey, JSON.stringify(result));
-
-      // Update rate limit tracker
       localStorage.setItem(minuteKey, (minuteCalls + 1).toString());
     } catch (error) {
-      console.error("AI Alert Error:", error);
+      console.error("AI Alert Error:", error.message || error.toString());
       setAlerts([{ severity: "info", title: "Stable Conditions", description: "No major weather alerts for the coming days." }]);
     } finally {
       setLoading(false);

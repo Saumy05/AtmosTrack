@@ -24,7 +24,10 @@ ChartJS.register(
   Filler,
 );
 
-function chartOpts(yLabel) {
+function chartOpts(yLabel, lightMode) {
+  const textColor = lightMode ? "rgba(15, 23, 42, 0.7)" : "#8AAFC8";
+  const gridColor = lightMode ? "rgba(15, 23, 42, 0.06)" : "rgba(100, 160, 230, 0.05)";
+
   return {
     responsive: true,
     maintainAspectRatio: false,
@@ -32,32 +35,32 @@ function chartOpts(yLabel) {
     plugins: {
       legend: {
         labels: {
-          color: "#8AAFC8",
+          color: textColor,
           font: { size: 10, family: "Outfit" },
           boxWidth: 10,
         },
       },
       title: { display: false },
       tooltip: {
-        backgroundColor: "rgba(3,15,29,0.95)",
-        titleColor: "#8AAFC8",
-        bodyColor: "#E8F0FE",
+        backgroundColor: lightMode ? "rgba(255, 255, 255, 0.95)" : "rgba(3,15,29,0.95)",
+        titleColor: lightMode ? "#0f172a" : "#8AAFC8",
+        bodyColor: lightMode ? "#475569" : "#E8F0FE",
         borderColor: "rgba(100,160,230,0.2)",
         borderWidth: 1,
       },
     },
     scales: {
       x: {
-        ticks: { color: "#8AAFC8", font: { size: 9 } },
-        grid: { color: "rgba(100,160,230,0.05)" },
+        ticks: { color: textColor, font: { size: 9 } },
+        grid: { color: gridColor },
       },
       y: {
-        ticks: { color: "#8AAFC8", font: { size: 9 } },
-        grid: { color: "rgba(100,160,230,0.05)" },
+        ticks: { color: textColor, font: { size: 9 } },
+        grid: { color: gridColor },
         title: {
           display: true,
           text: yLabel,
-          color: "#8AAFC8",
+          color: textColor,
           font: { size: 9 },
         },
       },
@@ -65,7 +68,7 @@ function chartOpts(yLabel) {
   };
 }
 
-export default function TrendsPanel({ trends, city, stats }) {
+export default function TrendsPanel({ trends, city, stats, lightMode }) {
   if (!trends?.length) {
     return (
       <div className="section-empty">
@@ -97,7 +100,7 @@ export default function TrendsPanel({ trends, city, stats }) {
         label: "Avg °C",
         data: trends.map((t) => t.avg_temp),
         borderColor: "#FF9933",
-        backgroundColor: "rgba(255,153,51,0.15)",
+        backgroundColor: lightMode ? "rgba(255,153,51,0.25)" : "rgba(255,153,51,0.15)",
         fill: true,
         tension: 0.4,
         borderWidth: 2,
@@ -107,7 +110,7 @@ export default function TrendsPanel({ trends, city, stats }) {
         label: "Min °C",
         data: trends.map((t) => t.min_temp),
         borderColor: "#4F9CFF",
-        backgroundColor: "rgba(79,156,255,0.08)",
+        backgroundColor: lightMode ? "rgba(79,156,255,0.15)" : "rgba(79,156,255,0.08)",
         fill: "-1",
         tension: 0.4,
         borderWidth: 1.5,
@@ -122,7 +125,7 @@ export default function TrendsPanel({ trends, city, stats }) {
       {
         label: "Humidity %",
         data: trends.map((t) => t.avg_humidity),
-        backgroundColor: "rgba(6,182,212,0.7)",
+        backgroundColor: lightMode ? "rgba(6,182,212,0.8)" : "rgba(6,182,212,0.7)",
         borderColor: "#06B6D4",
         borderWidth: 1,
       },
@@ -135,7 +138,7 @@ export default function TrendsPanel({ trends, city, stats }) {
         label: "Pressure hPa",
         data: trends.map((t) => t.avg_pressure),
         borderColor: "#A855F7",
-        backgroundColor: "rgba(168,85,247,0.12)",
+        backgroundColor: lightMode ? "rgba(168,85,247,0.2)" : "rgba(168,85,247,0.12)",
         fill: true,
         tension: 0.4,
         borderWidth: 2,
@@ -150,7 +153,7 @@ export default function TrendsPanel({ trends, city, stats }) {
         label: "Wind m/s",
         data: trends.map((t) => t.avg_wind_speed),
         borderColor: "#22C55E",
-        backgroundColor: "rgba(34,197,94,0.12)",
+        backgroundColor: lightMode ? "rgba(34,197,94,0.2)" : "rgba(34,197,94,0.12)",
         fill: true,
         tension: 0.4,
         borderWidth: 2,
@@ -184,28 +187,29 @@ export default function TrendsPanel({ trends, city, stats }) {
         <div className="chart-card">
           <div className="chart-title">Temperature Trend</div>
           <div className="chart-body" style={{ height: 220 }}>
-            <Line data={tempData} options={chartOpts("°C")} />
+            <Line data={tempData} options={chartOpts("°C", lightMode)} />
           </div>
         </div>
         <div className="chart-card">
           <div className="chart-title">Humidity Trend</div>
           <div className="chart-body" style={{ height: 220 }}>
-            <Bar data={humData} options={chartOpts("%")} />
+            <Bar data={humData} options={chartOpts("%", lightMode)} />
           </div>
         </div>
         <div className="chart-card">
           <div className="chart-title">Pressure Trend</div>
           <div className="chart-body" style={{ height: 220 }}>
-            <Line data={presData} options={chartOpts("hPa")} />
+            <Line data={presData} options={chartOpts("hPa", lightMode)} />
           </div>
         </div>
         <div className="chart-card">
           <div className="chart-title">Wind Speed Trend</div>
           <div className="chart-body" style={{ height: 220 }}>
-            <Line data={windData} options={chartOpts("m/s")} />
+            <Line data={windData} options={chartOpts("m/s", lightMode)} />
           </div>
         </div>
       </div>
+
 
       {/* Daily summary table */}
       <div className="hist-wrap">

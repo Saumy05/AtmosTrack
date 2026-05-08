@@ -20,7 +20,10 @@ export default function AIWeatherInsights({ selectedCity, currentWeather, foreca
   }, [selectedCity, currentWeather]);
 
   const generateInsight = async () => {
-    if (!API_KEY) return;
+    if (!API_KEY) {
+      setError("Gemini API key not configured. Add VITE_GEMINI_API_KEY to your .env file.");
+      return;
+    }
     
     // Check session cache
     const cacheKey = `insight_${selectedCity}_${new Date().getHours()}`;
@@ -30,11 +33,10 @@ export default function AIWeatherInsights({ selectedCity, currentWeather, foreca
       return;
     }
 
-    // 🛑 QUOTA PROTECTION: Don't call if we've already made 2 calls this minute
-    const minuteKey = `ai_calls_${new Date().getMinutes()}`;
+    const minuteKey = `ai_insights_calls_${new Date().getMinutes()}`;
     const minuteCalls = parseInt(localStorage.getItem(minuteKey) || "0");
-    if (minuteCalls >= 2) {
-      setError("AI is resting to stay within free limits. Insights will resume in a moment.");
+    if (minuteCalls >= 5) {
+      setError("AI insights quota reached for this minute. Will resume shortly.");
       return;
     }
     
@@ -58,7 +60,7 @@ export default function AIWeatherInsights({ selectedCity, currentWeather, foreca
       `;
 
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${API_KEY}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -69,7 +71,10 @@ export default function AIWeatherInsights({ selectedCity, currentWeather, foreca
         }
       );
 
-      if (!response.ok) throw new Error("Failed to fetch AI insights");
+      if (!response.ok) {
+        const errBody = await response.json().catch(() => ({}));
+        throw new Error(errBody?.error?.message || `API error ${response.status}`);
+      }
       
       const data = await response.json();
       const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "Weather insights unavailable.";
@@ -79,8 +84,8 @@ export default function AIWeatherInsights({ selectedCity, currentWeather, foreca
       // Update rate limit tracker
       localStorage.setItem(minuteKey, (minuteCalls + 1).toString());
     } catch (err) {
-      console.error("AI Insight Error:", err);
-      setError(`AI Error: ${err.message || "Unable to reach Gemini API. Please check your network or API quota."}`);
+      console.error("AI Insight Error:", err.message || err.toString());
+      setError(`AI Error: ${err.message || "Unable to reach Gemini API. Check your network or API quota."}`);
     } finally {
       setLoading(false);
     }

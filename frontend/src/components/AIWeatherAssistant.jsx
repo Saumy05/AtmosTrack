@@ -3,6 +3,19 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 
+const parseMarkdown = (text) => {
+  if (!text) return "";
+  return text
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.*?)\*/g, "<em>$1</em>")
+    .replace(/^### (.+)$/gm, "<h5 style='margin:4px 0'>$1</h5>")
+    .replace(/^## (.+)$/gm, "<h4 style='margin:4px 0'>$1</h4>")
+    .replace(/^# (.+)$/gm, "<h3 style='margin:4px 0'>$1</h3>")
+    .replace(/^[*-] (.+)$/gm, "<li style='margin-left:16px'>$1</li>")
+    .replace(/\n/g, "<br>");
+};
+
 export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
@@ -31,15 +44,15 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
     }
 
     // 🛑 QUOTA PROTECTION
-    const minuteKey = `ai_calls_${new Date().getMinutes()}`;
+    const minuteKey = `ai_chat_calls_${new Date().getMinutes()}`;
     const minuteCalls = parseInt(localStorage.getItem(minuteKey) || "0");
-    if (minuteCalls >= 4) {
+    if (minuteCalls >= 10) {
       return "AI is busy handling other requests. Please wait about 30 seconds and try again.";
     }
 
     try {
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${API_KEY}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`,
         {
           method: "POST",
           headers: {
@@ -70,7 +83,6 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
 
       const data = await response.json();
       
-      // Update rate limit tracker
       localStorage.setItem(minuteKey, (minuteCalls + 1).toString());
       
       return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response from AI";
@@ -162,7 +174,11 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
                     transition={{ delay: 0.1 }}
                   >
                     <div className="ai-message-content">
-                      <p>{msg.text}</p>
+                      {msg.type === "assistant" ? (
+                        <div dangerouslySetInnerHTML={{ __html: parseMarkdown(msg.text) }} />
+                      ) : (
+                        <p>{msg.text}</p>
+                      )}
                       <span className="ai-timestamp">
                         {msg.timestamp.toLocaleTimeString("en-IN", {
                           hour: "2-digit",

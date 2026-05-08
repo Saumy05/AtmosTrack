@@ -83,7 +83,7 @@ export default function App() {
   const [bottomTab, setBottomTab] = useState("charts");
   const [days, setDays] = useState(7);
   const [lightMode, setLightMode] = useState(
-    localStorage.getItem("theme") === "light"
+    localStorage.getItem("theme") !== "dark"
   );
 
   const {
@@ -96,6 +96,9 @@ export default function App() {
     trackedCities,
     cityStats,
     selectedCity,
+    hourlyData,
+    dailyData,
+    uvi,
     loading,
     panelLoading,
     refreshing,
@@ -153,6 +156,20 @@ export default function App() {
   const isInitialLoading = loading && !selectedCity && !currentWeather;
   const isDashboardLoading = (loading || panelLoading) && !!selectedCity;
 
+  const chartData = useMemo(() => {
+    if (historicalData?.length) return historicalData;
+    const items = forecast?.items ?? (Array.isArray(forecast) ? forecast : []);
+    if (!items.length) return [];
+    return items.map((item) => ({
+      fetched_at: item.datetime,
+      temperature: item.temperature,
+      feels_like: item.feels_like,
+      humidity: item.humidity,
+      pressure: item.pressure,
+      wind_speed: item.wind_speed,
+    }));
+  }, [historicalData, forecast]);
+
   return (
     <div className="app">
       {/* ── Header ──────────────────────────────────────────── */}
@@ -168,9 +185,7 @@ export default function App() {
               <span className="logo-tagline">Atmospheric AI · India</span>
             </div>
           </div>
-
           <CitySearch onSearch={handleSearch} loading={loading || panelLoading} />
-
           <div className="header-right">
             {selectedCity && lastUpdated && !isNaN(new Date(lastUpdated).getTime()) && (
               <span className="season-pill">
@@ -184,7 +199,7 @@ export default function App() {
             {refreshing && (
               <span className="season-pill">Refreshing…</span>
             )}
-            
+
             {/* 🌙 Light Mode Toggle */}
             <button
               className="theme-toggle"
@@ -216,14 +231,14 @@ export default function App() {
             </div>
 
             <div className="sidebar-block">
-               <div className="sidebar-label">Tracked</div>
-               <TrackedCities
-                 cities={trackedCities}
-                 selectedCity={selectedCity}
-                 onSelect={handleSelect}
-                 onRemove={removeCityData}
-               />
-             </div>
+                <div className="sidebar-label">Tracked</div>
+                <TrackedCities
+                  cities={trackedCities}
+                  selectedCity={selectedCity}
+                  onSelect={handleSelect}
+                  onRemove={removeCityData}
+                />
+              </div>
           </div>
         </aside>
 
@@ -329,15 +344,19 @@ export default function App() {
                 {/* 1. Current weather / hero panel */}
                 <OpenWeatherPanel
                   city={selectedCity}
-                  lat={currentWeather?.lat}
-                  lon={currentWeather?.lon}
+                  weather={currentWeather}
+                  hourly={hourlyData}
+                  daily={dailyData}
+                  uvi={uvi}
                   loading={isDashboardLoading}
+                  error={error}
+                  lightMode={lightMode}
                 />
 
                 {/* 2. AQI + Forecast row */}
                 {(aqiData || forecast) && (
                   <div className="two-col-row">
-                    {aqiData && <AQICard aqi={aqiData} />}
+                    {aqiData && <AQICard aqi={aqiData} lightMode={lightMode} />}
                     {forecast && (
                       <div className="forecast-column">
                         <ForecastSection forecast={forecast} />
@@ -354,6 +373,7 @@ export default function App() {
                       historicalData={historicalData}
                       prediction={temperaturePrediction}
                       forecast={forecast}
+                      lightMode={lightMode}
                     />
                   </div>
                 )}
@@ -402,30 +422,46 @@ export default function App() {
                   {bottomTab === "charts" && (
                     <div className="charts-grid">
                       <WeatherChart
-                        data={historicalData}
+                        data={chartData}
                         metric="temperature"
                         title="🌡️ Temperature Timeline"
+                        lightMode={lightMode}
+                        loading={isDashboardLoading}
+                        isForecast={!historicalData?.length}
                       />
                       <WeatherChart
-                        data={historicalData}
+                        data={chartData}
                         metric="humidity"
                         title="💧 Humidity Timeline"
+                        lightMode={lightMode}
+                        loading={isDashboardLoading}
+                        isForecast={!historicalData?.length}
                       />
                       <WeatherChart
-                        data={historicalData}
+                        data={chartData}
                         metric="pressure"
                         title="🌀 Pressure Timeline"
+                        lightMode={lightMode}
+                        loading={isDashboardLoading}
+                        isForecast={!historicalData?.length}
                       />
                       <WeatherChart
-                        data={historicalData}
+                        data={chartData}
                         metric="wind"
                         title="💨 Wind Speed Timeline"
+                        lightMode={lightMode}
+                        loading={isDashboardLoading}
+                        isForecast={!historicalData?.length}
                       />
                     </div>
                   )}
 
                   {bottomTab === "historical" && (
-                    <HistoricalTable data={historicalData} city={selectedCity} />
+                    <HistoricalTable 
+                      data={historicalData} 
+                      city={selectedCity} 
+                      loading={isDashboardLoading}
+                    />
                   )}
 
                   {bottomTab === "trends" && (
@@ -433,6 +469,7 @@ export default function App() {
                       trends={trendsData}
                       city={selectedCity}
                       stats={cityStats}
+                      lightMode={lightMode}
                     />
                   )}
 
@@ -441,6 +478,7 @@ export default function App() {
                       cities={trackedCities}
                       selectedCity={currentWeather}
                       onSelect={handleSelect}
+                      lightMode={lightMode}
                     />
                   )}
                 </div>

@@ -34,7 +34,11 @@ const createGradient = (ctx, color, intensity = 0.4) => {
   return gradient;
 };
 
-function makeOptions(yLabel) {
+function makeOptions(yLabel, lightMode) {
+  const textColor = lightMode ? "rgba(15, 23, 42, 0.7)" : "rgba(255, 255, 255, 0.8)";
+  const tickColor = lightMode ? "rgba(15, 23, 42, 0.5)" : "rgba(255, 255, 255, 0.5)";
+  const gridColor = lightMode ? "rgba(15, 23, 42, 0.06)" : "rgba(255, 255, 255, 0.04)";
+
   return {
     responsive: true,
     maintainAspectRatio: false,
@@ -48,7 +52,7 @@ function makeOptions(yLabel) {
         display: true,
         position: "top",
         labels: {
-          color: "rgba(255, 255, 255, 0.8)",
+          color: textColor,
           font: { 
             size: 12, 
             family: "Outfit",
@@ -64,9 +68,9 @@ function makeOptions(yLabel) {
       },
       tooltip: {
         enabled: true,
-        backgroundColor: "rgba(15, 23, 42, 0.95)",
-        titleColor: "rgba(255, 255, 255, 0.95)",
-        bodyColor: "rgba(255, 255, 255, 0.85)",
+        backgroundColor: lightMode ? "rgba(255, 255, 255, 0.98)" : "rgba(15, 23, 42, 0.95)",
+        titleColor: lightMode ? "#0f172a" : "rgba(255, 255, 255, 0.95)",
+        bodyColor: lightMode ? "#475569" : "rgba(255, 255, 255, 0.85)",
         borderColor: "rgba(255, 153, 51, 0.3)",
         borderWidth: 1,
         padding: 14,
@@ -89,13 +93,13 @@ function makeOptions(yLabel) {
     scales: {
       x: {
         ticks: {
-          color: "rgba(255, 255, 255, 0.5)",
+          color: tickColor,
           maxRotation: 45,
           minRotation: 0,
           font: { size: 10, weight: "500" },
         },
         grid: {
-          color: "rgba(255, 255, 255, 0.04)",
+          color: gridColor,
           drawBorder: false,
           lineWidth: 0.5,
         },
@@ -103,7 +107,7 @@ function makeOptions(yLabel) {
       y: {
         beginAtZero: false,
         ticks: {
-          color: "rgba(255, 255, 255, 0.5)",
+          color: tickColor,
           font: { size: 10, weight: "500" },
           padding: 10,
           callback: function(value) {
@@ -111,14 +115,14 @@ function makeOptions(yLabel) {
           },
         },
         grid: {
-          color: "rgba(255, 255, 255, 0.05)",
+          color: gridColor,
           drawBorder: false,
           lineWidth: 0.5,
         },
         title: {
           display: !!yLabel,
           text: yLabel,
-          color: "rgba(255, 255, 255, 0.6)",
+          color: textColor,
           font: { size: 11, weight: "600" },
           padding: { bottom: 12 },
         },
@@ -220,7 +224,19 @@ const METRIC_DEFS = {
   },
 };
 
-export default function WeatherChart({ data, metric = "temperature", title }) {
+export default function WeatherChart({ data, metric = "temperature", title, lightMode, loading, isForecast = false }) {
+  if (loading) {
+    return (
+      <div className="chart-container loading">
+        {title && <div className="chart-title">{title}</div>}
+        <div className="chart-loading-spinner">
+          <div className="spinner" />
+          <p>Loading timeline...</p>
+        </div>
+      </div>
+    );
+  }
+
   if (!data?.length) {
     return (
       <div className="chart-container">
@@ -233,7 +249,7 @@ export default function WeatherChart({ data, metric = "temperature", title }) {
         <div className="empty-state">
           <div className="empty-icon">📭</div>
           <div className="empty-text">
-            No data yet — search a city to populate this chart.
+            No historical data found for this range. Try a different range or search again to capture a new snapshot.
           </div>
         </div>
       </div>
@@ -261,20 +277,20 @@ export default function WeatherChart({ data, metric = "temperature", title }) {
       {title && (
         <div className="chart-title">
           <span>{title}</span>
-          <span className="chart-metric-badge">Live</span>
+          <span className="chart-metric-badge">{isForecast ? "Forecast" : "Live"}</span>
         </div>
       )}
 
       <div className="chart-body" style={{ height: 280 }}>
         <Line
           data={{ labels, datasets }}
-          options={makeOptions(def.yLabel)}
+          options={makeOptions(def.yLabel, lightMode)}
         />
       </div>
 
       {/* Chart footer indicator */}
       <div className="chart-footer">
-        <span className="chart-indicator">📊 Data Updated</span>
+        <span className="chart-indicator">{isForecast ? "� 5-Day Forecast" : "📊 Historical Data"}</span>
       </div>
     </div>
   );

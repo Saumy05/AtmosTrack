@@ -8,7 +8,7 @@ import {
   fetchAQI,
   fetchForecast,
   fetchPrediction,
-  fetchWeather,
+  fetchCurrentWeather,
   fetchOneCall,
 } from "../services/api";
 
@@ -275,7 +275,7 @@ export function useWeather() {
           return;
         }
 
-        const weatherRes = await fetchWeather(cityInput);
+        const weatherRes = await fetchCurrentWeather(city);
         if (!isActiveRequest(reqId)) return;
 
         const bundle = await buildWeatherBundle(weatherRes.data, days);

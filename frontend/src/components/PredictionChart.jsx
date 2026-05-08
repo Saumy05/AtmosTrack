@@ -64,7 +64,11 @@ function getTrendLabel(predictions) {
   return "Temperature is likely to remain steady";
 }
 
-function makeOptions() {
+function makeOptions(lightMode) {
+  const textColor = lightMode ? "rgba(15, 23, 42, 0.7)" : "#D8E8FF";
+  const tickColor = lightMode ? "rgba(15, 23, 42, 0.5)" : "#96B6D6";
+  const gridColor = lightMode ? "rgba(15, 23, 42, 0.06)" : "rgba(120,180,255,0.06)";
+
   return {
     responsive: true,
     maintainAspectRatio: false,
@@ -73,15 +77,15 @@ function makeOptions() {
     plugins: {
       legend: {
         labels: {
-          color: "#D8E8FF",
+          color: textColor,
           font: { size: 11, family: "Inter" },
           boxWidth: 12,
         },
       },
       tooltip: {
-        backgroundColor: "rgba(8, 16, 28, 0.96)",
-        titleColor: "#F5FAFF",
-        bodyColor: "#D8E8FF",
+        backgroundColor: lightMode ? "rgba(255, 255, 255, 0.98)" : "rgba(8, 16, 28, 0.96)",
+        titleColor: lightMode ? "#0f172a" : "#F5FAFF",
+        bodyColor: lightMode ? "#475569" : "#D8E8FF",
         borderColor: "rgba(120,180,255,0.18)",
         borderWidth: 1,
         padding: 12,
@@ -90,16 +94,16 @@ function makeOptions() {
     },
     scales: {
       x: {
-        ticks: { color: "#96B6D6", font: { size: 10 } },
-        grid: { color: "rgba(120,180,255,0.06)" },
+        ticks: { color: tickColor, font: { size: 10 } },
+        grid: { color: gridColor },
       },
       y: {
-        ticks: { color: "#96B6D6", font: { size: 10 } },
-        grid: { color: "rgba(120,180,255,0.06)" },
+        ticks: { color: tickColor, font: { size: 10 } },
+        grid: { color: gridColor },
         title: {
           display: true,
           text: "°C",
-          color: "#96B6D6",
+          color: tickColor,
           font: { size: 10 },
         },
       },
@@ -112,6 +116,7 @@ export default function PredictionChart({
   historicalData = [],
   prediction,
   forecast,
+  lightMode,
 }) {
   const predictionValues = prediction?.predictions || [];
   const hasHistory = historicalData.length > 0;
@@ -226,7 +231,11 @@ export default function PredictionChart({
       <div className="prediction-interpretation">{trendLabel}</div>
 
       <div className="chart-body prediction-chart-body">
-        <Line data={chartData} options={makeOptions()} />
+        <Line
+          data={chartData}
+          options={makeOptions(lightMode)}
+          style={{ maxHeight: "320px" }}
+        />
       </div>
 
       {comparison.length > 0 && (

@@ -11,7 +11,7 @@ function hourLabel(dt) {
   }
 }
 
-export default function HourlyChart({ hourly = [] }) {
+export default function HourlyChart({ hourly = [], lightMode }) {
   const [mode, setMode] = useState('actual'); // 'actual' or 'feels'
 
   const data = useMemo(() => {
@@ -25,6 +25,9 @@ export default function HourlyChart({ hourly = [] }) {
       };
     });
   }, [hourly]);
+
+  const tickColor = lightMode ? "rgba(15, 23, 42, 0.5)" : "rgba(255, 255, 255, 0.5)";
+  const gridColor = lightMode ? "rgba(15, 23, 42, 0.06)" : "rgba(255, 255, 255, 0.04)";
 
   return (
     <div className="glass-panel hourly-chart-card">
@@ -49,12 +52,17 @@ export default function HourlyChart({ hourly = [] }) {
       <div className="chart-container" style={{ width: '100%', height: 220 }}>
         <ResponsiveContainer>
           <LineChart data={data} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-            <CartesianGrid stroke="rgba(255,255,255,0.04)" />
-            <XAxis dataKey="time" tick={{ fill: 'rgba(255,255,255,0.8)', fontSize: 10 }} />
-            <YAxis tick={{ fill: 'rgba(255,255,255,0.8)', fontSize: 10 }} />
+            <CartesianGrid stroke={gridColor} />
+            <XAxis dataKey="time" tick={{ fill: tickColor, fontSize: 10 }} />
+            <YAxis tick={{ fill: tickColor, fontSize: 10 }} />
             <Tooltip
-              contentStyle={{ background: 'rgba(15, 23, 42, 0.95)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px' }}
-              itemStyle={{ color: '#fff' }}
+              contentStyle={{
+                background: lightMode ? "rgba(255, 255, 255, 0.98)" : "rgba(15, 23, 42, 0.95)",
+                border: lightMode ? "1px solid rgba(30, 41, 59, 0.1)" : "1px solid rgba(255, 255, 255, 0.1)",
+                borderRadius: '12px',
+                color: lightMode ? "#0f172a" : "#fff"
+              }}
+              itemStyle={{ color: lightMode ? "#0f172a" : "#fff" }}
             />
             <Line
               type="monotone"

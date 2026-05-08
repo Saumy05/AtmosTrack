@@ -43,7 +43,6 @@ export async function fetchWeather(queryOrCoords) {
   try {
     let lat;
     let lon;
-
     if (typeof queryOrCoords === "string") {
       const query = queryOrCoords.trim();
       if (!query) throw new Error("City query cannot be empty");
@@ -68,16 +67,13 @@ export async function fetchWeather(queryOrCoords) {
     } else {
       throw new Error("Invalid argument to fetchWeather: expected city string or {lat, lon}");
     }
-
     const res = await axios.get(`${OW_BASE}/data/2.5/weather`, {
       params: { appid: OW_KEY, units: "metric", lat, lon },
     });
-
     const d = res.data;
     if (!d?.main || !Array.isArray(d?.weather) || !d.weather[0]) {
       throw new Error("Invalid API response");
     }
-
     // Structured debug logging for quick visual checks.
     // eslint-disable-next-line no-console
     console.table({
@@ -114,7 +110,6 @@ export async function fetchWeather(queryOrCoords) {
     throw err;
   }
 }
-
 // Fetch city suggestions using OpenWeather Geocoding API.
 export async function fetchSuggestionsOpenWeather(q) {
   if (!OW_KEY) {

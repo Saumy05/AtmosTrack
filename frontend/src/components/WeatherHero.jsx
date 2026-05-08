@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getConditionConfig, formatIST } from "../utils/helpers";
 
-export default function WeatherHero({ data }) {
+export default function WeatherHero({ data, lightMode }) {
   const cfg = getConditionConfig(data.weather_condition);
 
   const [currentTime, setCurrentTime] = useState("");
@@ -56,7 +56,7 @@ export default function WeatherHero({ data }) {
   return (
     <div
       className={`weather-hero advanced-hero ${data.weather_condition.toLowerCase()}`}
-      style={{ background: cfg.gradient }}
+      style={{ background: lightMode ? cfg.lightGradient : cfg.gradient }}
     >
       {/* 🌫 Dynamic animated background layers */}
       <div className={`hero-overlay ${data.weather_condition}`} />

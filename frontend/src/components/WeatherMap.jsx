@@ -102,7 +102,7 @@ function ChangeView({ center, zoom }) {
   return null;
 }
 
-export default function WeatherMap({ cities, selectedCity, onSelect }) {
+export default function WeatherMap({ cities, selectedCity, onSelect, lightMode }) {
   const indiaCenter = [20.5937, 78.9629];
   const defaultZoom = 5;
 
@@ -111,6 +111,10 @@ export default function WeatherMap({ cities, selectedCity, onSelect }) {
     : indiaCenter;
   
   const zoom = selectedCity ? 7 : defaultZoom;
+
+  const tileUrl = lightMode 
+    ? "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+    : "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
 
   return (
     <motion.div
@@ -129,12 +133,12 @@ export default function WeatherMap({ cities, selectedCity, onSelect }) {
         style={{
           height: "550px",
           width: "100%",
-          background: "#0f172a",
+          background: lightMode ? "#f8fafc" : "#0f172a",
         }}
       >
         <TileLayer
           attribution='&copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          url={tileUrl}
         />
         <ChangeView center={center} zoom={zoom} />
         

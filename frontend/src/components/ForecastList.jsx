@@ -9,15 +9,17 @@ function dayName(dt) {
   }
 }
 
-export default function ForecastList({ daily = [] }) {
+export default function ForecastList({ daily = [], lightMode }) {
   const list = (daily || []).slice(0, 7);
 
   const { minAll, maxAll } = useMemo(() => {
     let min = Infinity;
     let max = -Infinity;
     for (const d of list) {
-      if (d.temp?.min < min) min = d.temp.min;
-      if (d.temp?.max > max) max = d.temp.max;
+      const dMin = d.temp?.min ?? d.temp?.temperature ?? 0;
+      const dMax = d.temp?.max ?? d.temp?.temperature ?? 0;
+      if (dMin < min) min = dMin;
+      if (dMax > max) max = dMax;
     }
     if (min === Infinity) min = 0;
     if (max === -Infinity) max = 0;
@@ -27,30 +29,31 @@ export default function ForecastList({ daily = [] }) {
   const range = Math.max(1, maxAll - minAll);
 
   return (
-    <div className="space-y-2">
+    <div className="forecast-list">
       {list.map((d) => {
-        const min = d.temp?.min ?? 0;
-        const max = d.temp?.max ?? 0;
+        const min = d.temp?.min ?? d.temp?.temperature ?? 0;
+        const max = d.temp?.max ?? d.temp?.temperature ?? 0;
         const barStart = ((min - minAll) / range) * 100;
         const barWidth = ((max - min) / range) * 100;
+        
         return (
-          <div key={d.dt} className="flex items-center gap-3">
-            <div className="w-24 text-sm">{dayName(d.dt)}</div>
-            <div className="flex-1">
-              <div className="relative h-3 bg-white/6 rounded-full overflow-hidden">
+          <div key={d.dt} className="forecast-list-item">
+            <div className="forecast-list-day">{dayName(d.dt)}</div>
+            <div className="forecast-list-bar-container">
+              <div className="forecast-list-bar-track">
                 <div
-                  className="absolute left-0 top-0 h-3 bg-white/10"
+                  className="forecast-list-bar-offset"
                   style={{ width: `${barStart}%` }}
                 />
                 <div
-                  className="absolute top-0 h-3 bg-gradient-to-r from-yellow-400 to-red-500"
+                  className="forecast-list-bar-fill"
                   style={{ left: `${barStart}%`, width: `${barWidth}%` }}
                 />
               </div>
             </div>
-            <div className="w-20 text-right text-sm">
-              <span className="text-xs text-gray-300">{Math.round(min)}°</span>
-              <span className="ml-2 font-semibold">{Math.round(max)}°</span>
+            <div className="forecast-list-temps">
+              <span className="forecast-list-min">{Math.round(min)}°</span>
+              <span className="forecast-list-max">{Math.round(max)}°</span>
             </div>
           </div>
         );

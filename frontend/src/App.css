@@ -1,54 +1,122 @@
 /* ═══════════════════════════════════════════════════════════════
-   ATMOSTRACK INDIA  ·  Complete Design System
-   Deep atmospheric dark + Indian Tricolour accents
+  ATMOSTRACK INDIA  ·  Complete Design System
+  Balanced light-first UI with refined dark mode and Indian Tricolour accents
    Fonts: Outfit (body) · Space Grotesk (headings) via index.html
 ═══════════════════════════════════════════════════════════════ */
 
 /* ── 1. Design tokens ───────────────────────────────────────── */
 :root {
-    --bg-0: #020617;
-    --bg-1: #020617;
-    --bg-2: #0f172a;
-    --bg-3: #1e293b;
+  --bg-0: #07111f;
+  --bg-1: #0b1628;
+  --bg-2: #12213a;
+  --bg-3: #1a2c49;
 
-    --glass: rgba(255, 255, 255, 0.02);
-    --glass-2: rgba(255, 255, 255, 0.04);
-    --glass-hover: rgba(255, 255, 255, 0.07);
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-2: rgba(255, 255, 255, 0.07);
+  --glass-hover: rgba(255, 255, 255, 0.11);
 
-    --border: rgba(255, 255, 255, 0.06);
-    --border-2: rgba(255, 255, 255, 0.12);
-    --border-hover: rgba(255, 255, 255, 0.2);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-2: rgba(255, 255, 255, 0.16);
+  --border-hover: rgba(255, 255, 255, 0.24);
 
-    /* Dynamic Theme Variables (Updated via JS) */
-    --primary: #ff9933;
-    --secondary: #ff5500;
-    --accent: #4f9cff;
-    --glow: rgba(255, 153, 51, 0.15);
+  /* Dynamic Theme Variables (Updated via JS) */
+  --primary: #ff9933;
+  --secondary: #ff5500;
+  --accent: #4f9cff;
+  --glow: rgba(245, 158, 11, 0.16);
 
-    /* Text */
-    --text: #f8fafc;
-    --text-2: #94a3b8;
-    --text-3: #64748b;
+  /* Text */
+  --text: #f8fafc;
+  --text-2: #c8d4e3;
+  --text-3: #8ea0b7;
+  --text-on-accent: #ffffff;
 
-    /* Layout */
-    --header-h: 72px;
-    --sidebar-w: 300px;
+  /* Layout */
+  --header-h: 72px;
+  --sidebar-w: 300px;
 
-    /* Radii */
-    --r-xs: 10px;
-    --r-sm: 16px;
-    --r: 24px;
+  /* Adaptive colors that change in light mode */
+  --card-bg: var(--bg-1);
+  --card-border: var(--border);
+  --card-shadow: var(--shadow-sm);
+  --item-hover: var(--glass-hover);
+  --text-primary: var(--text);
+  --text-secondary: var(--text-2);
+  --text-muted: var(--text-3);
+  --header-bg: rgba(7, 17, 31, 0.82);
+  --body-bg: var(--bg-0);
 
-    /* Motion */
-    --ease: cubic-bezier(0.23, 1, 0.32, 1);
-    --dur: 0.3s;
-    
-    /* ✨ NEW: Premium animation tokens */
-    --ease-out: cubic-bezier(0.33, 0.66, 0.66, 1);
-    --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
-    --dur-fast: 0.2s;
-    --dur-normal: 0.4s;
-    --dur-slow: 0.6s;
+  /* Radii */
+  --r-xs: 10px;
+  --r-sm: 16px;
+  --r: 24px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur: 0.3s;
+
+  /* Premium animation tokens */
+  --ease-out: cubic-bezier(0.33, 0.66, 0.66, 1);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --dur-fast: 0.2s;
+  --dur-normal: 0.4s;
+  --dur-slow: 0.6s;
+
+  /* Semantic accents */
+  --saffron: #ff9933;
+  --saffron-dim: rgba(255, 153, 51, 0.08);
+  --saffron-light: rgba(255, 153, 51, 0.15);
+
+  --cyan: #00bcd4;
+  --cyan-dim: rgba(0, 188, 212, 0.08);
+
+  /* Semantic status colors */
+  --color-success: #34d399;
+  --color-success-dim: rgba(52, 211, 153, 0.08);
+  --color-warning: #fbbf24;
+  --color-warning-dim: rgba(251, 191, 36, 0.08);
+  --color-danger: #ef4444;
+  --color-danger-dim: rgba(239, 68, 68, 0.08);
+  --color-info: #4f9cff;
+  --color-info-dim: rgba(79, 156, 255, 0.08);
+
+  /* Shadow elevation system */
+  --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.55);
+ }
+
+:root.light-mode {
+  --bg-0: #ffffff;
+  --bg-1: #f8fafb;
+  --bg-2: #f1f5f8;
+  --bg-3: #e8eef5;
+
+  --glass: rgba(30, 41, 59, 0.04);
+  --glass-2: rgba(30, 41, 59, 0.06);
+  --glass-hover: rgba(30, 41, 59, 0.1);
+
+  --border: rgba(30, 41, 59, 0.12);
+  --border-2: rgba(30, 41, 59, 0.18);
+  --border-hover: rgba(30, 41, 59, 0.25);
+
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #78829d;
+  --text-on-accent: #ffffff;
+
+  /* Adaptive Overrides */
+  --card-bg: #ffffff;
+  --card-border: rgba(30, 41, 59, 0.1);
+  --card-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --item-hover: rgba(30, 41, 59, 0.04);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #78829d;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --body-bg: #ffffff;
 }
 
 /* ── 2. Reset ───────────────────────────────────────────────── */
@@ -67,11 +135,12 @@ html {
 }
 body {
     font-family: "Outfit", system-ui, sans-serif;
-    background: var(--bg-0);
-    color: var(--text);
+    background: var(--body-bg);
+    color: var(--text-primary);
     min-height: 100vh;
     overflow-x: hidden;
     line-height: 1.5;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
 /* Dynamic Ambient Glow */
@@ -83,9 +152,18 @@ body::before {
     z-index: 0;
     background: 
         radial-gradient(circle at 0% 0%, var(--glow) 0%, transparent 40%),
-        radial-gradient(circle at 100% 100%, rgba(79, 156, 255, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(37, 99, 235, 0.08) 0%, transparent 40%),
         radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 1) 0%, var(--bg-0) 100%);
     transition: background 2s var(--ease);
+    opacity: 0.8;
+}
+
+:root.light-mode body::before {
+    background: 
+        radial-gradient(circle at 0% 0%, rgba(255, 153, 51, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(79, 156, 255, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 1) 0%, #f8fafb 100%);
+    opacity: 0.5;
 }
 
 /* ── 3. App shell ───────────────────────────────────────────── */
@@ -97,23 +175,17 @@ body::before {
     z-index: 1;
 }
 
-.app-body {
-    display: flex;
-    flex: 1;
-    max-width: 1700px;
-    margin: 0 auto;
-    width: 100%;
-}
-
 /* ── 4. Header ──────────────────────────────────────────────── */
 .app-header {
     height: var(--header-h);
     position: sticky;
     top: 0;
     z-index: 300;
-    background: rgba(2, 6, 23, 0.8);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
+    background: var(--header-bg);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    transition: all var(--dur) var(--ease);
 }
 .header-inner {
     height: 100%;
@@ -130,7 +202,6 @@ body::before {
     align-items: center;
     gap: 14px;
     flex-shrink: 0;
-    user-select: none;
 }
 
 .logo-icon-wrap {
@@ -171,7 +242,7 @@ body::before {
     font-weight: 800;
     line-height: 1;
     letter-spacing: -1px;
-    color: #fff;
+    color: var(--text);
 }
 .logo-tagline {
     font-size: 0.6rem;
@@ -288,10 +359,37 @@ body::before {
         box-shadow var(--dur) var(--ease);
 }
 .search-input:focus {
-    border-color: rgba(255, 153, 51, 0.45);
+  border-color: rgba(245, 158, 11, 0.45);
     background: var(--glass-hover);
-    box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.08);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.08);
 }
+
+    :root .search-input {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    :root .search-input:focus {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(245, 158, 11, 0.4);
+      box-shadow: var(--shadow-xs);
+    }
+
+    :root.light-mode .search-input {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      color: #0f172a;
+    }
+
+    :root.light-mode .search-input:focus {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(245, 158, 11, 0.3);
+      box-shadow: var(--shadow-xs);
+    }
+
+    :root.light-mode .search-input::placeholder {
+      color: #94a3b8;
+    }
 .search-input:focus + .search-icon {
     color: var(--saffron);
 }
@@ -303,11 +401,23 @@ body::before {
     background: var(--bg-2);
     border: 1px solid var(--border-2);
     border-radius: var(--r-sm);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 12px 40px rgba(7, 17, 31, 0.38);
     z-index: 1000;
     overflow: hidden;
     backdrop-filter: blur(20px);
 }
+
+    :root .search-dropdown {
+      background: #12213a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-lg);
+    }
+
+    :root.light-mode .search-dropdown {
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: var(--shadow-md);
+    }
 .suggestion-item {
     width: 100%;
     display: flex;
@@ -349,19 +459,19 @@ body::before {
     height: 40px;
     padding: 0 20px;
     white-space: nowrap;
-    background: linear-gradient(135deg, #ff9933, #e8670a);
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
     border: none;
     border-radius: var(--r-xs);
     color: #fff;
     font-size: 0.84rem;
     font-weight: 600;
     letter-spacing: 0.3px;
-    box-shadow: 0 0 20px rgba(255, 153, 51, 0.2);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
     transition: all var(--dur) var(--ease);
 }
 .search-btn:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 0 32px rgba(255, 153, 51, 0.45);
+  box-shadow: 0 0 32px rgba(245, 158, 11, 0.38);
 }
 .search-btn:disabled {
     opacity: 0.45;
@@ -382,6 +492,16 @@ body::before {
     top: var(--header-h);
     z-index: 200;
     overflow: hidden;
+}
+
+:root .sidebar {
+  background: #07111f;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+:root.light-mode .sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafb 100%);
+  border-right: 1px solid rgba(15, 23, 42, 0.1);
 }
 .sidebar-scroll-area {
     flex: 1;
@@ -492,6 +612,38 @@ body::before {
     border-color: rgba(255, 153, 51, 0.3);
     color: var(--saffron);
 }
+
+    :root .city-item-btn {
+      color: #cbd5e1;
+    }
+
+    :root .city-item-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+    }
+
+    :root .city-item-btn.active {
+      background: rgba(255, 153, 51, 0.12);
+      border-color: rgba(255, 153, 51, 0.25);
+      color: #ff9933;
+    }
+
+    :root.light-mode .city-item-btn {
+      color: #475569;
+    }
+
+    :root.light-mode .city-item-btn:hover {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.1);
+      color: #0f172a;
+    }
+
+    :root.light-mode .city-item-btn.active {
+      background: rgba(255, 153, 51, 0.12);
+      border-color: rgba(255, 153, 51, 0.25);
+      color: #ea580c;
+    }
 
 .city-icon {
     font-size: 0.95rem;
@@ -641,7 +793,7 @@ body::before {
     backdrop-filter: blur(40px);
     border: 1px solid var(--border);
     border-radius: var(--r);
-    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 40px 100px rgba(7, 17, 31, 0.38);
 }
 
 .welcome-globe {
@@ -662,7 +814,7 @@ body::before {
     font-weight: 800;
     margin-bottom: 20px;
     letter-spacing: -1px;
-    background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+    background: linear-gradient(135deg, var(--text) 0%, var(--primary) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -724,11 +876,23 @@ body::before {
     overflow: hidden;
     background: linear-gradient(135deg, var(--bg-2) 0%, var(--bg-1) 100%);
     border: 1px solid var(--border-2);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    box-shadow: 0 20px 60px rgba(7, 17, 31, 0.42);
     min-height: 380px;
     display: flex;
     align-items: center;
     z-index: 10;
+}
+
+:root .weather-hero {
+  background: linear-gradient(135deg, #111827 0%, #0b1220 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-lg);
+}
+
+:root.light-mode .weather-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: var(--shadow-md);
 }
 .hero-backdrop {
     position: absolute;
@@ -737,6 +901,16 @@ body::before {
     opacity: 0.3;
     pointer-events: none;
 }
+
+    :root .hero-backdrop {
+      background: radial-gradient(circle at 70% 30%, rgba(245, 158, 11, 0.08) 0%, transparent 60%);
+      opacity: 0.4;
+    }
+
+    :root.light-mode .hero-backdrop {
+      background: radial-gradient(circle at 70% 30%, rgba(245, 158, 11, 0.04) 0%, transparent 60%);
+      opacity: 0.3;
+    }
 .hero-glass {
     position: relative;
     z-index: 2;
@@ -864,8 +1038,8 @@ body::before {
     display: flex;
     align-items: center;
     gap: 9px;
-    background: rgba(0, 0, 0, 0.22);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: var(--r-sm);
     padding: 10px 14px;
     backdrop-filter: blur(8px);
@@ -926,6 +1100,30 @@ body::before {
     transform: translateY(-5px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 }
+
+    :root .metric-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-xs);
+    }
+
+    :root .metric-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: var(--shadow-md);
+    }
+
+    :root.light-mode .metric-card {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: var(--shadow-xs);
+    }
+
+    :root.light-mode .metric-card:hover {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(245, 158, 11, 0.2);
+      box-shadow: var(--shadow-md);
+    }
 .metric-icon {
     width: 48px;
     height: 48px;
@@ -968,6 +1166,18 @@ body::before {
     display: flex;
     flex-direction: column;
     gap: 16px;
+}
+
+:root .aqi-card {
+  background: rgba(17, 24, 39, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-xs);
+}
+
+:root.light-mode .aqi-card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-xs);
 }
 .aqi-header {
     display: flex;
@@ -1040,6 +1250,18 @@ body::before {
     flex-direction: column;
     gap: 14px;
 }
+
+:root .forecast-section {
+  background: rgba(17, 24, 39, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-xs);
+}
+
+:root.light-mode .forecast-section {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-xs);
+}
 .section-heading {
     font-size: 0.72rem;
     font-weight: 700;
@@ -1071,6 +1293,28 @@ body::before {
     border-color: var(--border-2);
     transform: translateY(-3px);
 }
+
+    :root .forecast-card {
+      background: rgba(17, 24, 39, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    :root .forecast-card:hover {
+      background: rgba(17, 24, 39, 0.6);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-xs);
+    }
+
+    :root.light-mode .forecast-card {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    :root.light-mode .forecast-card:hover {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(245, 158, 11, 0.2);
+      box-shadow: var(--shadow-xs);
+    }
 
 .fc-day {
     font-size: 0.7rem;
@@ -1139,6 +1383,16 @@ body::before {
     padding: 4px;
     width: fit-content;
 }
+
+    :root .bottom-tabs {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    :root.light-mode .bottom-tabs {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
 .bottom-tab {
     padding: 7px 16px;
     border-radius: var(--r-xs);
@@ -1190,6 +1444,38 @@ body::before {
     color: var(--saffron);
 }
 
+    :root .day-chip {
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+    }
+
+    :root .day-chip:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+    }
+
+    :root .day-chip.active {
+      background: rgba(255, 153, 51, 0.12);
+      border-color: rgba(255, 153, 51, 0.25);
+      color: #ff9933;
+    }
+
+    :root.light-mode .day-chip {
+      border-color: rgba(15, 23, 42, 0.08);
+      color: #78829d;
+    }
+
+    :root.light-mode .day-chip:hover {
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #475569;
+    }
+
+    :root.light-mode .day-chip.active {
+      background: rgba(255, 153, 51, 0.12);
+      border-color: rgba(255, 153, 51, 0.25);
+      color: #ea580c;
+    }
+
 /* ── 21. Charts ─────────────────────────────────────────────── */
 .charts-grid {
     display: grid;
@@ -1207,6 +1493,30 @@ body::before {
 .chart-card:hover {
     border-color: var(--border-2);
 }
+
+    :root .chart-card {
+      background: rgba(17, 24, 39, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-xs);
+    }
+
+    :root .chart-card:hover {
+      background: rgba(17, 24, 39, 0.8);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-sm);
+    }
+
+    :root.light-mode .chart-card {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: var(--shadow-xs);
+    }
+
+    :root.light-mode .chart-card:hover {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(245, 158, 11, 0.15);
+      box-shadow: var(--shadow-sm);
+    }
 .chart-title {
     font-size: 0.72rem;
     font-weight: 700;
@@ -1238,7 +1548,7 @@ body::before {
     border: 1px solid rgba(120, 180, 255, 0.16);
     border-radius: var(--r-sm);
     padding: 18px 20px 16px;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 18px 45px rgba(7, 17, 31, 0.22);
 }
 
 .prediction-card::before {
@@ -1249,6 +1559,28 @@ body::before {
       radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.12), transparent 34%);
     pointer-events: none;
 }
+
+  :root .prediction-card {
+      background: linear-gradient(180deg, #111827 0%, #0b1220 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-sm);
+  }
+
+  :root .prediction-card::before {
+      background: radial-gradient(circle at top right, rgba(255, 153, 51, 0.08), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(79, 156, 255, 0.06), transparent 34%);
+  }
+
+  :root.light-mode .prediction-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.92));
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: var(--shadow-sm);
+  }
+
+  :root.light-mode .prediction-card::before {
+      background: radial-gradient(circle at top right, rgba(255, 153, 51, 0.04), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.04), transparent 34%);
+  }
 
 .prediction-header {
     position: relative;
@@ -1389,6 +1721,18 @@ body::before {
     border-radius: var(--r-sm);
     overflow: hidden;
 }
+
+:root .hist-wrap {
+  background: rgba(17, 24, 39, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-sm);
+}
+
+:root.light-mode .hist-wrap {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-xs);
+}
 .hist-header {
     display: flex;
     align-items: center;
@@ -1427,13 +1771,22 @@ body::before {
     letter-spacing: 1px;
     border-bottom: 1px solid var(--border);
     white-space: nowrap;
-    background: rgba(0, 0, 0, 0.14);
+    background: var(--bg-3);
 }
+
+:root.light-mode .data-table th {
+    background: rgba(30, 41, 59, 0.05);
+}
+
 .data-table td {
     padding: 9px 15px;
-    border-bottom: 1px solid rgba(100, 160, 230, 0.05);
+    border-bottom: 1px solid var(--border);
     color: var(--text);
     white-space: nowrap;
+}
+
+:root.light-mode .data-table td {
+    border-bottom-color: rgba(30, 41, 59, 0.04);
 }
 .data-table tr:last-child td {
     border-bottom: none;
@@ -1496,10 +1849,23 @@ body::before {
     text-align: center;
     transition: all var(--dur) var(--ease);
 }
+
+:root.light-mode .sum-tile {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: var(--shadow-xs);
+}
+
 .sum-tile:hover {
     background: var(--bg-3);
     border-color: var(--border-2);
     transform: translateY(-2px);
+}
+
+:root.light-mode .sum-tile:hover {
+    background: #ffffff;
+    border-color: var(--saffron);
+    box-shadow: var(--shadow-sm);
 }
 .sum-emoji {
     font-size: 1.6rem;
@@ -1624,7 +1990,61 @@ body::before {
     background: var(--text-3);
 }
 
-/* ── 27. Responsive ─────────────────────────────────────────── */
+/* ── 28. Forecast List (Inside Weather Panel) ─────────────── */
+.forecast-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.forecast-list-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.forecast-list-day {
+    width: 90px;
+    font-size: 0.84rem;
+    color: var(--text-2);
+}
+.forecast-list-bar-container {
+    flex: 1;
+}
+.forecast-list-bar-track {
+    height: 6px;
+    background: var(--glass-2);
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+}
+:root.light-mode .forecast-list-bar-track {
+    background: rgba(30, 41, 59, 0.08);
+}
+.forecast-list-bar-offset {
+    height: 100%;
+    background: transparent;
+}
+.forecast-list-bar-fill {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #fcd34d, #ef4444);
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+}
+.forecast-list-temps {
+    width: 70px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    font-size: 0.84rem;
+}
+.forecast-list-min {
+    color: var(--text-3);
+}
+.forecast-list-max {
+    font-weight: 700;
+    color: var(--text);
+}
 @media (max-width: 1200px) {
     .two-col-row {
         grid-template-columns: 1fr;
@@ -1791,6 +2211,20 @@ body::before {
   backdrop-filter: blur(20px);
 }
 
+:root .insights-card,
+:root .outfit-card {
+  background: rgba(17, 24, 39, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-sm);
+}
+
+:root.light-mode .insights-card,
+:root.light-mode .outfit-card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-xs);
+}
+
 .insights-card h3,
 .outfit-card h3 {
   font-size: 0.9rem;
@@ -1825,6 +2259,18 @@ body::before {
   margin-bottom: 8px;
   border-radius: 10px;
 }
+
+  :root .alert-item {
+    background: rgba(239, 68, 68, 0.1);
+    border-left-color: #ef4444;
+    color: #fca5a5;
+  }
+
+  :root.light-mode .alert-item {
+    background: rgba(220, 38, 38, 0.06);
+    border-left-color: #dc2626;
+    color: #7f1d1d;
+  }
 
 /* 🌊 SMOOTH SCROLL */
 .forecast-strip {
@@ -3426,100 +3872,873 @@ input:focus-visible {
 }
 
 /* ═════════════════════════════════════════════════════════════════
-   ✨ LIGHT MODE THEME SYSTEM
+   ✨ SEPARATE LIGHT MODE SYSTEM
 ═══════════════════════════════════════════════════════════════ */
 
 :root.light-mode {
-  --bg-0: #ffffff;
-  --bg-1: #f5f7fa;
-  --bg-2: #eef1f6;
-  --bg-3: #e4e9f0;
-
-  --glass: rgba(0, 0, 0, 0.03);
-  --glass-2: rgba(0, 0, 0, 0.06);
-  --glass-hover: rgba(0, 0, 0, 0.1);
-
-  --border: rgba(0, 0, 0, 0.1);
-  --border-2: rgba(0, 0, 0, 0.15);
-  --border-hover: rgba(0, 0, 0, 0.2);
-
-  --text: #1a2a3a;
-  --text-2: #546a7b;
-  --text-3: #8a9aaa;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --body-bg: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: rgba(15, 23, 42, 0.1);
+  --card-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+  --item-hover: rgba(15, 23, 42, 0.04);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #78829d;
 }
 
+:root.light-mode .app-header {
+  background: var(--header-bg);
+  border-bottom-color: var(--card-border);
+}
+
+:root.light-mode .logo-name { color: var(--text-primary); }
+:root.light-mode .logo-tagline { color: var(--text-muted); }
+
+:root.light-mode .sidebar {
+  background: var(--bg-1);
+  border-right-color: var(--card-border);
+}
+
+:root.light-mode .city-item-btn {
+  color: var(--text-secondary);
+}
+
+:root.light-mode .city-item-btn:hover {
+  background: var(--item-hover);
+  color: var(--text-primary);
+}
+
+:root.light-mode .city-item-btn.active {
+  background: rgba(255, 153, 51, 0.1);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+:root.light-mode .glass-panel,
+:root.light-mode .chart-card,
+:root.light-mode .metric-card,
+:root.light-mode .aqi-card,
+:root.light-mode .forecast-section,
+:root.light-mode .prediction-card,
+:root.light-mode .hist-wrap {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: var(--card-shadow);
+  color: var(--text-primary);
+}
+
+:root.light-mode .card-title,
+:root.light-mode .chart-title,
+:root.light-mode .section-heading,
+:root.light-mode .metric-label,
+:root.light-mode .aqi-title {
+  color: var(--text-muted);
+}
+
+:root.light-mode .metric-value,
+:root.light-mode .aqi-value,
+:root.light-mode .temp-val,
+:root.light-mode .fc-high {
+  color: var(--text-primary);
+}
+
+:root.light-mode .chart-empty {
+  color: var(--text-muted);
+}
+
+:root.light-mode .bottom-tabs {
+  background: var(--bg-2);
+  border-color: var(--card-border);
+}
+
+:root.light-mode .bottom-tab {
+  color: var(--text-muted);
+}
+
+:root.light-mode .bottom-tab.active {
+  background: var(--card-bg);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+:root.light-mode .ai-modal {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+}
+
+:root.light-mode .ai-header {
+  border-bottom-color: var(--card-border);
+}
+
+:root.light-mode .ai-message.assistant .ai-message-content {
+  background: var(--bg-2);
+  color: var(--text-primary);
+}
+
+:root.light-mode .ai-input {
+  background: var(--bg-1);
+  border-color: var(--card-border);
+  color: var(--text-primary);
+}
+
+/* Fix for search dropdown */
+:root.light-mode .search-dropdown {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: var(--shadow-lg);
+}
+
+:root.light-mode .suggestion-item:hover {
+  background: var(--item-hover);
+}
+
+:root.light-mode .suggestion-name { color: var(--text-primary); }
+:root.light-mode .suggestion-meta { color: var(--text-muted); }
+
+
+/* Background gradient with subtle accent glows */
 :root.light-mode body {
-  background: linear-gradient(135deg, #ffffff 0%, #f5f7fa 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafb 100%);
 }
 
 :root.light-mode body::before {
   background: 
-    radial-gradient(circle at 0% 0%, rgba(255, 153, 51, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 100% 100%, rgba(79, 156, 255, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 1) 0%, #f5f7fa 100%);
+    radial-gradient(circle at 0% 0%, rgba(255, 153, 51, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(79, 156, 255, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 1) 0%, #f8fafb 100%);
+  opacity: 0.5;
 }
+/* (duplicate light-mode body background removed) */
 
+/* 🔺 HEADER */
 :root.light-mode .app-header {
-  background: rgba(255, 255, 255, 0.9);
-  border-bottom-color: rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.1);
+  box-shadow: 0 2px 12px rgba(30, 41, 59, 0.06);
 }
 
+:root.light-mode .logo-name {
+  color: #0f172a;
+}
+
+:root.light-mode .logo-tagline {
+  color: #78829d;
+}
+
+/* 🔍 SEARCH */
 :root.light-mode .search-input {
-  background: rgba(0, 0, 0, 0.04);
-  color: #1a2a3a;
-  border-color: rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.8);
+  color: #0f172a;
+  border: 1px solid rgba(30, 41, 59, 0.12);
+  box-shadow: 0 2px 6px rgba(30, 41, 59, 0.04);
 }
 
 :root.light-mode .search-input::placeholder {
-  color: #8a9aaa;
+  color: #94a3b8;
 }
 
-:root.light-mode .advanced-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9)) !important;
-  border-color: rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+:root.light-mode .search-input:focus {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 153, 51, 0.35);
+  box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.1), 0 4px 12px rgba(30, 41, 59, 0.08);
 }
 
-:root.light-mode .advanced-card:hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.95)) !important;
-  border-color: rgba(255, 153, 51, 0.3) !important;
-  box-shadow: 0 8px 24px rgba(255, 153, 51, 0.15), 0 0 20px rgba(0, 0, 0, 0.1);
+:root.light-mode .search-dropdown {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(30, 41, 59, 0.12);
+  box-shadow: 0 12px 40px rgba(30, 41, 59, 0.15);
 }
 
-:root.light-mode .metric-card {
-  color: #1a2a3a;
+:root.light-mode .suggestion-item:hover {
+  background: rgba(30, 41, 59, 0.06);
 }
 
-:root.light-mode .metric-label {
-  color: rgba(0, 0, 0, 0.6);
+/* 📍 SIDEBAR */
+:root.light-mode .sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafb 100%);
+  border-right: 1px solid rgba(30, 41, 59, 0.1);
 }
 
-:root.light-mode .metric-value {
-  color: #1a2a3a;
+:root.light-mode .sidebar-block {
+  border-bottom: 1px solid rgba(30, 41, 59, 0.08);
 }
 
-:root.light-mode .advanced-hero {
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+:root.light-mode .sidebar-label {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+/* City items styling */
+:root.light-mode .city-item-btn {
+  color: #475569;
+  border-color: transparent;
+  transition: all var(--dur) var(--ease);
+}
+
+:root.light-mode .city-item-btn:hover {
+  background: rgba(255, 153, 51, 0.08);
+  border-color: rgba(255, 153, 51, 0.2);
+  color: #0f172a;
+}
+
+:root.light-mode .city-item-btn.active {
+  background: rgba(255, 153, 51, 0.15);
+  border-color: rgba(255, 153, 51, 0.35);
+  color: #ea580c;
+}
+
+:root.light-mode .city-item-state {
+  color: #94a3b8;
+}
+
+/* City card variant (used by the sidebar "cards" list) */
+:root.light-mode .city-item-card {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(30, 41, 59, 0.12);
+}
+
+:root.light-mode .city-item-card:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(30, 41, 59, 0.18);
+}
+
+:root.light-mode .city-card-icon {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+:root.light-mode .city-card-name {
+  color: var(--text);
+}
+
+:root.light-mode .city-card-state {
+  color: var(--text-2);
+}
+
+/* Tracked cities */
+:root.light-mode .tracked-city {
+  color: #475569;
+  transition: all var(--dur) var(--ease);
+}
+
+:root.light-mode .tracked-city:hover {
+  background: rgba(30, 41, 59, 0.06);
+  border-color: rgba(30, 41, 59, 0.15);
+}
+
+:root.light-mode .tracked-city.active {
+  background: rgba(79, 156, 255, 0.12);
+  border-color: rgba(79, 156, 255, 0.3);
+}
+
+:root.light-mode .tracked-city-name {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+:root.light-mode .tracked-city-meta {
+  color: #94a3b8;
+}
+
+/* 🎨 WELCOME SCREEN */
+:root.light-mode .welcome-screen {
+  background: radial-gradient(circle at center, rgba(255, 153, 51, 0.04) 0%, transparent 70%);
+}
+
+:root.light-mode .welcome-inner {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.98));
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  box-shadow: 0 24px 60px rgba(30, 41, 59, 0.12);
+  backdrop-filter: blur(20px);
+}
+
+:root.light-mode .welcome-inner h2 {
+  background: linear-gradient(135deg, #0f172a 0%, #ea580c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+:root.light-mode .welcome-inner p {
+  color: #475569;
+}
+
+:root.light-mode .welcome-hint {
+  color: #94a3b8;
+  border-top: 1px solid rgba(30, 41, 59, 0.08);
+}
+
+/* ☀️ Light mode: UV card readability */
+:root.light-mode .uv-badge {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+
+:root.light-mode .uv-status {
+  color: var(--text);
+}
+
+:root.light-mode .uv-message {
+  color: var(--text-2);
+}
+
+:root.light-mode .forecast-badge {
+  background: rgba(255, 153, 51, 0.12);
+  color: #ea580c;
+  border-color: rgba(255, 153, 51, 0.4);
+}
+
+/* 🌤️ HERO SECTION */
+:root.light-mode .weather-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafb 100%);
+  border: 1px solid rgba(30, 41, 59, 0.12);
+  box-shadow: 0 12px 40px rgba(30, 41, 59, 0.12);
+  position: relative;
+}
+
+:root.light-mode .weather-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.04), transparent);
+  border-radius: var(--r);
+  pointer-events: none;
 }
 
 :root.light-mode .hero-city-name {
-  color: #1a2a3a;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  color: #0f172a;
+  text-shadow: none;
+}
+
+:root.light-mode .hero-country {
+  color: #94a3b8;
 }
 
 :root.light-mode .hero-temperature {
-  color: #1a2a3a;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  color: #0f172a;
+  text-shadow: none;
 }
 
-:root.light-mode .chart-container {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
-  border-color: rgba(0, 0, 0, 0.08);
+:root.light-mode .hero-feels {
+  color: #475569;
 }
 
-:root.light-mode .sidebar {
-  background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
-  border-right-color: rgba(0, 0, 0, 0.08);
+:root.light-mode .hero-desc {
+  color: #ea580c;
+}
+
+:root.light-mode .hero-sun-card {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(30, 41, 59, 0.12);
+  backdrop-filter: blur(10px);
+  transition: all var(--dur-normal) var(--ease-in-out);
+}
+
+:root.light-mode .hero-sun-card:hover {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 153, 51, 0.25);
+  box-shadow: 0 8px 20px rgba(255, 153, 51, 0.12);
+  transform: translateY(-4px);
+}
+
+:root.light-mode .sun-label {
+  color: #78829d;
+}
+
+:root.light-mode .sun-time {
+  color: #0f172a;
+}
+
+:root.light-mode .hero-coords {
+  color: #94a3b8;
+}
+
+/* 📊 METRICS CARDS */
+:root.light-mode .metric-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95));
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.06);
+  backdrop-filter: blur(10px);
+  transition: all var(--dur-normal) var(--ease-in-out);
+}
+
+:root.light-mode .metric-card:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(248, 250, 252, 0.98));
+  border-color: rgba(255, 153, 51, 0.25);
+  box-shadow: 0 12px 32px rgba(255, 153, 51, 0.15), 0 4px 12px rgba(30, 41, 59, 0.08);
+  transform: translateY(-6px);
+}
+
+:root.light-mode .metric-card:hover::after {
+  opacity: 1;
+  background: radial-gradient(circle, rgba(255, 153, 51, 0.08), transparent);
+}
+
+:root.light-mode .metric-label {
+  color: #78829d;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+:root.light-mode .metric-value {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+:root.light-mode .metric-icon {
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.12), rgba(255, 153, 51, 0.06));
+  border: 1px solid rgba(255, 153, 51, 0.18);
+  color: #ea580c;
+}
+
+/* 🎯 AQI CARD */
+:root.light-mode .aqi-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95));
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+:root.light-mode .aqi-title {
+  color: #78829d;
+  font-weight: 700;
+}
+
+:root.light-mode .aqi-info {
+  color: #475569;
+  line-height: 1.6;
+}
+
+:root.light-mode .pollutant-bar {
+  background: rgba(30, 41, 59, 0.1);
+}
+
+:root.light-mode .pollutant-label {
+  color: #78829d;
+}
+
+:root.light-mode .pollutant-value {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* 📅 FORECAST CARDS */
+:root.light-mode .forecast-section {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95));
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+:root.light-mode .section-heading {
+  color: #78829d;
+  font-weight: 700;
+}
+
+:root.light-mode .forecast-card {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  transition: all var(--dur) var(--ease);
+}
+
+:root.light-mode .forecast-card:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 153, 51, 0.25);
+  box-shadow: 0 8px 24px rgba(255, 153, 51, 0.12);
+  transform: translateY(-4px);
+}
+
+:root.light-mode .forecast-card.active {
+  background: rgba(255, 153, 51, 0.12);
+  border-color: rgba(255, 153, 51, 0.35);
+  box-shadow: 0 8px 24px rgba(255, 153, 51, 0.15);
+}
+
+:root.light-mode .fc-day {
+  color: #78829d;
+  font-weight: 700;
+}
+
+:root.light-mode .fc-date-sub {
+  color: #94a3b8;
+}
+
+:root.light-mode .fc-cond {
+  color: #475569;
+}
+
+:root.light-mode .fc-high {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+:root.light-mode .fc-low {
+  color: #94a3b8;
+}
+
+/* 💹 CHART CARDS */
+:root.light-mode .chart-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95));
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.06);
+  backdrop-filter: blur(10px);
+  transition: all var(--dur) var(--ease);
+}
+
+:root.light-mode .chart-card:hover {
+  border-color: rgba(255, 153, 51, 0.25);
+  box-shadow: 0 12px 32px rgba(255, 153, 51, 0.12);
+}
+
+:root.light-mode .chart-title {
+  color: #78829d;
+  font-weight: 700;
+}
+
+:root.light-mode .chart-empty {
+  color: #94a3b8;
+}
+
+/* 🔮 PREDICTION CARD */
+:root.light-mode .prediction-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.94));
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  box-shadow: 0 12px 40px rgba(30, 41, 59, 0.1);
+}
+
+:root.light-mode .prediction-card::before {
+  background: radial-gradient(circle at top right, rgba(255, 153, 51, 0.08), transparent 36%),
+    radial-gradient(circle at bottom left, rgba(79, 156, 255, 0.06), transparent 34%);
+}
+
+:root.light-mode .prediction-header {
+  color: #0f172a;
+}
+
+:root.light-mode .prediction-badge {
+  background: rgba(255, 153, 51, 0.12);
+  border: 1px solid rgba(255, 153, 51, 0.25);
+  color: #ea580c;
+}
+
+:root.light-mode .prediction-interpretation {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+:root.light-mode .prediction-subtitle {
+  color: #78829d;
+}
+
+/* 📋 HISTORICAL TABLE */
+:root.light-mode .hist-wrap {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95));
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.06);
+  overflow: hidden;
+}
+
+:root.light-mode .hist-header {
+  background: rgba(30, 41, 59, 0.03);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.08);
+}
+
+:root.light-mode .hist-title {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+:root.light-mode .hist-count {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  color: #78829d;
+}
+
+:root.light-mode .data-table th {
+  color: #78829d;
+  background: rgba(30, 41, 59, 0.04);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.1);
+}
+
+:root.light-mode .data-table td {
+  color: #475569;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.06);
+}
+
+:root.light-mode .data-table tr:hover td {
+  background: rgba(255, 153, 51, 0.06);
+}
+
+:root.light-mode .temp-val {
+  color: #ea580c;
+  font-weight: 700;
+}
+
+:root.light-mode .page-btn {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  color: #475569;
+}
+
+:root.light-mode .page-btn:hover:not(:disabled) {
+  background: rgba(255, 153, 51, 0.08);
+  border-color: rgba(255, 153, 51, 0.25);
+  color: #ea580c;
+}
+
+/* 📈 TRENDS SECTION */
+:root.light-mode .sum-tile {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95));
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  transition: all var(--dur) var(--ease);
+}
+
+:root.light-mode .sum-tile:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(248, 250, 252, 0.98));
+  border-color: rgba(255, 153, 51, 0.25);
+  box-shadow: 0 8px 20px rgba(255, 153, 51, 0.12);
+  transform: translateY(-3px);
+}
+
+:root.light-mode .sum-val {
+  color: #ea580c;
+  font-weight: 800;
+}
+
+:root.light-mode .sum-lbl {
+  color: #78829d;
+}
+
+/* 🏷️ REGION TABS */
+:root.light-mode .region-tab {
+  background: transparent;
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  color: #78829d;
+  transition: all var(--dur) var(--ease);
+}
+
+:root.light-mode .region-tab:hover {
+  border-color: rgba(30, 41, 59, 0.2);
+  color: #475569;
+  background: rgba(30, 41, 59, 0.04);
+}
+
+:root.light-mode .region-tab.active {
+  background: rgba(255, 153, 51, 0.15);
+  border-color: rgba(255, 153, 51, 0.35);
+  color: #ea580c;
+}
+
+/* 🎛️ CITY FILTER */
+:root.light-mode .city-filter {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  color: #0f172a;
+}
+
+:root.light-mode .city-filter::placeholder {
+  color: #94a3b8;
+}
+
+:root.light-mode .city-filter:focus {
+  border-color: rgba(255, 153, 51, 0.3);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.08);
+}
+
+/* 🎯 BOTTOM CONTROLS */
+:root.light-mode .bottom-tabs {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+}
+
+:root.light-mode .bottom-tab {
+  color: #78829d;
+  transition: all var(--dur) var(--ease);
+}
+
+:root.light-mode .bottom-tab:hover {
+  color: #475569;
+  background: rgba(255, 153, 51, 0.06);
+}
+
+:root.light-mode .bottom-tab.active {
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.12), rgba(255, 153, 51, 0.06));
+  color: #ea580c;
+  box-shadow: 0 2px 8px rgba(255, 153, 51, 0.12);
+}
+
+:root.light-mode .days-label {
+  color: #78829d;
+  font-weight: 600;
+}
+
+:root.light-mode .day-chip {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  color: #78829d;
+  transition: all var(--dur) var(--ease);
+}
+
+:root.light-mode .day-chip:hover {
+  background: rgba(255, 153, 51, 0.08);
+  border-color: rgba(255, 153, 51, 0.25);
+  color: #ea580c;
+}
+
+:root.light-mode .day-chip.active {
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.15), rgba(255, 153, 51, 0.08));
+  border-color: rgba(255, 153, 51, 0.35);
+  color: #ea580c;
+  box-shadow: 0 4px 12px rgba(255, 153, 51, 0.12);
+}
+
+/* 🌈 AI COMPONENTS */
+:root.light-mode .ai-modal {
+  background: #ffffff;
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  box-shadow: 0 20px 60px rgba(30, 41, 59, 0.2);
+}
+
+:root.light-mode .ai-header {
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.08), rgba(79, 156, 255, 0.04));
+  border-bottom: 1px solid rgba(30, 41, 59, 0.08);
+}
+
+:root.light-mode .ai-title {
+  color: #0f172a;
+}
+
+:root.light-mode .ai-messages {
+  background: #ffffff;
+}
+
+:root.light-mode .ai-message.assistant .ai-message-content {
+  background: rgba(30, 41, 59, 0.06);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  color: #0f172a;
+}
+
+:root.light-mode .ai-input {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  color: #0f172a;
+}
+
+:root.light-mode .ai-input::placeholder {
+  color: #94a3b8;
+}
+
+:root.light-mode .ai-input:focus {
+  border-color: rgba(255, 153, 51, 0.3);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.08);
+}
+
+/* 🗺️ MAP COMPONENTS */
+:root.light-mode .map-legend {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  box-shadow: 0 8px 24px rgba(30, 41, 59, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+:root.light-mode .legend-item {
+  background: rgba(30, 41, 59, 0.06);
+  color: #475569;
+  transition: all var(--dur) var(--ease);
+}
+
+:root.light-mode .legend-item:hover {
+  background: rgba(255, 153, 51, 0.12);
+  color: #ea580c;
+  transform: translateX(4px);
+}
+
+:root.light-mode .glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  box-shadow: 0 8px 24px rgba(30, 41, 59, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+:root.light-mode .glass-panel:hover {
+  border-color: rgba(255, 153, 51, 0.25);
+  box-shadow: 0 12px 32px rgba(255, 153, 51, 0.12);
+}
+
+/* 🎪 ERROR BANNER */
+:root.light-mode .error-banner {
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #dc2626;
+}
+
+/* 🎯 THEME TOGGLE */
+:root.light-mode .theme-toggle {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  color: #0f172a;
+}
+
+:root.light-mode .theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 153, 51, 0.25);
+  box-shadow: 0 4px 12px rgba(255, 153, 51, 0.12);
+}
+
+/* 🎙️ INSIGHTS & OUTFIT CARDS */
+:root.light-mode .insights-card,
+:root.light-mode .outfit-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.94));
+  border: 1px solid rgba(30, 41, 59, 0.1);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+:root.light-mode .insights-card h3,
+:root.light-mode .outfit-card h3 {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+:root.light-mode .insights-card ul,
+:root.light-mode .outfit-card ul {
+  color: #475569;
+}
+
+:root.light-mode .outfit-main {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+:root.light-mode .outfit-advice {
+  color: #78829d;
+}
+
+/* 🎯 ALERTS CARD */
+:root.light-mode .alerts-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.94));
+}
+
+:root.light-mode .alert-item {
+  background: rgba(239, 68, 68, 0.08);
+  border-left: 4px solid #dc2626;
+  color: #7f1d1d;
+}
+
+/* Skeleton loaders */
+:root.light-mode .skeleton-wrap {
+  background: transparent;
+}
+
+:root.light-mode .skeleton-hero,
+:root.light-mode .skeleton-card,
+:root.light-mode .skeleton-chart {
+  background: linear-gradient(90deg, #f1f5f8 0%, #ffffff 50%, #f1f5f8 100%);
+  background-size: 200% 100%;
+  animation: skeleton-load 1.5s infinite;
 }
 
 /* ═════════════════════════════════════════════════════════════════
@@ -3547,7 +4766,7 @@ input:focus-visible {
   background: var(--glass-hover);
   border-color: var(--border-2);
   transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(255, 153, 51, 0.2);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.18);
 }
 
 .theme-toggle:active {
@@ -3566,7 +4785,7 @@ input:focus-visible {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ff9933, #e8670a);
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
   border: none;
   color: white;
   font-size: 1.8rem;
@@ -3574,13 +4793,13 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(255, 153, 51, 0.4);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.34);
   z-index: 10001; /* Above almost everything */
   transition: all var(--dur-normal) var(--ease-in-out);
 }
 
 .ai-fab:hover {
-  box-shadow: 0 12px 36px rgba(255, 153, 51, 0.6);
+  box-shadow: 0 12px 36px rgba(245, 158, 11, 0.5);
   transform: scale(1.1);
 }
 
@@ -3620,14 +4839,36 @@ input:focus-visible {
   border: 1px solid var(--border);
 }
 
+:root .ai-modal {
+  background: #0b1220;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-xl);
+}
+
+:root.light-mode .ai-modal {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: var(--shadow-lg);
+}
+
 .ai-header {
   padding: 16px 20px;
-  background: linear-gradient(135deg, rgba(255, 153, 51, 0.15), rgba(255, 153, 51, 0.05));
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(37, 99, 235, 0.05));
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
+
+  :root .ai-header {
+    background: linear-gradient(135deg, rgba(255, 153, 51, 0.08), rgba(79, 156, 255, 0.04));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  :root.light-mode .ai-header {
+    background: linear-gradient(135deg, rgba(255, 153, 51, 0.04), rgba(37, 99, 235, 0.02));
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  }
 
 .ai-title {
   font-size: 1rem;
@@ -3677,12 +4918,12 @@ input:focus-visible {
 }
 
 .ai-messages::-webkit-scrollbar-thumb {
-  background: rgba(255, 153, 51, 0.3);
+  background: rgba(245, 158, 11, 0.3);
   border-radius: 3px;
 }
 
 .ai-messages::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 153, 51, 0.5);
+  background: rgba(245, 158, 11, 0.5);
 }
 
 .ai-message {
@@ -3706,7 +4947,7 @@ input:focus-visible {
 }
 
 .ai-message.user .ai-message-content {
-  background: linear-gradient(135deg, #ff9933, #e8670a);
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
   color: white;
   border-radius: 12px 4px 12px 12px;
 }
@@ -3746,7 +4987,7 @@ input:focus-visible {
 .ai-typing span {
   width: 8px;
   height: 8px;
-  background: rgba(255, 153, 51, 0.7);
+  background: rgba(245, 158, 11, 0.72);
   border-radius: 50%;
   animation: typing 1.4s infinite;
 }
@@ -3793,9 +5034,9 @@ input:focus-visible {
 }
 
 .ai-input:focus {
-  border-color: rgba(255, 153, 51, 0.3);
+  border-color: rgba(245, 158, 11, 0.3);
   background: var(--glass-hover);
-  box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.08);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.08);
 }
 
 .ai-input::placeholder {
@@ -3806,7 +5047,7 @@ input:focus-visible {
   width: 40px;
   height: 40px;
   padding: 0;
-  background: linear-gradient(135deg, #ff9933, #e8670a);
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
   border: none;
   border-radius: 10px;
   color: white;
@@ -3821,7 +5062,7 @@ input:focus-visible {
 
 .ai-send:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(255, 153, 51, 0.3);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.26);
 }
 
 .ai-send:disabled {
@@ -3853,8 +5094,8 @@ input:focus-visible {
 }
 
 .ai-prompt:hover {
-  background: rgba(255, 153, 51, 0.1);
-  border-color: rgba(255, 153, 51, 0.3);
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.3);
   color: var(--primary);
 }
 
@@ -3879,6 +5120,18 @@ input:focus-visible {
   backdrop-filter: blur(10px);
 }
 
+  :root .map-legend {
+    background: rgba(17, 24, 39, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-sm);
+  }
+
+  :root.light-mode .map-legend {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: var(--shadow-xs);
+  }
+
 .legend-item {
   display: flex;
   align-items: center;
@@ -3897,6 +5150,26 @@ input:focus-visible {
   color: var(--primary);
   transform: translateX(4px);
 }
+
+  :root .legend-item {
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+  }
+
+  :root .legend-item:hover {
+    background: rgba(255, 153, 51, 0.12);
+    color: #ff9933;
+  }
+
+  :root.light-mode .legend-item {
+    background: rgba(15, 23, 42, 0.06);
+    color: #475569;
+  }
+
+  :root.light-mode .legend-item:hover {
+    background: rgba(245, 158, 11, 0.1);
+    color: #ea580c;
+  }
 
 .legend-icon {
   font-size: 1.2rem;
@@ -4012,6 +5285,28 @@ input:focus-visible {
     transform: translateY(-2px);
 }
 
+:root .glass-panel {
+  background: rgba(17, 24, 39, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-md);
+}
+
+:root .glass-panel:hover {
+  border-color: rgba(245, 158, 11, 0.25);
+  box-shadow: var(--shadow-lg);
+}
+
+:root.light-mode .glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: var(--shadow-sm);
+}
+
+:root.light-mode .glass-panel:hover {
+  border-color: rgba(245, 158, 11, 0.2);
+  box-shadow: var(--shadow-md);
+}
+
 .ai-insights-row-container {
     padding: 0 28px;
     margin-bottom: 32px;
@@ -4044,6 +5339,30 @@ input:focus-visible {
     pointer-events: none;
 }
 
+    :root .ai-insights-card {
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.6), rgba(11, 18, 32, 0.5));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--r-sm);
+      box-shadow: var(--shadow-sm);
+    }
+
+    :root .ai-insights-card::after {
+      background: radial-gradient(circle at center, rgba(255, 153, 51, 0.08) 0%, transparent 70%);
+      opacity: 0.15;
+    }
+
+    :root.light-mode .ai-insights-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.8));
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: var(--r-sm);
+      box-shadow: var(--shadow-xs);
+    }
+
+    :root.light-mode .ai-insights-card::after {
+      background: radial-gradient(circle at center, rgba(245, 158, 11, 0.04) 0%, transparent 70%);
+      opacity: 0.1;
+    }
+
 .insights-header {
     display: flex;
     justify-content: space-between;
@@ -4059,7 +5378,7 @@ input:focus-visible {
     font-family: "Space Grotesk", sans-serif;
     font-size: 1.1rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--text-primary);
     margin: 0 !important;
 }
 .insights-icon-sparkle {
@@ -4335,16 +5654,16 @@ input:focus-visible {
     color: #fff;
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
-.uv-green { background: #10b981; }
-.uv-yellow { background: #f59e0b; }
-.uv-orange { background: #f97316; }
-.uv-red { background: #ef4444; }
-.uv-purple { background: #8b5cf6; }
+.uv-low { background: #10b981; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
+.uv-mod { background: #f59e0b; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
+.uv-high { background: #f97316; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3); }
+.uv-extreme { background: #ef4444; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3); }
+.uv-gray { background: #94a3b8; }
 
 .uv-status {
     font-size: 1.1rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--text-primary);
     margin-bottom: 8px;
 }
 .uv-message {
@@ -4376,8 +5695,26 @@ input:focus-visible {
     color: #fff;
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
-.chart-container {
-    margin-top: 10px;
+.chart-loading-spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    gap: 12px;
+    color: var(--text-3);
+    font-size: 0.84rem;
+}
+.chart-loading-spinner .spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--glass-2);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }
 /* ── 26. Advanced Weather Map ──────────────────────────────── */
 .weather-map-container {
@@ -4868,3 +6205,581 @@ input:focus-visible {
     0%, 80%, 100% { transform: scale(0); }
     40% { transform: scale(1.0); }
 }
+/* ── 29. Separate Light Mode Refinements (Comprehensive) ────── */
+:root.light-mode {
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #78829d;
+}
+
+:root.light-mode .logo-name,
+:root.light-mode .sidebar-label,
+:root.light-mode .card-title,
+:root.light-mode .chart-title,
+:root.light-mode .forecast-title,
+:root.light-mode .prediction-interpretation,
+:root.light-mode .aqi-title,
+:root.light-mode .pollutant-name,
+:root.light-mode .outfit-text,
+:root.light-mode .insights-title-group h3,
+:root.light-mode .welcome-screen h2 {
+  color: var(--text-primary);
+}
+
+:root.light-mode .logo-tagline,
+:root.light-mode .prediction-subtitle,
+:root.light-mode .aqi-subtitle,
+:root.light-mode .pollutant-unit,
+:root.light-mode .insight-text,
+:root.light-mode .tip-text,
+:root.light-mode .welcome-screen p,
+:root.light-mode .live-clock span {
+  color: var(--text-secondary);
+}
+
+:root.light-mode .glass-panel,
+:root.light-mode .chart-card,
+:root.light-mode .sidebar-block,
+:root.light-mode .sum-tile,
+:root.light-mode .advanced-aqi,
+:root.light-mode .forecast-container,
+:root.light-mode .prediction-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+:root.light-mode .bottom-tab {
+  color: var(--text-secondary);
+}
+
+:root.light-mode .bottom-tab.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+:root.light-mode .day-chip {
+  background: rgba(15, 23, 42, 0.04);
+  color: var(--text-secondary);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+:root.light-mode .day-chip.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+:root.light-mode .season-pill {
+  background: rgba(15, 23, 42, 0.03);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: var(--text-secondary);
+}
+
+:root.light-mode .india-badge {
+  background: rgba(15, 23, 42, 0.03);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: var(--text-secondary);
+}
+
+:root.light-mode .hero-glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+:root.light-mode .hero-city-name,
+:root.light-mode .hero-temperature,
+:root.light-mode .hero-degree,
+:root.light-mode .hero-time {
+  color: #0f172a;
+}
+
+:root.light-mode .hero-country,
+:root.light-mode .hero-feels,
+:root.light-mode .hero-desc,
+:root.light-mode .time-label,
+:root.light-mode .sun-label,
+:root.light-mode .sun-time,
+:root.light-mode .hero-coords {
+  color: #475569;
+}
+
+/* ── Final Sidebar & UI Refinements ────────────────────────── */
+:root.light-mode .city-card-name,
+:root.light-mode .tracked-city-name {
+  color: var(--text-primary);
+}
+
+:root.light-mode .city-item-card,
+:root.light-mode .tracked-city-card {
+  background: rgba(15, 23, 42, 0.03);
+  border-color: rgba(15, 23, 42, 0.06);
+}
+
+:root.light-mode .city-item-card:hover,
+:root.light-mode .tracked-city-card:hover {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:root.light-mode .city-item-card.active,
+:root.light-mode .tracked-city-card.active {
+  background: rgba(255, 153, 51, 0.08);
+  border-color: var(--primary);
+}
+
+:root.light-mode .search-input {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: var(--text-primary);
+}
+
+:root.light-mode .search-btn {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+:root.light-mode .fc-day,
+:root.light-mode .fc-high,
+:root.light-mode .fc-cond {
+  color: var(--text-primary);
+}
+
+:root.light-mode .fc-date-sub,
+:root.light-mode .fc-low,
+:root.light-mode .fc-label {
+  color: var(--text-secondary);
+}
+
+:root.light-mode .advanced-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+:root.light-mode .advanced-card.active {
+  background: rgba(255, 153, 51, 0.05);
+  border-color: var(--primary);
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   ✨ FINAL LIGHT MODE FIXES — invisible text & transparent surfaces
+═══════════════════════════════════════════════════════════════ */
+
+/* Section / forecast / chart headings hardcoded as #fff or rgba(255,255,255,*) */
+:root.light-mode .section-title,
+:root.light-mode .forecast-title,
+:root.light-mode .aqi-title,
+:root.light-mode .pollutant-title,
+:root.light-mode .chart-title {
+  color: #0f172a !important;
+}
+
+:root.light-mode .aqi-subtitle,
+:root.light-mode .pollutant-unit,
+:root.light-mode .chart-legend,
+:root.light-mode .empty-text,
+:root.light-mode .metric-description,
+:root.light-mode .level-text,
+:root.light-mode .aqi-footer,
+:root.light-mode .fc-pop-text,
+:root.light-mode .fc-label,
+:root.light-mode .fc-divider,
+:root.light-mode .pollutant-label,
+:root.light-mode .fc-day,
+:root.light-mode .fc-cond,
+:root.light-mode .fc-date-sub,
+:root.light-mode .pollutant-name {
+  color: #475569 !important;
+}
+
+:root.light-mode .fc-high,
+:root.light-mode .pollutant-value {
+  color: #0f172a !important;
+}
+
+:root.light-mode .aqi-advice {
+  color: #334155 !important;
+}
+
+/* AI alerts — restore visibility on white backgrounds */
+:root.light-mode .ai-alert-item {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+:root.light-mode .ai-alert-item.high { background: rgba(239, 68, 68, 0.08) !important; }
+:root.light-mode .ai-alert-item.medium { background: rgba(255, 153, 51, 0.08) !important; }
+:root.light-mode .ai-alert-item.low { background: rgba(255, 204, 0, 0.08) !important; }
+:root.light-mode .ai-alert-item.info { background: rgba(79, 156, 255, 0.08) !important; }
+:root.light-mode .alert-title { color: #0f172a !important; }
+:root.light-mode .alert-desc { color: #475569 !important; }
+:root.light-mode .alerts-header h4 { color: #475569 !important; }
+
+/* Forecast strip cards & dividers */
+:root.light-mode .forecast-card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.03), rgba(15, 23, 42, 0.01)) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+:root.light-mode .forecast-card:hover {
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.06), rgba(15, 23, 42, 0.02)) !important;
+  border-color: rgba(255, 153, 51, 0.3) !important;
+}
+:root.light-mode .fc-divider { background: rgba(15, 23, 42, 0.1) !important; }
+:root.light-mode .fc-pop-bar { background: rgba(15, 23, 42, 0.08) !important; }
+
+/* Hero auxiliary cards */
+:root.light-mode .hero-time-card {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+}
+:root.light-mode .hero-time-card:hover {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+
+/* Advanced AQI / chart container surfaces */
+:root.light-mode .advanced-aqi,
+:root.light-mode .chart-container {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.94)) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+}
+:root.light-mode .aqi-header { border-bottom-color: rgba(15, 23, 42, 0.08) !important; }
+:root.light-mode .pollutant-section { border-top-color: rgba(15, 23, 42, 0.08) !important; }
+:root.light-mode .pollutant-item { border-bottom-color: rgba(15, 23, 42, 0.05) !important; }
+:root.light-mode .aqi-level {
+  background: rgba(15, 23, 42, 0.04) !important;
+}
+:root.light-mode .aqi-level:hover {
+  background: rgba(15, 23, 42, 0.08) !important;
+}
+:root.light-mode .aqi-footer {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border: 1px solid rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Generic glass panels & insights / outfit cards */
+:root.light-mode .ai-insights-card {
+  background: linear-gradient(135deg, #ffffff, #f8fafc) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+:root.light-mode .outfit-card.premium-card {
+  background: linear-gradient(145deg, #ffffff, #f8fafc) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+:root.light-mode .glass-panel {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+}
+
+:root.light-mode .insight-text { color: #475569 !important; }
+:root.light-mode .insight-metric { color: #64748b !important; }
+:root.light-mode .insight-placeholder,
+:root.light-mode .insight-error,
+:root.light-mode .alert-skeleton,
+:root.light-mode .loading-shimmer { color: #64748b !important; }
+:root.light-mode .tip-text { color: #475569 !important; }
+:root.light-mode .outfit-text { color: #0f172a !important; }
+:root.light-mode .insights-title-group h3,
+:root.light-mode .card-header h3 { color: #0f172a !important; }
+
+/* Sidebar / city grid */
+:root.light-mode .city-card-name { color: #0f172a !important; }
+:root.light-mode .city-card-state { color: #64748b !important; }
+:root.light-mode .city-search-box {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+}
+:root.light-mode .city-filter { color: #0f172a !important; }
+:root.light-mode .search-icon-inline { color: #94a3b8 !important; }
+
+/* UV / chart toggles */
+:root.light-mode .uv-status { color: #0f172a !important; }
+:root.light-mode .uv-message,
+:root.light-mode .uv-subtitle { color: #475569 !important; }
+:root.light-mode .toggle-btn { color: #64748b !important; }
+:root.light-mode .toggle-btn.active { color: #ffffff !important; }
+:root.light-mode .chart-toggles {
+  background: rgba(15, 23, 42, 0.05) !important;
+}
+:root.light-mode .chart-loading-spinner { color: #64748b !important; }
+
+/* Map markers / popups remain on dark popup surfaces — leave untouched */
+
+/* Header live clock */
+:root.light-mode .live-clock {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+}
+:root.light-mode .live-clock .clock-icon { color: var(--primary) !important; }
+
+/* Sidebar background uses --bg-0 which is #ffffff in light mode (fine);
+   ensure the hardcoded :root .sidebar dark override does not bleed through */
+:root.light-mode .sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafb 100%) !important;
+  border-right: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Body base */
+:root.light-mode body {
+  color: #0f172a;
+}
+
+/* Scrollbar tracks visible on white */
+:root.light-mode .forecast-strip::-webkit-scrollbar-track,
+:root.light-mode .city-items-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+/* Skeleton on light mode */
+:root.light-mode .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.05),
+    rgba(15, 23, 42, 0.1),
+    rgba(15, 23, 42, 0.05)
+  );
+  background-size: 1000px 100%;
+}
+
+/* Forecast list bar track */
+:root.light-mode .forecast-list-bar-track {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+/* Welcome screen tricolor border tweak (already styled) */
+:root.light-mode .welcome-screen h2 { color: #0f172a; }
+
+/* Bottom section toolbar text */
+:root.light-mode .days-label { color: #64748b; }
+
+/* Generic fallback: any element with no explicit color inside a light card
+   defaults to dark text instead of inherited white */
+<<<<<<< /Users/saumy/Downloads/AtmosTrack-main/frontend/src/App.css
+:root.light-mode .dashboard,
+:root.light-mode .main-content {
+  color: #0f172a;
+}
+
+=======
+:root.light-mode .app,
+:root.light-mode .app-body,
+:root.light-mode .dashboard,
+:root.light-mode .main-content,
+:root.light-mode .sidebar,
+:root.light-mode .app-header {
+  color: #0f172a;
+}
+
+/* ── Catch-all for remaining hardcoded white text in light mode ── */
+:root.light-mode .chart-indicator { color: #64748b !important; }
+:root.light-mode .chart-empty-badge { color: #94a3b8 !important; background: rgba(15,23,42,0.05) !important; }
+:root.light-mode .chart-metric-badge { color: #ea580c !important; }
+:root.light-mode .chart-footer { border-top-color: rgba(15,23,42,0.08) !important; }
+
+/* Prediction comparison cards (small grid) */
+:root.light-mode .prediction-comparison-card {
+  background: rgba(15, 23, 42, 0.03) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+:root.light-mode .prediction-comparison-title,
+:root.light-mode .prediction-comparison-day { color: #475569 !important; }
+:root.light-mode .prediction-comparison-values { color: #64748b !important; }
+
+/* Hover state for metric card label was forced to rgba(255,255,255,0.8) */
+:root.light-mode .metric-card:hover .metric-label { color: #475569 !important; }
+
+/* Metric card hover background was rgba(255,255,255,0.06) — invisible on white */
+:root.light-mode .metric-card:hover {
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.06), rgba(255, 153, 51, 0.02)) !important;
+  border-color: rgba(255, 153, 51, 0.3) !important;
+  box-shadow: 0 12px 32px rgba(255, 153, 51, 0.12) !important;
+}
+
+/* Forecast strip scrollbar track on light bg */
+:root.light-mode .forecast-strip::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Section empty / trends / historical wrappers */
+:root.light-mode .section-empty,
+:root.light-mode .section-empty p,
+:root.light-mode .section-empty strong { color: #475569 !important; }
+:root.light-mode .section-empty-icon { opacity: 0.4; }
+
+/* Trend charts grid container ensures children show on light surface */
+:root.light-mode .trend-charts-grid .chart-card {
+  background: linear-gradient(135deg, #ffffff, #f8fafc) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+}
+:root.light-mode .trends-summary .sum-tile {
+  background: linear-gradient(135deg, #ffffff, #f8fafc) !important;
+}
+
+/* Historical table */
+:root.light-mode .hist-wrap {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+}
+:root.light-mode .data-table th {
+  background: rgba(15, 23, 42, 0.04) !important;
+  color: #475569 !important;
+  border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+}
+:root.light-mode .data-table td {
+  color: #334155 !important;
+  border-bottom-color: rgba(15, 23, 42, 0.05) !important;
+}
+:root.light-mode .hist-title { color: #0f172a !important; }
+:root.light-mode .hist-count { color: #64748b !important; background: rgba(15,23,42,0.04) !important; border-color: rgba(15,23,42,0.08) !important; }
+
+/* Pagination */
+:root.light-mode .page-btn {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  color: #334155 !important;
+}
+:root.light-mode .page-btn:hover:not(:disabled) {
+  background: rgba(255, 153, 51, 0.1) !important;
+  border-color: rgba(255, 153, 51, 0.3) !important;
+  color: #ea580c !important;
+}
+:root.light-mode .page-info { color: #475569 !important; }
+
+/* Tracked cities list */
+:root.light-mode .tracked-city,
+:root.light-mode .tracked-city-card {
+  color: #334155 !important;
+  background: rgba(15, 23, 42, 0.03) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+:root.light-mode .tracked-city:hover,
+:root.light-mode .tracked-city-card:hover {
+  background: rgba(255, 153, 51, 0.06) !important;
+  border-color: rgba(255, 153, 51, 0.25) !important;
+}
+
+/* AI assistant modal & message bubbles */
+:root.light-mode .ai-modal { background: #ffffff !important; }
+:root.light-mode .ai-messages { background: #ffffff !important; }
+:root.light-mode .ai-message.assistant .ai-message-content {
+  background: rgba(15, 23, 42, 0.05) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+:root.light-mode .ai-input {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+}
+:root.light-mode .ai-title { color: #0f172a !important; }
+
+/* Error banner light mode contrast */
+:root.light-mode .error-banner {
+  background: rgba(239, 68, 68, 0.08) !important;
+  border: 1px solid rgba(239, 68, 68, 0.25) !important;
+  color: #b91c1c !important;
+}
+
+/* Welcome screen */
+:root.light-mode .welcome-inner h2 {
+  background: linear-gradient(135deg, #0f172a 0%, #ea580c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:root.light-mode .welcome-inner p { color: #475569 !important; }
+:root.light-mode .welcome-hint { color: #64748b !important; }
+
+/* Sidebar block label & blocks */
+:root.light-mode .sidebar-label { color: #94a3b8 !important; }
+:root.light-mode .sidebar-block { border-bottom: 1px solid rgba(15,23,42,0.06); }
+
+/* Header icons */
+:root.light-mode .header-right .season-pill,
+:root.light-mode .header-right .india-badge { color: #475569 !important; }
+
+/* Pro tip block */
+:root.light-mode .pro-tip {
+  background: rgba(255, 153, 51, 0.08) !important;
+  border-left: 3px solid var(--primary) !important;
+}
+:root.light-mode .tip-label { color: #ea580c !important; }
+
+/* Insights / outfit overall title color */
+:root.light-mode .ai-insights-card,
+:root.light-mode .insights-content,
+:root.light-mode .outfit-card { color: #0f172a; }
+
+/* AQI gauge label fallback */
+:root.light-mode .aqi-info { color: #475569 !important; }
+
+/* Forecast section base */
+:root.light-mode .forecast-section { color: #0f172a; }
+
+/* Map components — keep existing dark popup, but make legends visible */
+:root.light-mode .legend-row {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+}
+:root.light-mode .map-overlay-title {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Light mode body global */
+:root.light-mode { color-scheme: light; }
+:root:not(.light-mode) { color-scheme: dark; }
+
+/* Remove dark text-shadows on text in light mode (cause "overshadow" look) */
+:root.light-mode .hero-city-name,
+:root.light-mode .hero-temperature,
+:root.light-mode .hero-time,
+:root.light-mode .hero-feels,
+:root.light-mode .hero-desc,
+:root.light-mode .hero-country,
+:root.light-mode .city-name-label {
+  text-shadow: none !important;
+}
+
+/* Hero icon shadow softer in light mode */
+:root.light-mode .hero-weather-icon {
+  filter: drop-shadow(0 4px 12px rgba(15, 23, 42, 0.15)) !important;
+}
+
+/* Drop heavy box-shadows that look like dark blots in light mode */
+:root.light-mode .uv-badge {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Final aggressive override: any element with explicit hardcoded white that
+   we haven't reached yet — override via CSS variable masking on text-color */
+:root.light-mode .hero-glass,
+:root.light-mode .hero-content,
+:root.light-mode .hero-left,
+:root.light-mode .hero-right,
+:root.light-mode .hero-temp-info,
+:root.light-mode .hero-location,
+:root.light-mode .hero-time-card,
+:root.light-mode .hero-sun-card,
+:root.light-mode .hero-sun-row {
+  color: #0f172a;
+}
+
+/* Hero sun card on light gradient */
+:root.light-mode .hero-sun-card {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Active dot stroke on charts: white in light mode looks faded; use dark */
+:root.light-mode .recharts-active-dot { stroke: #0f172a; }
+
+
+>>>>>>> /Users/saumy/.windsurf/worktrees/AtmosTrack-main/AtmosTrack-main-bbd6f4b3/frontend/src/App.css

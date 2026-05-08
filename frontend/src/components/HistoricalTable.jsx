@@ -7,8 +7,19 @@ import {
 
 const PAGE = 15;
 
-export default function HistoricalTable({ data, city }) {
+export default function HistoricalTable({ data, city, loading }) {
   const [page, setPage] = useState(0);
+
+  if (loading) {
+    return (
+      <div className="hist-wrap loading">
+        <div className="chart-loading-spinner">
+          <div className="spinner" />
+          <p>Loading historical records...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!data.length) {
     return (

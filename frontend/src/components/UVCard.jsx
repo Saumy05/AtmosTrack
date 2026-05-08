@@ -1,11 +1,11 @@
 import React from 'react';
 
 function uviLabel(v) {
-  if (v == null) return { label: 'N/A', color: 'bg-gray-400' };
-  if (v <= 2) return { label: 'Low', color: 'bg-green-400' };
-  if (v <= 5) return { label: 'Moderate', color: 'bg-yellow-400' };
-  if (v <= 7) return { label: 'High', color: 'bg-orange-400' };
-  return { label: 'Very High', color: 'bg-red-500' };
+  if (v == null) return { label: 'N/A', class: 'uv-gray' };
+  if (v <= 2) return { label: 'Low', class: 'uv-low' };
+  if (v <= 5) return { label: 'Moderate', class: 'uv-mod' };
+  if (v <= 7) return { label: 'High', class: 'uv-high' };
+  return { label: 'Very High', class: 'uv-extreme' };
 }
 
 export default function UVCard({ uvi }) {
@@ -19,7 +19,7 @@ export default function UVCard({ uvi }) {
           <h3 className="card-title">UV Index</h3>
           <span className="uv-subtitle">Current Status</span>
         </div>
-        <div className={`uv-badge ${info.color.replace('bg-', 'uv-')}`}>{uvi ?? '—'}</div>
+        <div className={`uv-badge ${info.class}`}>{uvi ?? '—'}</div>
       </div>
       <div className="uv-body">
         <div className="uv-status">{info.label}</div>

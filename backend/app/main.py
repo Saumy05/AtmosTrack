@@ -9,7 +9,6 @@ from app.routes.prediction import router as prediction_router
 from app.routes.weather import router as weather_router
 from app.scheduler import start_scheduler, stop_scheduler
 
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Connect to MongoDB
@@ -21,7 +20,6 @@ async def lifespan(app: FastAPI):
     stop_scheduler()
     await close_mongo_connection()
 
-
 app = FastAPI(
     title="Atmospheric Data Processing System",
     description=(
@@ -31,7 +29,6 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
@@ -39,10 +36,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 app.include_router(weather_router)
 app.include_router(prediction_router)
-
 
 @app.get("/", tags=["root"])
 async def root():
@@ -52,7 +47,6 @@ async def root():
         "docs": "/docs",
         "redoc": "/redoc",
     }
-
 
 @app.get("/health", tags=["root"])
 async def health():

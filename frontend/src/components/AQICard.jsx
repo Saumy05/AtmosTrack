@@ -28,9 +28,12 @@ function getAQIColor(level) {
   return { color: "#EF4444", bg: "rgba(239, 68, 68, 0.1)" };
 }
 
-function AQIGauge({ value, color }) {
+function AQIGauge({ value, color, lightMode }) {
   const arc = Math.PI * 52;
   const fill = arc * (value / 5);
+  const trackColor = lightMode ? "rgba(15, 23, 42, 0.08)" : "rgba(255, 255, 255, 0.08)";
+  const centerTextColor = lightMode ? "#0f172a" : "white";
+  const subTextColor = lightMode ? "rgba(15, 23, 42, 0.5)" : "rgba(255, 255, 255, 0.6)";
 
   return (
     <div className="aqi-gauge-wrapper">
@@ -39,7 +42,7 @@ function AQIGauge({ value, color }) {
         <path
           d="M 20 75 A 52 52 0 0 1 120 75"
           fill="none"
-          stroke="rgba(255,255,255,0.08)"
+          stroke={trackColor}
           strokeWidth="12"
           strokeLinecap="round"
         />
@@ -78,7 +81,7 @@ function AQIGauge({ value, color }) {
           x="70"
           y="62"
           textAnchor="middle"
-          fill="white"
+          fill={centerTextColor}
           fontSize="28"
           fontWeight="900"
           fontFamily="'Space Grotesk', sans-serif"
@@ -89,7 +92,7 @@ function AQIGauge({ value, color }) {
           x="70"
           y="78"
           textAnchor="middle"
-          fill="rgba(255,255,255,0.6)"
+          fill={subTextColor}
           fontSize="12"
           fontWeight="700"
           fontFamily="'Space Grotesk', sans-serif"
@@ -131,11 +134,11 @@ function PollutantBar({ label, value, max, color }) {
   );
 }
 
-export default function AQICard({ aqi }) {
+export default function AQICard({ aqi, lightMode }) {
   if (!aqi) return null;
 
   const [mounted, setMounted] = useState(false);
-  const aqiColor = getAQIColor(aqi.overall_aqi);
+  const aqiColor = getAQIColor(aqi.aqi);
   const pollutants = POLLUTANTS(aqi);
 
   useEffect(() => {
@@ -158,16 +161,16 @@ export default function AQICard({ aqi }) {
             borderColor: `${aqiColor.color}50`,
           }}
         >
-          {getAQIDescription(aqi.overall_aqi)}
+          {getAQIDescription(aqi.aqi)}
         </div>
       </div>
 
       {/* 📊 Main gauge and info */}
       <div className="aqi-main">
-        <AQIGauge value={aqi.overall_aqi} color={aqiColor.color} />
+        <AQIGauge value={aqi.aqi} color={aqiColor.color} lightMode={lightMode} />
 
         <div className="aqi-info">
-          <p className="aqi-advice">{getHealthAdvice(aqi.overall_aqi)}</p>
+          <p className="aqi-advice">{getHealthAdvice(aqi.aqi)}</p>
           <div className="aqi-level-indicator">
             <div className="aqi-level">
               <span className="level-dot" style={{ background: "#22C55E" }} />

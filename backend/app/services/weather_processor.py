@@ -91,7 +91,6 @@ async def get_city_stats(db, city: str) -> Optional[CityStats]:
             }
         }
     ]
-    
     cursor = db.weather_records.aggregate(pipeline)
     async for row in cursor:
         return CityStats(

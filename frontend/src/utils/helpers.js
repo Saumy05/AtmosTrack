@@ -49,20 +49,76 @@ export function getIndianSeason(month) {
 }
 
 export const CONDITION_CONFIG = {
-  Clear:        { icon: '☀️',  gradient: 'linear-gradient(135deg,#92400e 0%,#b45309 40%,#d97706 100%)' },
-  Clouds:       { icon: '☁️',  gradient: 'linear-gradient(135deg,#1e3a5f 0%,#2a4f7c 50%,#335f94 100%)' },
-  Rain:         { icon: '🌧️', gradient: 'linear-gradient(135deg,#0a1628 0%,#0f2746 50%,#1a3a5e 100%)' },
-  Drizzle:      { icon: '🌦️', gradient: 'linear-gradient(135deg,#0d1f35 0%,#1a3352 50%,#2a4a6e 100%)' },
-  Thunderstorm: { icon: '⛈️', gradient: 'linear-gradient(135deg,#0a0a1a 0%,#1a0a30 50%,#2a1045 100%)' },
-  Snow:         { icon: '❄️',  gradient: 'linear-gradient(135deg,#1a2a3a 0%,#2a3a5a 50%,#3a5080 100%)' },
-  Mist:         { icon: '🌫️', gradient: 'linear-gradient(135deg,#1a1a28 0%,#262636 50%,#32324a 100%)' },
-  Fog:          { icon: '🌫️', gradient: 'linear-gradient(135deg,#1a1a28 0%,#262636 50%,#32324a 100%)' },
-  Haze:         { icon: '🌫️', gradient: 'linear-gradient(135deg,#2a1a08 0%,#3d2710 50%,#5a3818 100%)' },
-  Smoke:        { icon: '🌫️', gradient: 'linear-gradient(135deg,#181210 0%,#261c14 50%,#362818 100%)' },
-  Dust:         { icon: '🌪️', gradient: 'linear-gradient(135deg,#2a1a08 0%,#3a2510 50%,#5a3818 100%)' },
-  Sand:         { icon: '🏜️', gradient: 'linear-gradient(135deg,#2c2008 0%,#4a3410 50%,#5e4218 100%)' },
-  Squall:       { icon: '💨',  gradient: 'linear-gradient(135deg,#0a1828 0%,#0f2a3e 50%,#1a3a50 100%)' },
-  Tornado:      { icon: '🌪️', gradient: 'linear-gradient(135deg,#0a0a1a 0%,#1a0a2a 50%,#1a1a2a 100%)' },
+  Clear: {
+    icon: "☀️",
+    gradient: "linear-gradient(135deg,#92400e 0%,#b45309 40%,#d97706 100%)",
+    lightGradient: "linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)",
+  },
+  Clouds: {
+    icon: "☁️",
+    gradient: "linear-gradient(135deg,#1e3a5f 0%,#2a4f7c 50%,#335f94 100%)",
+    lightGradient: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)",
+  },
+  Rain: {
+    icon: "🌧️",
+    gradient: "linear-gradient(135deg,#0a1628 0%,#0f2746 50%,#1a3a5e 100%)",
+    lightGradient: "linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)",
+  },
+  Drizzle: {
+    icon: "🌦️",
+    gradient: "linear-gradient(135deg,#0d1f35 0%,#1a3352 50%,#2a4a6e 100%)",
+    lightGradient: "linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)",
+  },
+  Thunderstorm: {
+    icon: "⛈️",
+    gradient: "linear-gradient(135deg,#0a0a1a 0%,#1a0a30 50%,#2a1045 100%)",
+    lightGradient: "linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)",
+  },
+  Snow: {
+    icon: "❄️",
+    gradient: "linear-gradient(135deg,#1a2a3a 0%,#2a3a5a 50%,#3a5080 100%)",
+    lightGradient: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)",
+  },
+  Mist: {
+    icon: "🌫️",
+    gradient: "linear-gradient(135deg,#1a1a28 0%,#262636 50%,#32324a 100%)",
+    lightGradient: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)",
+  },
+  Fog: {
+    icon: "🌫️",
+    gradient: "linear-gradient(135deg,#1a1a28 0%,#262636 50%,#32324a 100%)",
+    lightGradient: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)",
+  },
+  Haze: {
+    icon: "🌫️",
+    gradient: "linear-gradient(135deg,#2a1a08 0%,#3d2710 50%,#5a3818 100%)",
+    lightGradient: "linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)",
+  },
+  Smoke: {
+    icon: "🌫️",
+    gradient: "linear-gradient(135deg,#181210 0%,#261c14 50%,#362818 100%)",
+    lightGradient: "linear-gradient(135deg, #fafaf9 0%, #f5f5f4 100%)",
+  },
+  Dust: {
+    icon: "🌪️",
+    gradient: "linear-gradient(135deg,#2a1a08 0%,#3a2510 50%,#5a3818 100%)",
+    lightGradient: "linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)",
+  },
+  Sand: {
+    icon: "🏜️",
+    gradient: "linear-gradient(135deg,#2c2008 0%,#4a3410 50%,#5e4218 100%)",
+    lightGradient: "linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)",
+  },
+  Squall: {
+    icon: "💨",
+    gradient: "linear-gradient(135deg,#0a1828 0%,#0f2a3e 50%,#1a3a50 100%)",
+    lightGradient: "linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)",
+  },
+  Tornado: {
+    icon: "🌪️",
+    gradient: "linear-gradient(135deg,#0a0a1a 0%,#1a0a2a 50%,#1a1a2a 100%)",
+    lightGradient: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)",
+  },
 };
 
 export function getConditionConfig(condition) {
@@ -72,58 +128,58 @@ export function getConditionConfig(condition) {
 export function getWeatherTheme(condition) {
   const themes = {
     Clear: {
-      primary: "#ff9933",
-      secondary: "#ff5500",
-      accent: "#4f9cff",
-      glow: "rgba(255, 153, 51, 0.2)",
+      primary: "#f59e0b",
+      secondary: "#ea580c",
+      accent: "#2563eb",
+      glow: "rgba(245, 158, 11, 0.18)",
     },
     Clouds: {
       primary: "#64748b",
       secondary: "#475569",
       accent: "#38bdf8",
-      glow: "rgba(100, 116, 139, 0.2)",
+      glow: "rgba(100, 116, 139, 0.18)",
     },
     Rain: {
-      primary: "#3b82f6",
+      primary: "#2563eb",
       secondary: "#1d4ed8",
-      accent: "#60a5fa",
-      glow: "rgba(59, 130, 246, 0.2)",
+      accent: "#7dd3fc",
+      glow: "rgba(37, 99, 235, 0.2)",
     },
     Drizzle: {
-      primary: "#60a5fa",
-      secondary: "#3b82f6",
-      accent: "#93c5fd",
-      glow: "rgba(96, 165, 250, 0.2)",
+      primary: "#38bdf8",
+      secondary: "#0ea5e9",
+      accent: "#cbd5e1",
+      glow: "rgba(14, 165, 233, 0.18)",
     },
     Thunderstorm: {
-      primary: "#a855f7",
-      secondary: "#7c3aed",
-      accent: "#d8b4fe",
-      glow: "rgba(168, 85, 247, 0.2)",
+      primary: "#8b5cf6",
+      secondary: "#4c1d95",
+      accent: "#c4b5fd",
+      glow: "rgba(139, 92, 246, 0.18)",
     },
     Snow: {
       primary: "#94a3b8",
       secondary: "#64748b",
-      accent: "#cbd5e1",
-      glow: "rgba(148, 163, 184, 0.2)",
+      accent: "#e2e8f0",
+      glow: "rgba(148, 163, 184, 0.18)",
     },
     Mist: {
       primary: "#94a3b8",
       secondary: "#64748b",
-      accent: "#cbd5e1",
-      glow: "rgba(148, 163, 184, 0.2)",
+      accent: "#e2e8f0",
+      glow: "rgba(148, 163, 184, 0.18)",
     },
     Fog: {
       primary: "#94a3b8",
       secondary: "#64748b",
-      accent: "#cbd5e1",
-      glow: "rgba(148, 163, 184, 0.2)",
+      accent: "#e2e8f0",
+      glow: "rgba(148, 163, 184, 0.18)",
     },
     Haze: {
-      primary: "#fb923c",
-      secondary: "#f97316",
+      primary: "#f59e0b",
+      secondary: "#d97706",
       accent: "#fdba74",
-      glow: "rgba(251, 146, 60, 0.2)",
+      glow: "rgba(245, 158, 11, 0.16)",
     },
   };
 

@@ -104,7 +104,6 @@ async def get_current_weather(
     weather_data = await fetch_current_weather(city)
     return await save_weather_record(db, weather_data)
 
-
 @router.get(
     "/historical", response_model=List[WeatherRecordResponse], summary="Stored records"
 )
@@ -114,12 +113,7 @@ async def get_historical(
     db=Depends(get_db),
 ):
     records = await get_historical_data(db, city, days)
-    if not records:
-        raise HTTPException(
-            404, f"No historical data for '{city}'. Search the city first."
-        )
     return records
-
 
 @router.get(
     "/trends", response_model=List[WeatherTrend], summary="Daily aggregated trends"
@@ -130,10 +124,7 @@ async def get_trends(
     db=Depends(get_db),
 ):
     trends = await get_weather_trends(db, city, days)
-    if not trends:
-        raise HTTPException(404, f"No trend data for '{city}'. Search the city first.")
     return trends
-
 
 @router.get("/cities", response_model=List[CityInfo], summary="Tracked cities list")
 async def list_cities(db=Depends(get_db)):
