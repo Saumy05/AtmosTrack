@@ -59,20 +59,20 @@ function AppContent() {
           <AppLayout>
             <Routes>
               {/* Public Core Features (Freemium) */}
-              <Route path="/dashboard"   element={<SafePage><DashboardPage /></SafePage>} />
+              <Route path="/dashboard" element={<SafePage><DashboardPage /></SafePage>} />
               <Route path="/predictions" element={<SafePage><PredictionsPage /></SafePage>} />
-              <Route path="/comparison"  element={<SafePage><ComparisonPage /></SafePage>} />
-              <Route path="/maps"        element={<SafePage><MapsPage /></SafePage>} />
-              <Route path="/alerts"      element={<SafePage><AlertsPage /></SafePage>} />
-              <Route path="/settings"    element={<SafePage><SettingsPage /></SafePage>} />
-              
+              <Route path="/comparison" element={<SafePage><ComparisonPage /></SafePage>} />
+              <Route path="/maps" element={<SafePage><MapsPage /></SafePage>} />
+              <Route path="/alerts" element={<SafePage><AlertsPage /></SafePage>} />
+              <Route path="/settings" element={<SafePage><SettingsPage /></SafePage>} />
+
               {/* Premium Research Features (Protected) */}
               <Route path="/research-lab" element={<ProtectedRoute><SafePage><ResearchLabPage /></SafePage></ProtectedRoute>} />
-              <Route path="/history"     element={<ProtectedRoute><SafePage><HistoryPage /></SafePage></ProtectedRoute>} />
-              <Route path="/reports"     element={<ProtectedRoute><SafePage><ReportsPage /></SafePage></ProtectedRoute>} />
-              
-              <Route path="/"  element={<Navigate to="/dashboard" replace />} />
-              <Route path="*"  element={<Navigate to="/dashboard" replace />} />
+              <Route path="/history" element={<ProtectedRoute><SafePage><HistoryPage /></SafePage></ProtectedRoute>} />
+              <Route path="/reports" element={<ProtectedRoute><SafePage><ReportsPage /></SafePage></ProtectedRoute>} />
+
+              <Route path="/" element={<Navigate to="/dashboard" replace />} />
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </AppLayout>
         }
