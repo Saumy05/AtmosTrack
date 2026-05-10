@@ -140,7 +140,12 @@ export function useWeather() {
       const res = await fetchCities();
       if (!mountedRef.current) return;
       
-      const validCities = (res.data || []).filter(
+      const validCities = (res.data || []).map(c => ({
+        city: c.city || c.name,
+        state: c.state,
+        region: c.region,
+        icon: c.icon
+      })).filter(
         c => c && c.city && typeof c.city === "string" && c.city.trim() !== "" && c.city !== "undefined"
       );
       

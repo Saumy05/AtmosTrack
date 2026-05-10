@@ -121,8 +121,27 @@ export const CONDITION_CONFIG = {
   },
 };
 
-export function getConditionConfig(condition) {
-  return CONDITION_CONFIG[condition] || CONDITION_CONFIG.Clouds;
+export function getConditionConfig(condition, isNight = false) {
+  const config = CONDITION_CONFIG[condition] || CONDITION_CONFIG.Clouds;
+  
+  if (isNight) {
+    if (condition === "Clear") {
+      return {
+        ...config,
+        icon: "🌙",
+        gradient: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
+      };
+    }
+    if (condition === "Clouds") {
+      return {
+        ...config,
+        icon: "☁️",
+        gradient: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
+      };
+    }
+  }
+
+  return config;
 }
 
 export function getWeatherTheme(condition) {

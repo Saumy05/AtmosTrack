@@ -27,119 +27,76 @@ const INDIA_CITIES_MAP = [
   { name: "Amritsar", lat: 31.6340, lon: 74.8723, region: "North" },
 ];
 
-function LeafletMap({ selectedCity, trackedCities, onSelectCity }) {
+function LeafletMap({ selectedCity, activeLayer, onSelectCity }) {
   const mapRef = useRef(null);
   const mapInstanceRef = useRef(null);
-  const markersRef = useRef([]);
+  const layerRef = useRef(null);
   const [mapReady, setMapReady] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
-
     const initMap = async () => {
       try {
-        // Dynamically import leaflet
         const L = (await import("leaflet")).default;
         await import("leaflet/dist/leaflet.css");
-
         if (!mapRef.current || mapInstanceRef.current || !isMounted) return;
-
-        // Fix default marker icons
-        delete L.Icon.Default.prototype._getIconUrl;
-        L.Icon.Default.mergeOptions({
-          iconRetinaUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
-          iconUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
-          shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
-        });
 
         const map = L.map(mapRef.current, {
           center: [22.5, 82],
           zoom: 5,
-          zoomControl: true,
-          attributionControl: true,
+          zoomControl: false,
         });
 
-        // Dark tile layer
         L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-          attribution: '© OpenStreetMap contributors, © CARTO',
+          attribution: '© CARTO',
           maxZoom: 19,
         }).addTo(map);
 
         mapInstanceRef.current = map;
         setMapReady(true);
 
-        // Add city markers
+        // Add markers
         INDIA_CITIES_MAP.forEach((city) => {
-          const isSelected = selectedCity?.toLowerCase() === city.name.toLowerCase();
-
-          const markerHtml = `
-            <div style="
-              width: ${isSelected ? 16 : 12}px;
-              height: ${isSelected ? 16 : 12}px;
-              background: ${isSelected ? "#ff9933" : "#38bdf8"};
-              border: 2px solid ${isSelected ? "#fff" : "rgba(56,189,248,0.5)"};
-              border-radius: 50%;
-              box-shadow: 0 0 ${isSelected ? 16 : 8}px ${isSelected ? "#ff993380" : "#38bdf840"};
-              cursor: pointer;
-              transition: all 0.2s;
-            "></div>
-          `;
-
-          const icon = L.divIcon({
-            html: markerHtml,
-            className: "",
-            iconSize: [isSelected ? 16 : 12, isSelected ? 16 : 12],
-            iconAnchor: [isSelected ? 8 : 6, isSelected ? 8 : 6],
-          });
-
-          const marker = L.marker([city.lat, city.lon], { icon })
-            .addTo(map)
-            .bindPopup(`
-              <div style="background:#0f172a;color:#e2e8f0;border-radius:8px;padding:10px;min-width:140px;">
-                <div style="font-weight:700;font-size:14px;color:#ff9933;">📍 ${city.name}</div>
-                <div style="font-size:12px;color:#94a3b8;margin-top:4px;">Region: ${city.region} India</div>
-                <div style="font-size:11px;color:#64748b;margin-top:2px;">Lat: ${city.lat.toFixed(2)}, Lon: ${city.lon.toFixed(2)}</div>
-              </div>
-            `, {
-              className: "at-map-popup",
-            });
-
-          marker.on("click", () => {
-            if (onSelectCity) onSelectCity(city.name);
-          });
-
-          markersRef.current.push(marker);
+          const marker = L.circleMarker([city.lat, city.lon], {
+            radius: 6,
+            fillColor: "#38bdf8",
+            color: "#fff",
+            weight: 1,
+            opacity: 1,
+            fillOpacity: 0.8
+          }).addTo(map);
+          marker.on("click", () => onSelectCity(city.name));
         });
 
-      } catch (err) {
-        console.error("Map init error:", err);
-      }
+      } catch (err) { console.error(err); }
     };
-
     initMap();
-    return () => {
-      isMounted = false;
-    };
+    return () => { isMounted = false; };
   }, []);
 
   useEffect(() => {
-    return () => {
-      if (mapInstanceRef.current) {
-        mapInstanceRef.current.remove();
-        mapInstanceRef.current = null;
+    if (!mapInstanceRef.current || !mapReady) return;
+    const map = mapInstanceRef.current;
+    const apiKey = import.meta.env.VITE_OPENWEATHERMAP_API_KEY;
+
+    // Use the global L or the one from the closure
+    import("leaflet").then((L) => {
+      if (layerRef.current) map.removeLayer(layerRef.current);
+
+      if (activeLayer !== "cities") {
+        const layerName = activeLayer === "aqi" ? "precipitation_new" : activeLayer === "wind" ? "wind_new" : "temp_new";
+        layerRef.current = L.tileLayer(`https://tile.openweathermap.org/map/${layerName}/{z}/{x}/{y}.png?appid=${apiKey}`, {
+          opacity: 0.7,
+          attribution: '© OpenWeatherMap'
+        }).addTo(map);
       }
-    };
-  }, []);
+    });
+  }, [activeLayer, mapReady]);
 
   return (
-    <div className="at-leaflet-container">
-      <div ref={mapRef} style={{ width: "100%", height: "100%", borderRadius: "12px" }} />
-      {!mapReady && (
-        <div className="at-map-loading">
-          <div className="at-map-loading-spinner" />
-          <span>Loading Geospatial Observatory…</span>
-        </div>
-      )}
+    <div className="at-leaflet-container h-full w-full relative">
+      <div ref={mapRef} className="h-full w-full rounded-2xl overflow-hidden" />
+      {!mapReady && <div className="absolute inset-0 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm z-50">Loading Atlas...</div>}
     </div>
   );
 }
@@ -161,7 +118,7 @@ export default function MapsPage() {
             Geospatial Observatory
           </h1>
           <p className="at-page-subtitle">
-            Interactive India atmospheric atlas · Click any city marker to load weather data
+            Interactive India atmospheric atlas · Real-time layer visualization
           </p>
         </div>
         <div className="at-page-header-badge" style={{ "--badge-color": "#22c55e" }}>
@@ -174,13 +131,13 @@ export default function MapsPage() {
         <div className="at-map-layer-group">
           <Layers size={13} />
           <span>Layers:</span>
-          {["cities", "aqi", "temperature"].map((layer) => (
+          {["cities", "aqi", "temperature", "wind"].map((layer) => (
             <button
               key={layer}
               className={`at-layer-chip ${activeLayer === layer ? "at-layer-active" : ""}`}
               onClick={() => setActiveLayer(layer)}
             >
-              {layer === "cities" ? "🏙️ Cities" : layer === "aqi" ? "🌫️ AQI" : "🌡️ Temperature"}
+              {layer === "cities" ? "🏙️ Cities" : layer === "aqi" ? "🌧️ Precipitation" : layer === "wind" ? "💨 Wind" : "🌡️ Temp"}
             </button>
           ))}
         </div>

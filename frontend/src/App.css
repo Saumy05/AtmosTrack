@@ -9094,3 +9094,191 @@ html:not(.light-mode) .at-main { background: #060d1a !important; }
 .at-page-wrap, .at-page {
   overflow: visible !important;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE RESPONSIVENESS PATCH
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  :root {
+    --sidebar-w: 0px;
+    --header-h: 60px;
+  }
+
+  .at-navbar {
+    padding: 0 12px;
+    justify-content: space-between;
+  }
+
+  /* Hide non-essential desktop elements */
+  .at-navbar-center,
+  .at-season-pill,
+  .at-india-badge,
+  .at-clock,
+  .at-user-name {
+    display: none !important;
+  }
+
+  .at-navbar-left {
+    gap: 8px;
+  }
+
+  .at-logo-name {
+    font-size: 1.1rem;
+  }
+
+  .at-logo-tagline {
+    display: none;
+  }
+
+  /* Sidebar behavior on mobile */
+  .at-sidebar {
+    position: fixed !important;
+    top: var(--header-h);
+    bottom: 0;
+    left: 0;
+    width: 280px !important;
+    z-index: 1000;
+    background: var(--bg-1) !important;
+    box-shadow: 20px 0 50px rgba(0,0,0,0.5);
+  }
+
+  :root.light-mode .at-sidebar {
+    background: #ffffff !important;
+    box-shadow: 20px 0 50px rgba(15, 23, 42, 0.1);
+  }
+
+  /* Main content area adjustment */
+  .at-main {
+    padding: 10px !important;
+  }
+
+  .at-page-wrap {
+    padding-bottom: 80px;
+  }
+
+  /* Force stack grids */
+  .at-grid, 
+  .dashboard-grid, 
+  .predictions-grid, 
+  .at-lab-features {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Dashboard Cards */
+  .at-card {
+    padding: 16px !important;
+  }
+
+  /* Chart containers */
+  .at-chart-container {
+    height: 250px !important;
+  }
+
+  /* Hero Section */
+  .at-hero {
+    flex-direction: column !important;
+    gap: 20px !important;
+    text-align: center !important;
+  }
+
+  .hero-temperature {
+    font-size: 4rem !important;
+  }
+
+  .at-hero-stats {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Navigation Item Tweaks */
+  .at-nav-item {
+    padding: 14px 20px !important;
+  }
+
+  /* Authentication Pages */
+  .auth-card {
+    width: 95% !important;
+    padding: 24px 16px !important;
+  }
+}
+
+/* Fix for extra small screens */
+@media (max-width: 480px) {
+  .at-hero-stats {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .hero-temperature {
+    font-size: 3rem !important;
+  }
+}
+
+/* 🎙️ Voice Search Styles */
+.voice-search-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.voice-search-btn:hover {
+  background: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+  transform: scale(1.1);
+}
+
+.voice-search-btn.listening {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  animation: mic-pulse 1.5s infinite;
+}
+
+@keyframes mic-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* ⏳ Climate Time Machine Styles */
+.ci-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* 🗺️ Map Layer Chips */
+.at-layer-chip {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--bg-1);
+  border: 1px solid var(--card-border);
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.at-layer-chip:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.at-layer-chip.at-layer-active {
+  background: #38bdf8;
+  color: white;
+  border-color: #38bdf8;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+}

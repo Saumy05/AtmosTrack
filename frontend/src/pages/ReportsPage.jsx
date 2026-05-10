@@ -76,30 +76,42 @@ export default function ReportsPage() {
       });
 
       const imgData = canvas.toDataURL("image/png");
-      const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pdf = new jsPDF({ orientation: "p", unit: "mm", format: "a4" });
+      
+      // Official Header
+      pdf.setFillColor(15, 23, 42); // Navy Blue
+      pdf.rect(0, 0, 210, 40, "F");
+      
+      try {
+        pdf.addImage("/logo.png", "PNG", 10, 10, 50, 20);
+      } catch (e) {
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFontSize(24);
+        pdf.text("AtmosTrack", 15, 25);
+      }
+
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFontSize(10);
+      pdf.text("ATMOSPHERIC INTELLIGENCE REPORT", 140, 15);
+      pdf.text(`GEN_ID: AT-${Math.random().toString(36).substr(2, 9).toUpperCase()}`, 140, 22);
+      pdf.text(`STAMP: ${new Date().toISOString()}`, 140, 29);
+
+      // Main Content
       const pdfWidth = pdf.internal.pageSize.getWidth();
       const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+      pdf.addImage(imgData, "PNG", 0, 45, pdfWidth, pdfHeight);
 
-      pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+      // Watermark
+      pdf.setTextColor(200, 200, 200);
+      pdf.setFontSize(40);
+      pdf.saveGraphicsState();
+      pdf.setGState(new pdf.GState({ opacity: 0.1 }));
+      pdf.text("RESEARCH GRADE", 40, 150, { angle: 45 });
+      pdf.restoreGraphicsState();
+
       pdf.save(filename);
     } catch (err) {
       console.error("PDF export error:", err);
-      // Fallback: generate text-based PDF
-      try {
-        const { default: jsPDF } = await import("jspdf");
-        const pdf = new jsPDF();
-        pdf.setFontSize(20);
-        pdf.text("AtmosTrack - Atmospheric Intelligence Report", 20, 20);
-        pdf.setFontSize(12);
-        pdf.text(`City: ${selectedCity || "N/A"}`, 20, 40);
-        pdf.text(`Generated: ${timestamp}`, 20, 50);
-        pdf.text(`Temperature: ${currentWeather?.temperature?.toFixed(1) || "N/A"}°C`, 20, 70);
-        pdf.text(`Humidity: ${currentWeather?.humidity || "N/A"}%`, 20, 80);
-        pdf.text(`AQI: ${aqiData?.aqi || "N/A"} (${getAQILabel(aqiData?.aqi)})`, 20, 90);
-        pdf.save(filename);
-      } catch (e2) {
-        console.error("Fallback PDF error:", e2);
-      }
     }
   };
 

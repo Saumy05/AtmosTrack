@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTheme } from "../context/ThemeContext";
 
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
-const MODEL_NAME = "gemini-3-flash-preview";
+const MODEL_NAME = "gemini-1.5-flash";
 
 const parseMarkdown = (text) => {
   if (!text) return "";
@@ -18,18 +19,25 @@ const parseMarkdown = (text) => {
 };
 
 export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
+  const { language, t } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([
-    {
-      id: 1,
-      type: "assistant",
-      text: `👋 Namaste! I'm your AI Weather Expert, powered by Google Gemini. How can I help you understand the atmosphere in ${selectedCity || "India"} today?`,
-      timestamp: new Date(),
-    },
-  ]);
+  const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef(null);
+
+  useEffect(() => {
+    const greeting = language === "hi"
+      ? `नमस्ते! मैं आपका AI मौसम विशेषज्ञ हूँ। मैं ${selectedCity || "भारत"} के मौसम को समझने में आपकी क्या मदद कर सकता हूँ?`
+      : `👋 Namaste! I'm your AI Weather Expert, powered by Google Gemini. How can I help you understand the atmosphere in ${selectedCity || "India"} today?`;
+
+    setMessages([{
+      id: 1,
+      type: "assistant",
+      text: greeting,
+      timestamp: new Date(),
+    }]);
+  }, [language, selectedCity]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -64,7 +72,7 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
               {
                 parts: [
                   {
-                    text: `You are an expert weather scientist and analyst named "AtmosBot". Answer weather-related questions concisely, accurately, and with a touch of professional enthusiasm. Use Markdown for formatting (bold, lists). Current context: City: ${selectedCity || "Unknown"}, Current Weather: ${JSON.stringify(currentWeather || {})}. User Question: ${userMessage}`,
+                    text: `You are "AtmosBot", a professional weather scientist. IMPORTANT: You must respond in the ${language === "hi" ? "HINDI" : "ENGLISH"} language. Context: City: ${selectedCity || "Unknown"}, Current Weather: ${JSON.stringify(currentWeather || {})}. User Question: ${userMessage}`,
                   },
                 ],
               },
@@ -86,9 +94,9 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
       }
 
       const data = await response.json();
-      
+
       localStorage.setItem(minuteKey, (minuteCalls + 1).toString());
-      
+
       return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response from AI";
     } catch (error) {
       return `❌ Error: ${error.message}`;
@@ -121,6 +129,42 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
 
     setMessages((prev) => [...prev, assistantMessage]);
     setLoading(false);
+
+    // Automatically speak if needed, or just provide the button
+  };
+
+  const speakText = (text) => {
+    window.speechSynthesis.cancel();
+    const cleanText = text.replace(/<[^>]*>/g, '').replace(/[*#]/g, '');
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+
+    const voices = window.speechSynthesis.getVoices();
+    const langCode = language === "hi" ? "hi-IN" : "en-IN";
+    utterance.voice = voices.find(v => v.lang === langCode) || voices.find(v => v.lang.startsWith(language));
+    utterance.lang = langCode;
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const [isListening, setIsListening] = useState(false);
+
+  const startVoiceInput = () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert("Voice input not supported in this browser.");
+      return;
+    }
+    const recognition = new SpeechRecognition();
+    recognition.lang = language === "hi" ? "hi-IN" : "en-IN";
+    recognition.onstart = () => setIsListening(true);
+    recognition.onend = () => setIsListening(false);
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      setInput(transcript);
+    };
+    recognition.start();
   };
 
   return (
@@ -155,9 +199,16 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
             >
               {/* Header */}
               <div className="ai-header">
-                <h3 className="ai-title">
-                  🤖 AI Weather Assistant
-                </h3>
+                <div className="flex items-center gap-3">
+                  <h3 className="ai-title">🤖 AI Weather Assistant</h3>
+                  <button
+                    onClick={() => window.speechSynthesis.cancel()}
+                    className="p-1.5 hover:bg-white/10 rounded-lg text-white/60 hover:text-white transition-colors"
+                    title="Stop Speech"
+                  >
+                    🔇
+                  </button>
+                </div>
                 <button
                   className="ai-close"
                   onClick={() => setIsOpen(false)}
@@ -179,7 +230,15 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
                   >
                     <div className="ai-message-content">
                       {msg.type === "assistant" ? (
-                        <div dangerouslySetInnerHTML={{ __html: parseMarkdown(msg.text) }} />
+                        <>
+                          <div dangerouslySetInnerHTML={{ __html: parseMarkdown(msg.text) }} />
+                          <button
+                            onClick={() => speakText(msg.text)}
+                            className="mt-2 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-orange-400 bg-orange-400/10 px-2 py-1 rounded-md hover:bg-orange-400/20 transition-all"
+                          >
+                            🔊 {language === "hi" ? "सुनें" : "Listen"}
+                          </button>
+                        </>
                       ) : (
                         <p>{msg.text}</p>
                       )}
@@ -211,11 +270,18 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
               </div>
 
               {/* Input */}
-              <div className="ai-input-group">
+              <div className="ai-input-group flex items-center gap-2 p-3 border-t border-white/10">
+                <button
+                  onClick={startVoiceInput}
+                  className={`p-2 rounded-full transition-all ${isListening ? 'bg-red-500 text-white animate-pulse' : 'bg-white/5 text-blue-200 hover:bg-white/10'}`}
+                  title="Voice Input"
+                >
+                  {isListening ? "🛑" : "🎤"}
+                </button>
                 <input
                   type="text"
-                  className="ai-input"
-                  placeholder="Ask about weather, predictions, or trends..."
+                  className="ai-input flex-1 bg-white/5 border-none text-white text-sm p-2 rounded-xl outline-none"
+                  placeholder={language === "hi" ? "आवाज़ या टाइप करके पूछें..." : "Ask via voice or type..."}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyPress={(e) =>
@@ -224,7 +290,7 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
                   disabled={loading}
                 />
                 <button
-                  className="ai-send"
+                  className="ai-send p-2 bg-orange-500 text-white rounded-xl hover:bg-orange-400 transition-all disabled:opacity-50"
                   onClick={handleSendMessage}
                   disabled={loading || !input.trim()}
                   title="Send message"

@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from "react";
+import translations from "../utils/translations";
 
 const ThemeContext = createContext(null);
 
@@ -13,6 +14,10 @@ export function ThemeProvider({ children }) {
 
   const [primaryColor, setPrimaryColor] = useState(() => {
     return localStorage.getItem("atmostrack_primary_color") || ""; 
+  });
+
+  const [language, setLanguage] = useState(() => {
+    return localStorage.getItem("atmostrack_language") || "en";
   });
 
   useEffect(() => {
@@ -40,10 +45,22 @@ export function ThemeProvider({ children }) {
     }
   }, [primaryColor]);
 
+  useEffect(() => {
+    localStorage.setItem("atmostrack_language", language);
+  }, [language]);
+
   const toggleTheme = () => setIsLightMode(!isLightMode);
 
+  // Helper to get translated string
+  const t = (key) => {
+    return translations[language]?.[key] || translations["en"][key] || key;
+  };
+
   return (
-    <ThemeContext.Provider value={{ isLightMode, toggleTheme, brightness, setBrightness, primaryColor, setPrimaryColor }}>
+    <ThemeContext.Provider value={{ 
+      isLightMode, toggleTheme, brightness, setBrightness, 
+      primaryColor, setPrimaryColor, language, setLanguage, t 
+    }}>
       {children}
     </ThemeContext.Provider>
   );

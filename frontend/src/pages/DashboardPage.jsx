@@ -122,7 +122,7 @@ export default function DashboardPage() {
     selectedCity, trackedCities, removeCityData, selectCity
   } = useWeatherContext();
   const { user } = useAuth() || {};
-  const { isLightMode } = useTheme();
+  const { isLightMode, t, language } = useTheme();
 
   const [days] = useState(7);
   const isDashboardLoading = (loading || panelLoading) && !!selectedCity;
@@ -137,6 +137,13 @@ export default function DashboardPage() {
     };
   }, [currentWeather]);
 
+  const getSeverityLabel = (score) => {
+    if (language === "hi") {
+      return score >= 75 ? "अनुकूल" : score >= 50 ? "मध्यम" : score >= 25 ? "प्रतिकूल" : "खतरनाक";
+    }
+    return score >= 75 ? "Favorable" : score >= 50 ? "Moderate" : score >= 25 ? "Unfavorable" : "Hazardous";
+  };
+
   return (
     <div className="at-page at-dashboard-page">
       {/* Page Title */}
@@ -144,10 +151,10 @@ export default function DashboardPage() {
         <div>
           <h1 className="at-page-title">
             <Sparkles size={22} className="at-title-icon" />
-            Atmospheric Dashboard
+            {t("dashboard")}
           </h1>
           <p className="at-page-subtitle">
-            Real-time environmental intelligence for {selectedCity || "your selected city"}
+            {t("welcome")} — {selectedCity || (language === "hi" ? "अपना शहर चुनें" : "Select your city")}
           </p>
         </div>
         {selectedCity && (
@@ -190,9 +197,9 @@ export default function DashboardPage() {
               🔓
             </motion.div>
             <div>
-              <h4 style={{ margin: 0, color: 'inherit', fontSize: '16px', fontWeight: '700' }}>Guest Mode Active</h4>
+              <h4 style={{ margin: 0, color: 'inherit', fontSize: '16px', fontWeight: '700' }}>{language === "hi" ? "अतिथि मोड सक्रिय" : "Guest Mode Active"}</h4>
               <p style={{ margin: '4px 0 0 0', color: 'inherit', fontSize: '14px', opacity: 0.8 }}>
-                You're exploring public data. <strong style={{ color: '#ff9933' }}>Sign in</strong> to unlock 7-day history, AI reports, and automated research modules.
+                {language === "hi" ? "आप सार्वजनिक डेटा देख रहे हैं। 7-दिन का इतिहास और AI रिपोर्ट अनलॉक करने के लिए लॉगिन करें।" : "You're exploring public data. Sign in to unlock history and AI reports."}
               </p>
             </div>
           </div>
@@ -207,7 +214,7 @@ export default function DashboardPage() {
               boxShadow: '0 8px 20px rgba(255, 153, 51, 0.35)'
             }}
           >
-            Upgrade to Pro
+            {t("logout")}
           </motion.button>
         </motion.div>
       )}
@@ -256,49 +263,18 @@ export default function DashboardPage() {
                 Welcome to AtmosTrack
               </h2>
               <p className="text-lg text-blue-100/80 max-w-2xl mx-auto mb-2 relative z-10">
-                AI-Powered Atmospheric Intelligence &amp; Climate Analytics Platform
+                {t("india")} AI-Powered Atmospheric Intelligence
               </p>
-              <p className="text-sm text-orange-200/60 relative z-10">
-                Select a city from the grid below or search above to activate the full intelligence suite
-              </p>
-            </div>
-
-            <div className="at-welcome-features">
-              {[
-                { icon: "🤖", label: "AI Insights Engine", pro: false },
-                { icon: "⚠️", label: "Risk Prediction", pro: false },
-                { icon: "🗺️", label: "Geospatial Observatory", pro: false },
-                { icon: "🔬", label: "Research Lab", pro: true },
-                { icon: "📉", label: "Historical Trends", pro: true },
-                { icon: "📄", label: "AI Report Center", pro: true },
-              ].map((f) => (
-                <motion.div 
-                  key={f.label} 
-                  className={`dashboard-feature-card ${f.pro ? 'at-feature-pro' : ''} shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:shadow-[0_8px_32px_rgba(255,153,51,0.2)] transition-all duration-300 cursor-pointer`} 
-                  whileHover={{ scale: 1.05, y: -4 }}
-                  whileTap={{ scale: 0.98 }}
-                  style={{ position: 'relative', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(10px)', padding: '20px', display: 'flex', alignItems: 'center', gap: '12px', color: '#fff' }}
-                >
-                  <span style={{ fontSize: '24px', filter: 'drop-shadow(0 0 8px rgba(255,255,255,0.5))' }}>{f.icon}</span> <span style={{ fontWeight: 600, letterSpacing: '0.5px' }}>{f.label}</span>
-                  {f.pro && (
-                    <span style={{ 
-                      position: 'absolute', top: '-8px', right: '-8px', 
-                      fontSize: '9px', background: 'linear-gradient(135deg, #ff9933, #ff5500)', color: '#fff', 
-                      padding: '4px 8px', borderRadius: '8px', fontWeight: '900', boxShadow: '0 4px 12px rgba(255,153,51,0.4)', border: '1px solid rgba(255,255,255,0.2)' 
-                    }}>PRO</span>
-                  )}
-                </motion.div>
-              ))}
             </div>
 
             <div className="at-welcome-city-grid relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8 shadow-xl">
-              <div className="at-section-label text-white/80 font-bold text-xl mb-6 border-b border-white/10 pb-4">Quick City Select</div>
+              <div className="at-section-label text-white/80 font-bold text-xl mb-6 border-b border-white/10 pb-4">{language === "hi" ? "त्वरित शहर चुनें" : "Quick City Select"}</div>
               <IndianCityGrid onSelect={handleSelect} selectedCity={selectedCity} />
             </div>
 
             {trackedCities.length > 0 && (
               <div className="at-welcome-tracked relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-xl">
-                <div className="at-section-label text-white/80 font-bold text-xl mb-6 border-b border-white/10 pb-4">Recent Cities</div>
+                <div className="at-section-label text-white/80 font-bold text-xl mb-6 border-b border-white/10 pb-4">{language === "hi" ? "हाल के शहर" : "Recent Cities"}</div>
                 <TrackedCities
                   cities={trackedCities}
                   selectedCity={selectedCity}
@@ -349,11 +325,11 @@ export default function DashboardPage() {
             {/* Row 3: Quick Stats */}
             {currentWeather && (
               <div className="at-quick-stats">
-                <QuickStatCard icon={Thermometer} label="Temperature" value={currentWeather.temperature?.toFixed(1)} unit="°C" color="#f97316" delay={0} />
-                <QuickStatCard icon={Droplets} label="Humidity" value={currentWeather.humidity} unit="%" color="#38bdf8" delay={0.05} />
-                <QuickStatCard icon={Wind} label="Wind Speed" value={((currentWeather.wind_speed || 0) * 3.6).toFixed(0)} unit=" km/h" color="#a78bfa" delay={0.1} />
-                <QuickStatCard icon={Eye} label="Visibility" value={((currentWeather.visibility || 10000) / 1000).toFixed(1)} unit=" km" color="#22c55e" delay={0.15} />
-                <QuickStatCard icon={Gauge} label="Pressure" value={currentWeather.pressure} unit=" hPa" color="#fbbf24" delay={0.2} />
+                <QuickStatCard icon={Thermometer} label={language === "hi" ? "तापमान" : "Temperature"} value={currentWeather.temperature?.toFixed(1)} unit="°C" color="#f97316" delay={0} />
+                <QuickStatCard icon={Droplets} label={t("humidity")} value={currentWeather.humidity} unit="%" color="#38bdf8" delay={0.05} />
+                <QuickStatCard icon={Wind} label={t("windSpeed")} value={((currentWeather.wind_speed || 0) * 3.6).toFixed(0)} unit=" km/h" color="#a78bfa" delay={0.1} />
+                <QuickStatCard icon={Eye} label={t("visibility")} value={((currentWeather.visibility || 10000) / 1000).toFixed(1)} unit=" km" color="#22c55e" delay={0.15} />
+                <QuickStatCard icon={Gauge} label={t("pressure")} value={currentWeather.pressure} unit=" hPa" color="#fbbf24" delay={0.2} />
                 <SeverityScore weather={currentWeather} aqi={aqiData} />
               </div>
             )}

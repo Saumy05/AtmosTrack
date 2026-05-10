@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FlaskConical, Sparkles, AlertCircle, TrendingUp, Globe, RefreshCw } from "lucide-react";
+import { FlaskConical, Sparkles, AlertCircle, TrendingUp, Globe, RefreshCw, Download, History, ArrowUpRight, ArrowDownRight } from "lucide-react";
 
 import { fetchAnalysis } from "../services/api";
 
@@ -14,9 +14,7 @@ const SEASONAL_NORMS = {
   Northeast: [15, 18, 23, 26, 27, 27, 28, 28, 27, 24, 19, 14],
 };
 
-// Get city region from our Indian cities data
 function getCityRegion(city) {
-  // Import dynamically to avoid circular dependencies
   const CITY_REGIONS = {
     Delhi: "North", Jaipur: "North", Lucknow: "North", Chandigarh: "North",
     Amritsar: "North", Dehradun: "North", Shimla: "North", Srinagar: "North",
@@ -61,15 +59,7 @@ function detectAnomalies(city, currentWeather) {
       severity: "medium",
       icon: "💧",
       label: "Extreme Humidity Event",
-      description: `Relative humidity at ${humidity}% is approaching saturation point — conditions favorable for fog, precipitation, or respiratory discomfort.`,
-    });
-  } else if (humidity < 20) {
-    anomalies.push({
-      type: "humidity",
-      severity: "medium",
-      icon: "🏜️",
-      label: "Critically Low Humidity",
-      description: `Relative humidity at ${humidity}% indicates extremely dry atmospheric conditions — high risk of dust suspension and wildfire spread.`,
+      description: `Relative humidity at ${humidity}% is approaching saturation point.`,
     });
   }
 
@@ -79,19 +69,8 @@ function detectAnomalies(city, currentWeather) {
       type: "wind",
       severity: "high",
       icon: "🌪️",
-      label: "Severe Wind Event Detected",
-      description: `Surface wind speeds of ${wind.toFixed(0)} km/h have been recorded — exceeding Beaufort Scale 8. Infrastructure and outdoor activities are at risk.`,
-    });
-  }
-
-  const visibility = currentWeather.visibility || 10000;
-  if (visibility < 1000) {
-    anomalies.push({
-      type: "visibility",
-      severity: visibility < 200 ? "high" : "medium",
-      icon: "🌫️",
-      label: "Hazardous Visibility",
-      description: `Visibility reduced to ${(visibility / 1000).toFixed(2)} km — classified as dense fog or smoke event. Significant impact on road and air transport expected.`,
+      label: "Severe Wind Event",
+      description: `Wind speeds of ${wind.toFixed(0)} km/h have been recorded.`,
     });
   }
 
@@ -100,8 +79,8 @@ function detectAnomalies(city, currentWeather) {
       type: "stable",
       severity: "info",
       icon: "✅",
-      label: "Atmospheric Stability Confirmed",
-      description: `No significant anomalies detected for ${city}. Current conditions align with regional seasonal norms for this period.`,
+      label: "Atmospheric Stability",
+      description: `Conditions align with regional seasonal norms for ${city}.`,
     });
   }
 
@@ -111,16 +90,10 @@ function detectAnomalies(city, currentWeather) {
 function getSeasonInsights(month, region) {
   const seasons = {
     North: [
-      { months: [11, 0, 1], season: "Winter", insights: ["Dense fog events likely in morning hours", "Cold wave advisories may be in effect", "Air quality typically deteriorates due to low mixing height", "Agricultural burning in Punjab/Haryana may spike PM2.5"] },
-      { months: [2, 3, 4], season: "Pre-Summer", insights: ["Rapid temperature rise expected through April-May", "Dust storms possible with rising thermal lapse rate", "UV index climbing — skin protection recommended", "Pre-monsoon thunderstorms likely in hills"] },
-      { months: [5, 6, 7, 8], season: "Monsoon", insights: ["Southwest monsoon active", "Heavy rainfall events expected in July-August", "Flooding risk in low-lying areas", "Humidity spike reduces felt temperature accuracy"] },
-      { months: [9, 10], season: "Post-Monsoon", insights: ["Temperature gradient stabilizing", "Air quality improves post-monsoon wash", "Clear skies support solar radiation peaks", "Night-time temperatures begin falling"] },
-    ],
-    South: [
-      { months: [0, 1, 2], season: "Dry Season", insights: ["Northeast monsoon receding", "Relatively dry and warm conditions", "Sea breeze moderates coastal temperatures", "Agricultural water stress possible"] },
-      { months: [3, 4, 5], season: "Pre-Monsoon", insights: ["Heat and humidity building", "Isolated thunderstorms common", "Cyclone watch period for Bay of Bengal", "UV levels peak — outdoor workers at risk"] },
-      { months: [6, 7, 8, 9], season: "Southwest Monsoon", insights: ["Heavy rainfall along Western Ghats", "Flood alerts for coastal districts", "Mosquito-borne disease risk elevated", "Strong winds from Arabian Sea arm"] },
-      { months: [10, 11], season: "Northeast Monsoon", insights: ["Rainfall activity shifts to Tamil Nadu coast", "Cyclone probability elevated", "Flooding risk for Chennai and surroundings", "Temperature remains mild"] },
+      { months: [11, 0, 1], season: "Winter", insights: ["Dense fog events likely", "Cold wave advisories", "Stubble burning impacts AQI"] },
+      { months: [2, 3, 4], season: "Pre-Summer", insights: ["Rapid temp rise in April", "Dust storms possible", "High UV index"] },
+      { months: [5, 6, 7, 8], season: "Monsoon", insights: ["Heavy July-August rain", "Flooding risk", "High humidity"] },
+      { months: [9, 10], season: "Post-Monsoon", insights: ["Temperature gradient stabilizing", "Air quality shift"] },
     ],
   };
   const regionData = seasons[region] || seasons.North;
@@ -132,18 +105,20 @@ const SEVERITY_STYLES = {
   high:   { bg: "rgba(239,68,68,0.1)",    border: "#EF4444", color: "#EF4444" },
   medium: { bg: "rgba(251,191,36,0.1)",   border: "#FBBF24", color: "#FBBF24" },
   info:   { bg: "rgba(56,189,248,0.1)",   border: "#38BDF8", color: "#38BDF8" },
-  stable: { bg: "rgba(34,197,94,0.1)",    border: "#22C55E", color: "#22C55E" },
 };
 
 export default function ClimateIntelligence({ selectedCity, currentWeather, forecast, aqiData, lightMode }) {
   const [aiSummary, setAiSummary] = useState("");
   const [loadingAI, setLoadingAI] = useState(false);
   const [aiError, setAiError] = useState(null);
+  const reportRef = useRef(null);
 
   const anomalies = selectedCity && currentWeather ? detectAnomalies(selectedCity, currentWeather) : [];
   const month = new Date().getMonth();
   const region = getCityRegion(selectedCity || "Delhi");
   const seasonData = getSeasonInsights(month, region);
+  const normTemp = SEASONAL_NORMS[region]?.[month] || 25;
+  const tempDiff = currentWeather ? currentWeather.temperature - normTemp : 0;
 
   const generateClimateReport = useCallback(async () => {
     const cacheKey = `climate_intel_${selectedCity}_${new Date().toDateString()}`;
@@ -151,7 +126,6 @@ export default function ClimateIntelligence({ selectedCity, currentWeather, fore
     if (cached) { setAiSummary(cached); return; }
 
     setLoadingAI(true);
-    setAiError(null);
     try {
       const response = await fetchAnalysis(selectedCity);
       const text = response.data.summary || "Analysis unavailable.";
@@ -162,136 +136,115 @@ export default function ClimateIntelligence({ selectedCity, currentWeather, fore
     } finally {
       setLoadingAI(false);
     }
-  }, [selectedCity, currentWeather, forecast, aqiData]);
+  }, [selectedCity]);
 
   useEffect(() => {
     if (selectedCity && currentWeather) {
-      const timer = setTimeout(generateClimateReport, 5000);
-      return () => clearTimeout(timer);
+      generateClimateReport();
     }
   }, [selectedCity, currentWeather]);
 
-  if (!selectedCity) {
-    return (
-      <div className="climate-intel-empty">
-        <FlaskConical size={40} className="ci-empty-icon" />
-        <p>Select a city to activate Research Lab</p>
-      </div>
-    );
-  }
+  const downloadReport = async () => {
+    try {
+      const { default: jsPDF } = await import("jspdf");
+      const { default: html2canvas } = await import("html2canvas");
+      const element = reportRef.current;
+      if (!element) return;
+
+      const canvas = await html2canvas(element, { scale: 2, backgroundColor: lightMode ? "#ffffff" : "#0f172a" });
+      const imgData = canvas.toDataURL("image/png");
+      const pdf = new jsPDF("p", "mm", "a4");
+      
+      // Official Header
+      pdf.setFillColor(15, 23, 42); 
+      pdf.rect(0, 0, 210, 40, "F");
+      
+      try {
+        pdf.addImage("/logo.png", "PNG", 10, 10, 50, 20);
+      } catch (e) {
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFontSize(24);
+        pdf.text("AtmosTrack Research", 15, 25);
+      }
+
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFontSize(10);
+      pdf.text("CLIMATE INTELLIGENCE LAB", 145, 12);
+      pdf.text(`DEVELOPER: SAUMYA TIWARI (B.TECH 2026)`, 145, 17);
+      pdf.text(`REPORT_ID: RL-${Math.random().toString(36).substr(2, 9).toUpperCase()}`, 145, 22);
+      pdf.text(`DATETIME: ${new Date().toLocaleString()}`, 145, 27);
+
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+      pdf.addImage(imgData, "PNG", 0, 45, pdfWidth, pdfHeight);
+
+      // Watermark
+      pdf.setTextColor(220, 220, 220);
+      pdf.setFontSize(40);
+      pdf.text("OFFICIAL ANALYSIS", 40, 160, { angle: 45 });
+
+      pdf.save(`AtmosTrack_Research_${selectedCity}.pdf`);
+    } catch (err) {
+      console.error("PDF Export Error:", err);
+    }
+  };
+
+  if (!selectedCity) return null;
 
   return (
-    <motion.div
-      className="climate-intel-panel"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
-      {/* Header */}
+    <motion.div className="climate-intel-panel" initial={{ opacity: 0 }} animate={{ opacity: 1 }} ref={reportRef}>
       <div className="ci-header">
         <div className="ci-header-left">
           <FlaskConical size={22} className="ci-icon" />
           <div>
-            <h3 className="ci-title">Climate Intelligence — {selectedCity}</h3>
-            <p className="ci-subtitle">AI-Powered Atmospheric Research & Pattern Analysis</p>
+            <h3 className="ci-title">Climate Intelligence Lab — {selectedCity}</h3>
+            <p className="ci-subtitle">Research-Grade Atmospheric Analysis</p>
           </div>
         </div>
-        <div className="ci-season-tag">{seasonData.season} Season</div>
+        <div className="flex gap-2">
+          <button onClick={downloadReport} className="flex items-center gap-2 px-3 py-1.5 bg-blue-500/10 text-blue-400 rounded-lg text-xs font-bold hover:bg-blue-500/20 transition-all">
+            <Download size={14} /> Export Report
+          </button>
+          <div className="ci-season-tag">{seasonData.season}</div>
+        </div>
       </div>
 
-      {/* Anomaly Detection */}
       <div className="ci-section">
-        <div className="ci-section-title">
-          <AlertCircle size={16} /> Atmospheric Anomaly Detection
+        <div className="ci-section-title"><History size={16} /> Climate Time Machine</div>
+        <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+          <div>
+            <div className="text-xs text-blue-200/60 uppercase font-bold tracking-widest">Seasonal Deviation</div>
+            <div className="text-2xl font-bold text-white flex items-center gap-2">
+              {tempDiff > 0 ? <ArrowUpRight className="text-red-400" /> : <ArrowDownRight className="text-blue-400" />}
+              {Math.abs(tempDiff).toFixed(1)}°C
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="text-xs text-blue-200/60 font-medium">Historical Normal ({seasonData.season})</div>
+            <div className="text-lg font-bold text-blue-200">{normTemp}°C</div>
+          </div>
         </div>
+      </div>
+
+      <div className="ci-section">
+        <div className="ci-section-title"><AlertCircle size={16} /> Anomalies</div>
         <div className="ci-anomaly-grid">
-          {anomalies.map((a, i) => {
-            const style = SEVERITY_STYLES[a.severity] || SEVERITY_STYLES.info;
-            return (
-              <motion.div
-                key={i}
-                className="ci-anomaly-card"
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.1 }}
-                style={{ background: style.bg, borderLeft: `3px solid ${style.border}` }}
-              >
-                <div className="ci-anomaly-top">
-                  <span className="ci-anomaly-icon">{a.icon}</span>
-                  <span className="ci-anomaly-label" style={{ color: style.color }}>{a.label}</span>
-                </div>
-                <p className="ci-anomaly-desc">{a.description}</p>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Seasonal Pattern Cards */}
-      <div className="ci-section">
-        <div className="ci-section-title">
-          <Globe size={16} /> {region} India — {seasonData.season} Atmospheric Patterns
-        </div>
-        <div className="ci-pattern-grid">
-          {seasonData.insights.map((insight, i) => (
-            <motion.div
-              key={i}
-              className="ci-pattern-card"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 + i * 0.08 }}
-            >
-              <TrendingUp size={13} className="ci-pattern-icon" />
-              <p>{insight}</p>
-            </motion.div>
+          {anomalies.map((a, i) => (
+            <div key={i} className="ci-anomaly-card" style={{ background: SEVERITY_STYLES[a.severity]?.bg || SEVERITY_STYLES.info.bg, borderLeft: `3px solid ${SEVERITY_STYLES[a.severity]?.border || SEVERITY_STYLES.info.border}` }}>
+              <div className="ci-anomaly-top">
+                <span className="ci-anomaly-icon">{a.icon}</span>
+                <span className="ci-anomaly-label">{a.label}</span>
+              </div>
+              <p className="ci-anomaly-desc text-xs mt-1 opacity-80">{a.description}</p>
+            </div>
           ))}
         </div>
       </div>
 
-      {/* AI Research Summary */}
       <div className="ci-section">
-        <div className="ci-section-title" style={{ justifyContent: "space-between" }}>
-          <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <Sparkles size={16} /> AI Research Summary
-          </span>
-          <button
-            className="ci-refresh-btn"
-            onClick={generateClimateReport}
-            disabled={loadingAI}
-            title="Regenerate AI summary"
-          >
-            <RefreshCw size={12} className={loadingAI ? "spin" : ""} />
-            {loadingAI ? "Generating…" : "Regenerate"}
-          </button>
-        </div>
-        <div className="ci-ai-summary-card">
-          <AnimatePresence mode="wait">
-            {loadingAI ? (
-              <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="ci-ai-loading">
-                <div className="ci-ai-skeleton" />
-                <div className="ci-ai-skeleton" style={{ width: "90%" }} />
-                <div className="ci-ai-skeleton" style={{ width: "75%" }} />
-                <p className="ci-ai-loading-text">Synthesizing atmospheric intelligence…</p>
-              </motion.div>
-            ) : aiError ? (
-              <motion.div key="error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="ci-ai-error">
-                <span>⚠️</span> {aiError}
-                <br /><br />
-                <em className="ci-fallback-note">
-                  Fallback intelligence: {selectedCity} is currently exhibiting {currentWeather?.weather_condition?.toLowerCase()} conditions
-                  at {currentWeather?.temperature}°C with {currentWeather?.humidity}% relative humidity.
-                  The AQI reading of {aqiData?.aqi} ({aqiData?.category}) indicates {aqiData?.aqi >= 3 ? "elevated" : "acceptable"} air quality standards.
-                  Regional wind patterns at {((currentWeather?.wind_speed || 0) * 3.6).toFixed(0)} km/h suggest {currentWeather?.wind_speed > 5 ? "active" : "calm"} atmospheric mixing.
-                </em>
-              </motion.div>
-            ) : (
-              <motion.div key="content" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="ci-ai-text">
-                {aiSummary.split("\n\n").map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
+        <div className="ci-section-title"><Sparkles size={16} /> AI Research Summary</div>
+        <div className="ci-ai-summary-card min-h-[100px]">
+          {loadingAI ? <div className="animate-pulse space-y-2"><div className="h-4 bg-white/10 rounded w-full"/><div className="h-4 bg-white/10 rounded w-3/4"/></div> : <p className="text-sm leading-relaxed opacity-90">{aiSummary || "Select a city to generate research insights."}</p>}
         </div>
       </div>
     </motion.div>

@@ -37,12 +37,12 @@ export default function SettingsPage() {
         <motion.section variants={item} className="p-8 shadow-lg" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)", borderRadius: "var(--r)" }}>
           <div className="flex items-center gap-3 mb-6">
             <Monitor className="text-orange-400" size={24} />
-            <h2 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Appearance</h2>
+            <h2 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>{t("theme")}</h2>
           </div>
 
           <div className="flex items-center justify-between p-6 rounded-2xl border" style={{ background: "var(--bg-2)", borderColor: "var(--card-border)" }}>
             <div>
-              <p className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>System Theme</p>
+              <p className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>{t("theme")}</p>
               <p className="text-sm" style={{ color: "var(--text-muted)" }}>Toggle between professional dark mode and high-visibility light mode.</p>
             </div>
             <button 
@@ -54,9 +54,26 @@ export default function SettingsPage() {
             </button>
           </div>
 
+          {/* Language Preference */}
+          <div className="flex items-center justify-between p-6 rounded-2xl border mt-4" style={{ background: "var(--bg-2)", borderColor: "var(--card-border)" }}>
+            <div>
+              <p className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>{t("language")}</p>
+              <p className="text-sm" style={{ color: "var(--text-muted)" }}>Select your preferred platform language.</p>
+            </div>
+            <select 
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              className="px-4 py-2 bg-white/5 border border-white/10 rounded-xl font-bold text-sm focus:border-orange-500 outline-none"
+              style={{ color: "var(--text-primary)", background: "var(--bg-1)" }}
+            >
+              <option value="en">English (US)</option>
+              <option value="hi">हिन्दी (India)</option>
+            </select>
+          </div>
+
           <div className="flex items-center justify-between p-6 rounded-2xl border mt-4" style={{ background: "var(--bg-2)", borderColor: "var(--card-border)" }}>
             <div className="w-full">
-              <p className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>Display Brightness</p>
+              <p className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>{t("brightness")}</p>
               <div className="flex items-center gap-4 mt-4">
                 <input 
                   type="range" 
@@ -73,7 +90,7 @@ export default function SettingsPage() {
 
           <div className="flex items-center justify-between p-6 rounded-2xl border mt-4" style={{ background: "var(--bg-2)", borderColor: "var(--card-border)" }}>
             <div className="flex-1">
-              <p className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>Theme Color</p>
+              <p className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>{t("primaryColor")}</p>
               <p className="text-sm" style={{ color: "var(--text-muted)" }}>Choose a custom default color for the application.</p>
             </div>
             <div className="flex items-center gap-3">
