@@ -1,5 +1,7 @@
 import { getAQIDescription } from "../utils/helpers";
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Activity, Shield, AlertTriangle, Info, Wind } from "lucide-react";
 
 const POLLUTANTS = (aqi) => [
   { label: "PM2.5", value: aqi.pm2_5, max: 75, color: "#F97316" },
@@ -10,7 +12,6 @@ const POLLUTANTS = (aqi) => [
   { label: "CO", value: aqi.co, max: 15400, color: "#EF4444" },
 ];
 
-// 🧠 Health recommendation
 function getHealthAdvice(aqi) {
   if (aqi <= 2)
     return "Air quality is excellent. Perfect for all outdoor activities! 🌿";
@@ -22,69 +23,55 @@ function getHealthAdvice(aqi) {
 }
 
 function getAQIColor(level) {
-  if (level <= 2) return { color: "#22C55E", bg: "rgba(34, 197, 94, 0.1)" };
-  if (level === 3) return { color: "#FCD34D", bg: "rgba(252, 211, 77, 0.1)" };
-  if (level === 4) return { color: "#F97316", bg: "rgba(249, 115, 22, 0.1)" };
-  return { color: "#EF4444", bg: "rgba(239, 68, 68, 0.1)" };
+  if (level <= 2) return { color: "#34D399", bg: "rgba(52, 211, 153, 0.15)" };
+  if (level === 3) return { color: "#FBBF24", bg: "rgba(251, 191, 36, 0.15)" };
+  if (level === 4) return { color: "#F97316", bg: "rgba(249, 115, 22, 0.15)" };
+  return { color: "#EF4444", bg: "rgba(239, 68, 68, 0.15)" };
 }
 
 function AQIGauge({ value, color, lightMode }) {
   const arc = Math.PI * 52;
   const fill = arc * (value / 5);
-  const trackColor = lightMode ? "rgba(15, 23, 42, 0.08)" : "rgba(255, 255, 255, 0.08)";
-  const centerTextColor = lightMode ? "#0f172a" : "white";
-  const subTextColor = lightMode ? "rgba(15, 23, 42, 0.5)" : "rgba(255, 255, 255, 0.6)";
+  const trackColor = "rgba(255, 255, 255, 0.05)";
+  const centerTextColor = "white";
+  const subTextColor = "rgba(255, 255, 255, 0.5)";
 
   return (
-    <div className="aqi-gauge-wrapper">
-      <svg width="140" height="85" viewBox="0 0 140 85" className="aqi-gauge">
-        {/* Background track */}
+    <div className="aqi-gauge-wrapper relative flex justify-center">
+      <svg width="160" height="100" viewBox="0 0 140 85" className="aqi-gauge">
+        <defs>
+          <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor={color} stopOpacity="0.8" />
+            <stop offset="100%" stopColor={color} />
+          </linearGradient>
+        </defs>
         <path
           d="M 20 75 A 52 52 0 0 1 120 75"
           fill="none"
           stroke={trackColor}
-          strokeWidth="12"
+          strokeWidth="10"
           strokeLinecap="round"
         />
-
-        {/* Filled arc */}
-        <path
+        <motion.path
           d="M 20 75 A 52 52 0 0 1 120 75"
           fill="none"
-          stroke={color}
-          strokeWidth="12"
+          stroke="url(#gaugeGradient)"
+          strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={`${fill} ${arc}`}
-          style={{
-            transition: "stroke-dasharray 1.5s cubic-bezier(0.23, 1, 0.32, 1)",
-            filter: `drop-shadow(0 0 12px ${color})`,
-          }}
+          initial={{ strokeDasharray: `0 ${arc}` }}
+          animate={{ strokeDasharray: `${fill} ${arc}` }}
+          transition={{ duration: 1.5, ease: "easeOut" }}
+          style={{ filter: `drop-shadow(0 0 8px ${color}80)` }}
         />
-
-        {/* Glow */}
-        <path
-          d="M 20 75 A 52 52 0 0 1 120 75"
-          fill="none"
-          stroke={color}
-          strokeWidth="12"
-          strokeLinecap="round"
-          strokeDasharray={`${fill} ${arc}`}
-          style={{
-            transition: "stroke-dasharray 1.5s cubic-bezier(0.23, 1, 0.32, 1)",
-            opacity: 0.4,
-            filter: `blur(4px)`,
-          }}
-        />
-
-        {/* Center text */}
         <text
           x="70"
           y="62"
           textAnchor="middle"
           fill={centerTextColor}
-          fontSize="28"
-          fontWeight="900"
-          fontFamily="'Space Grotesk', sans-serif"
+          fontSize="24"
+          fontWeight="800"
+          className="font-sans"
         >
           {value}
         </text>
@@ -93,129 +80,136 @@ function AQIGauge({ value, color, lightMode }) {
           y="78"
           textAnchor="middle"
           fill={subTextColor}
-          fontSize="12"
-          fontWeight="700"
-          fontFamily="'Space Grotesk', sans-serif"
+          fontSize="10"
+          fontWeight="600"
           letterSpacing="1"
         >
-          /5
+          AQI LEVEL
         </text>
       </svg>
     </div>
   );
 }
 
-function PollutantBar({ label, value, max, color }) {
+function PollutantBar({ label, value, max, color, index }) {
   const pct = Math.min((value / max) * 100, 100);
 
   return (
-    <div className="pollutant-item">
-      <div className="pollutant-label">
-        <span className="pollutant-name">{label}</span>
-        <span className="pollutant-value" style={{ color }}>
-          {value ?? "--"} µg/m³
+    <motion.div 
+      className="pollutant-item bg-white/5 rounded-xl p-3 border border-white/5"
+      initial={{ opacity: 0, x: -10 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: 0.1 + index * 0.05 }}
+    >
+      <div className="flex justify-between items-center mb-2">
+        <span className="text-xs font-bold text-blue-200/60 uppercase tracking-wider">{label}</span>
+        <span className="text-sm font-bold" style={{ color }}>
+          {value ?? "--"} <span className="text-[10px] opacity-60">µg/m³</span>
         </span>
       </div>
-
-      <div className="pollutant-bar">
-        <div
-          className="pollutant-fill"
+      <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+        <motion.div
+          initial={{ width: 0 }}
+          animate={{ width: `${pct}%` }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="h-full rounded-full"
           style={{
-            width: `${pct}%`,
             background: color,
-            transition: "width 1s cubic-bezier(0.23, 1, 0.32, 1)",
-            boxShadow: `0 0 12px ${color}`,
+            boxShadow: `0 0 10px ${color}40`,
           }}
         />
       </div>
-
-      <div className="pollutant-meter" style={{ borderColor: `${color}30` }} />
-    </div>
+    </motion.div>
   );
 }
 
 export default function AQICard({ aqi, lightMode }) {
   if (!aqi) return null;
 
-  const [mounted, setMounted] = useState(false);
   const aqiColor = getAQIColor(aqi.aqi);
   const pollutants = POLLUTANTS(aqi);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   return (
-    <div className={`advanced-aqi shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 ${mounted ? "visible" : ""}`} style={{ borderRadius: '24px' }}>
-      {/* 🎨 Header with status */}
-      <div className="aqi-header">
+    <motion.div 
+      className="advanced-aqi relative overflow-hidden bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl p-6 h-full"
+      style={{ borderRadius: '24px' }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -5, scale: 1.01 }}
+      transition={{ duration: 0.5 }}
+    >
+      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-white/10 to-transparent rounded-full -mr-16 -mt-16 blur-2xl pointer-events-none" />
+      
+      <div className="flex justify-between items-start mb-6">
         <div>
-          <div className="aqi-title">Air Quality Index</div>
-          <div className="aqi-subtitle">Health Assessment</div>
+          <div className="flex items-center gap-2 text-white font-bold text-xl">
+            <Wind size={20} className="text-blue-400" />
+            Air Quality Index
+          </div>
+          <div className="text-blue-200/60 text-sm mt-1">Real-time Atmospheric Quality</div>
         </div>
         <div
-          className="aqi-badge"
+          className="px-4 py-1.5 rounded-full text-xs font-black tracking-widest border"
           style={{
             background: aqiColor.bg,
             color: aqiColor.color,
-            borderColor: `${aqiColor.color}50`,
+            borderColor: `${aqiColor.color}40`,
           }}
         >
-          {getAQIDescription(aqi.aqi)}
+          {getAQIDescription(aqi.aqi).toUpperCase()}
         </div>
       </div>
 
-      {/* 📊 Main gauge and info */}
-      <div className="aqi-main">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center mb-8">
         <AQIGauge value={aqi.aqi} color={aqiColor.color} lightMode={lightMode} />
-
-        <div className="aqi-info">
-          <p className="aqi-advice">{getHealthAdvice(aqi.aqi)}</p>
-          <div className="aqi-level-indicator">
-            <div className="aqi-level">
-              <span className="level-dot" style={{ background: "#22C55E" }} />
-              <span className="level-text">Good (0-2)</span>
+        
+        <div className="space-y-4">
+          <div className="bg-white/5 border border-white/5 rounded-2xl p-4">
+            <div className="flex gap-3 items-start">
+              <Shield className="text-orange-400 shrink-0 mt-0.5" size={16} />
+              <p className="text-sm text-blue-100 leading-relaxed italic">"{getHealthAdvice(aqi.aqi)}"</p>
             </div>
-            <div className="aqi-level">
-              <span className="level-dot" style={{ background: "#FCD34D" }} />
-              <span className="level-text">Moderate (3)</span>
-            </div>
-            <div className="aqi-level">
-              <span className="level-dot" style={{ background: "#F97316" }} />
-              <span className="level-text">Poor (4)</span>
-            </div>
-            <div className="aqi-level">
-              <span className="level-dot" style={{ background: "#EF4444" }} />
-              <span className="level-text">Severe (5)</span>
-            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              { label: "Good", color: "#34D399" },
+              { label: "Moderate", color: "#FBBF24" },
+              { label: "Poor", color: "#F97316" },
+              { label: "Severe", color: "#EF4444" },
+            ].map((l) => (
+              <div key={l.label} className="flex items-center gap-2 bg-white/5 px-2 py-1.5 rounded-lg border border-white/5">
+                <div className="w-1.5 h-1.5 rounded-full" style={{ background: l.color }} />
+                <span className="text-[10px] font-bold text-blue-100/60 uppercase">{l.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* 💨 Pollutants breakdown */}
-      <div className="pollutant-section">
-        <div className="pollutant-header">
-          <h3 className="pollutant-title">Pollutant Levels</h3>
-          <span className="pollutant-unit">µg/m³</span>
+      <div className="space-y-4">
+        <div className="flex justify-between items-center px-1">
+          <h3 className="text-xs font-black text-blue-200/40 uppercase tracking-[0.2em]">Pollutant Analysis</h3>
+          <span className="text-[10px] text-blue-200/40 font-bold">LATEST MONITORING</span>
         </div>
 
-        <div className="pollutant-grid">
-          {pollutants.map((p) => (
+        <div className="grid grid-cols-2 gap-3">
+          {pollutants.map((p, i) => (
             <PollutantBar
               key={p.label}
               label={p.label}
               value={p.value}
               max={p.max}
               color={p.color}
+              index={i}
             />
           ))}
         </div>
       </div>
 
-      {/* 📌 Footer note */}
-      <div className="aqi-footer">
-        <span>ℹ️</span> Based on latest monitoring data. Updated continuously.
+      <div className="mt-6 pt-4 border-t border-white/5 flex items-center gap-2 text-[10px] font-bold text-blue-200/30 uppercase tracking-wider">
+        <Info size={10} />
+        <span>Based on real-time sensor array data. Updates every 15m.</span>
       </div>
-    </div>
+    </motion.div>
   );
 }

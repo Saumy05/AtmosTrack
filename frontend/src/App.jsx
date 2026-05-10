@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import { WeatherProvider, PageErrorBoundary } from "./context/WeatherContext";
 import { AuthProvider } from "./context/AuthContext";
 import AppLayout from "./layouts/AppLayout";
@@ -85,6 +86,7 @@ export default function App() {
     <AuthProvider>
       <WeatherProvider>
         <AppContent />
+        <Analytics />
       </WeatherProvider>
     </AuthProvider>
   );

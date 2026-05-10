@@ -4,9 +4,10 @@ import {
   signInWithEmailAndPassword, 
   createUserWithEmailAndPassword, 
   signOut, 
-  sendEmailVerification 
+  sendEmailVerification,
+  signInWithPopup
 } from "firebase/auth";
-import { auth } from "../firebase";
+import { auth, googleProvider } from "../firebase";
 
 const AuthContext = createContext(null);
 
@@ -32,6 +33,10 @@ export function AuthProvider({ children }) {
     return userCredential;
   };
 
+  const signInWithGoogle = () => {
+    return signInWithPopup(auth, googleProvider);
+  };
+
   const logout = () => {
     return signOut(auth);
   };
@@ -43,6 +48,7 @@ export function AuthProvider({ children }) {
       firebaseReady: true,
       signInWithEmail, 
       signUpWithEmail, 
+      signInWithGoogle,
       logout
     }}>
       {children}

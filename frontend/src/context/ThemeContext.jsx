@@ -7,6 +7,14 @@ export function ThemeProvider({ children }) {
     return localStorage.getItem("atmostrack_theme") === "light";
   });
 
+  const [brightness, setBrightness] = useState(() => {
+    return localStorage.getItem("atmostrack_brightness") || "100";
+  });
+
+  const [primaryColor, setPrimaryColor] = useState(() => {
+    return localStorage.getItem("atmostrack_primary_color") || ""; 
+  });
+
   useEffect(() => {
     if (isLightMode) {
       document.documentElement.classList.add("light-mode");
@@ -17,10 +25,25 @@ export function ThemeProvider({ children }) {
     }
   }, [isLightMode]);
 
+  useEffect(() => {
+    document.documentElement.style.filter = `brightness(${brightness}%)`;
+    localStorage.setItem("atmostrack_brightness", brightness);
+  }, [brightness]);
+
+  useEffect(() => {
+    if (primaryColor) {
+      document.documentElement.style.setProperty("--primary", primaryColor);
+      localStorage.setItem("atmostrack_primary_color", primaryColor);
+    } else {
+      document.documentElement.style.removeProperty("--primary");
+      localStorage.removeItem("atmostrack_primary_color");
+    }
+  }, [primaryColor]);
+
   const toggleTheme = () => setIsLightMode(!isLightMode);
 
   return (
-    <ThemeContext.Provider value={{ isLightMode, toggleTheme }}>
+    <ThemeContext.Provider value={{ isLightMode, toggleTheme, brightness, setBrightness, primaryColor, setPrimaryColor }}>
       {children}
     </ThemeContext.Provider>
   );

@@ -22,20 +22,27 @@ import {
 function QuickStatCard({ icon: Icon, label, value, unit, color, delay }) {
   return (
     <motion.div
-      className="at-stat-card shadow-md hover:shadow-xl transition-all duration-300"
-      style={{ "--stat-color": color, borderRadius: '24px', border: 'none' }}
+      className="at-stat-card shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:shadow-[0_8px_32px_rgba(255,153,51,0.15)] transition-all duration-300 relative overflow-hidden group"
+      style={{ 
+        "--stat-color": color, 
+        borderRadius: '24px', 
+        border: '1px solid rgba(255,255,255,0.1)',
+        background: 'rgba(255,255,255,0.05)',
+        backdropFilter: 'blur(16px)'
+      }}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -5, scale: 1.02 }}
       transition={{ delay, duration: 0.4 }}
     >
-      <div className="at-stat-icon" style={{ background: `${color}20`, color, borderRadius: '14px' }}>
+      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      <div className="at-stat-icon relative z-10" style={{ background: `${color}20`, color, borderRadius: '14px', filter: 'drop-shadow(0 0 8px rgba(255,255,255,0.2))' }}>
         <Icon size={18} />
       </div>
-      <div className="at-stat-body">
-        <div className="at-stat-label">{label}</div>
-        <div className="at-stat-value">
-          {value}<span className="at-stat-unit">{unit}</span>
+      <div className="at-stat-body relative z-10">
+        <div className="at-stat-label text-blue-100/80 font-medium">{label}</div>
+        <div className="at-stat-value text-white drop-shadow-sm">
+          {value}<span className="at-stat-unit text-blue-200/60">{unit}</span>
         </div>
       </div>
     </motion.div>
@@ -63,25 +70,31 @@ function SeverityScore({ weather, aqi }) {
   }, [weather, aqi]);
 
   if (!score && score !== 0) return null;
-  const color = score >= 75 ? "#22c55e" : score >= 50 ? "#f59e0b" : score >= 25 ? "#f97316" : "#ef4444";
+  const color = score >= 75 ? "#34d399" : score >= 50 ? "#fbbf24" : score >= 25 ? "#f97316" : "#ef4444";
   const label = score >= 75 ? "Favorable" : score >= 50 ? "Moderate" : score >= 25 ? "Unfavorable" : "Hazardous";
 
   return (
     <motion.div
-      className="at-severity-card shadow-md hover:shadow-xl transition-all duration-300"
-      style={{ borderRadius: '24px', border: 'none' }}
+      className="at-severity-card shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:shadow-[0_8px_32px_rgba(255,153,51,0.15)] transition-all duration-300 relative overflow-hidden group"
+      style={{ 
+        borderRadius: '24px', 
+        border: '1px solid rgba(255,255,255,0.1)',
+        background: 'rgba(255,255,255,0.05)',
+        backdropFilter: 'blur(16px)'
+      }}
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       whileHover={{ y: -5, scale: 1.02 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="at-severity-header">
-        <Activity size={16} />
+      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      <div className="at-severity-header text-blue-100/80 font-medium relative z-10">
+        <Activity size={16} className="text-orange-400" />
         <span>Environmental Severity Score</span>
       </div>
-      <div className="at-severity-body">
+      <div className="at-severity-body relative z-10">
         <div className="at-severity-ring" style={{ "--score-color": color }}>
-          <svg viewBox="0 0 100 100" className="at-severity-svg">
+          <svg viewBox="0 0 100 100" className="at-severity-svg drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]">
             <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="8" />
             <circle
               cx="50" cy="50" r="40" fill="none"
@@ -89,12 +102,12 @@ function SeverityScore({ weather, aqi }) {
               strokeDasharray={`${score * 2.51} 251`}
               strokeLinecap="round"
               transform="rotate(-90 50 50)"
-              style={{ transition: "stroke-dasharray 1s ease" }}
+              style={{ transition: "stroke-dasharray 1s ease", filter: `drop-shadow(0 0 6px ${color}80)` }}
             />
           </svg>
           <div className="at-severity-score-text">
-            <span className="at-severity-num" style={{ color }}>{score}</span>
-            <span className="at-severity-label" style={{ color }}>{label}</span>
+            <span className="at-severity-num text-white drop-shadow-md">{score}</span>
+            <span className="at-severity-label font-medium" style={{ color }}>{label}</span>
           </div>
         </div>
       </div>
@@ -220,13 +233,32 @@ export default function DashboardPage() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
           >
-            <div className="at-welcome-hero">
-              <div className="at-welcome-globe">🌏</div>
-              <h2>Welcome to AtmosTrack</h2>
-              <p className="at-welcome-desc">
+            <div className="at-welcome-hero relative overflow-hidden bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-12 shadow-[0_8px_32px_rgba(0,0,0,0.2)] mb-10 z-10 text-center">
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-orange-500/10 mix-blend-overlay pointer-events-none"></div>
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[150%] h-[150%] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-orange-400/20 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+              
+              <motion.div 
+                className="mx-auto w-32 h-32 mb-8 relative z-10"
+                animate={{ y: [-10, 10, -10] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-orange-400 rounded-full blur-2xl opacity-40 animate-pulse"></div>
+                <motion.div 
+                  className="relative text-[80px] flex items-center justify-center h-full drop-shadow-[0_0_25px_rgba(255,255,255,0.8)]"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                >
+                  🌏
+                </motion.div>
+              </motion.div>
+              
+              <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-orange-200 drop-shadow-lg mb-4 relative z-10">
+                Welcome to AtmosTrack
+              </h2>
+              <p className="text-lg text-blue-100/80 max-w-2xl mx-auto mb-2 relative z-10">
                 AI-Powered Atmospheric Intelligence &amp; Climate Analytics Platform
               </p>
-              <p className="at-welcome-hint">
+              <p className="text-sm text-orange-200/60 relative z-10">
                 Select a city from the grid below or search above to activate the full intelligence suite
               </p>
             </div>
@@ -242,31 +274,31 @@ export default function DashboardPage() {
               ].map((f) => (
                 <motion.div 
                   key={f.label} 
-                  className={`at-welcome-feature-card ${f.pro ? 'at-feature-pro' : ''} shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer`} 
+                  className={`dashboard-feature-card ${f.pro ? 'at-feature-pro' : ''} shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:shadow-[0_8px_32px_rgba(255,153,51,0.2)] transition-all duration-300 cursor-pointer`} 
                   whileHover={{ scale: 1.05, y: -4 }}
                   whileTap={{ scale: 0.98 }}
-                  style={{ position: 'relative', borderRadius: '20px', border: 'none', background: 'var(--card-bg)' }}
+                  style={{ position: 'relative', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(10px)', padding: '20px', display: 'flex', alignItems: 'center', gap: '12px', color: '#fff' }}
                 >
-                  <span style={{ fontSize: '20px' }}>{f.icon}</span> <span style={{ fontWeight: 600 }}>{f.label}</span>
+                  <span style={{ fontSize: '24px', filter: 'drop-shadow(0 0 8px rgba(255,255,255,0.5))' }}>{f.icon}</span> <span style={{ fontWeight: 600, letterSpacing: '0.5px' }}>{f.label}</span>
                   {f.pro && (
                     <span style={{ 
                       position: 'absolute', top: '-8px', right: '-8px', 
-                      fontSize: '8px', background: 'linear-gradient(135deg, #ff9933, #ff5500)', color: '#fff', 
-                      padding: '3px 6px', borderRadius: '6px', fontWeight: '900', boxShadow: '0 4px 8px rgba(255,153,51,0.3)' 
+                      fontSize: '9px', background: 'linear-gradient(135deg, #ff9933, #ff5500)', color: '#fff', 
+                      padding: '4px 8px', borderRadius: '8px', fontWeight: '900', boxShadow: '0 4px 12px rgba(255,153,51,0.4)', border: '1px solid rgba(255,255,255,0.2)' 
                     }}>PRO</span>
                   )}
                 </motion.div>
               ))}
             </div>
 
-            <div className="at-welcome-city-grid">
-              <div className="at-section-label">Quick City Select</div>
+            <div className="at-welcome-city-grid relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8 shadow-xl">
+              <div className="at-section-label text-white/80 font-bold text-xl mb-6 border-b border-white/10 pb-4">Quick City Select</div>
               <IndianCityGrid onSelect={handleSelect} selectedCity={selectedCity} />
             </div>
 
             {trackedCities.length > 0 && (
-              <div className="at-welcome-tracked">
-                <div className="at-section-label">Recent Cities</div>
+              <div className="at-welcome-tracked relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-xl">
+                <div className="at-section-label text-white/80 font-bold text-xl mb-6 border-b border-white/10 pb-4">Recent Cities</div>
                 <TrackedCities
                   cities={trackedCities}
                   selectedCity={selectedCity}

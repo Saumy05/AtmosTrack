@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Shirt, Sparkles, Sun, Droplets, Umbrella, Activity, Star } from "lucide-react";
+import { Shirt, Sparkles, Sun, Droplets, Umbrella, Activity, Star, Info } from "lucide-react";
 
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 
-// Rule-based fallback wardrobe recommendation
 function buildFallbackWardrobe(weather, city) {
   const temp = weather?.temperature || 25;
   const humidity = weather?.humidity || 50;
@@ -14,23 +13,19 @@ function buildFallbackWardrobe(weather, city) {
 
   let outfit, fabric, uvProtection, monsoonTip, healthNote, activityWindow;
 
-  // Outfit
   if (temp > 38) outfit = "Lightweight loose kurta or linen shirt with cotton trousers. Avoid dark colors that absorb heat. A cotton dupatta/stole for sun protection.";
   else if (temp > 30) outfit = "Breathable cotton shirt with light trousers or cotton salwar. Short sleeves recommended. Light-colored fabrics.";
-  else if (temp > 22) outfit = "Comfortable cotton or linen clothing. A light jacket or cardigan for evenings. Jeans or chinos work well.";
+  else if (temp > 22) outfit = "Comfortable cotton or linen clothing. A light jacket or cardigan for evenings. Chinos work well.";
   else if (temp > 15) outfit = "Full-sleeve shirt or kurta with a light jacket or shawl. Layering is ideal — mornings and evenings will be cool.";
   else outfit = "Warm woolen sweater or fleece jacket with full pants. A scarf and thermal inner layer recommended for outdoor activities.";
 
-  // Fabric
   if (temp > 32 || humidity > 70) fabric = "Cotton or Linen — breathable, moisture-wicking natural fibers";
   else if (temp > 20) fabric = "Cotton or Light Polyester blend — comfortable in moderate temperatures";
   else fabric = "Wool or Fleece — insulating fabrics to retain body heat";
 
-  // UV Protection
   const uvLevel = temp > 35 ? "Extreme" : temp > 28 ? "High" : temp > 20 ? "Moderate" : "Low";
   uvProtection = `${uvLevel} UV Index — ${temp > 30 ? "Apply SPF 50+ sunscreen every 2 hours, wear UV-protective sunglasses and a wide-brim hat" : temp > 20 ? "SPF 30 recommended for outdoor activities longer than 30 minutes" : "Minimal UV risk, standard precautions apply"}`;
 
-  // Monsoon tip
   if (condition === "Rain" || (month >= 5 && month <= 9 && humidity > 70)) {
     monsoonTip = "Carry a compact umbrella or poncho. Wear quick-dry fabrics. Avoid silk and heavy cotton that holds moisture. Keep footwear slip-resistant for wet surfaces.";
   } else if (wind > 30) {
@@ -39,7 +34,6 @@ function buildFallbackWardrobe(weather, city) {
     monsoonTip = `No rain expected today. ${condition === "Haze" ? "Light mist possible — a thin layer protects against particulate matter." : "Conditions are dry — moisturize exposed skin to prevent dehydration of skin cells."}`;
   }
 
-  // Health note
   if (humidity > 80 && temp > 30) {
     healthNote = `High heat-humidity index in ${city}. Risk of heat cramps and exhaustion. Drink ORS solutions if sweating heavily. Avoid consuming heavy meals before outdoor activity.`;
   } else if (temp < 12) {
@@ -48,8 +42,6 @@ function buildFallbackWardrobe(weather, city) {
     healthNote = `Comfortable conditions for ${city}. Stay adequately hydrated (2-3 L/day). Listen to your body and take shade breaks if you feel overheated.`;
   }
 
-  // Activity window
-  const hour = new Date().getHours();
   if (temp > 35) {
     activityWindow = "Best outdoor time: 5:30–7:30 AM and 6:30–8:30 PM. Avoid 10 AM–5 PM.";
   } else if (temp > 28) {
@@ -64,10 +56,10 @@ function buildFallbackWardrobe(weather, city) {
 const WARDROBE_FIELDS = [
   { key: "outfit",         icon: Shirt,      label: "Recommended Outfit",      color: "#F97316" },
   { key: "fabric",         icon: Star,       label: "Fabric Intelligence",     color: "#A855F7" },
-  { key: "uvProtection",   icon: Sun,        label: "UV Protection Advisory",  color: "#F59E0B" },
+  { key: "uvProtection",   icon: Sun,        label: "UV Protection Advisory",  color: "#FBBF24" },
   { key: "monsoonTip",     icon: Umbrella,   label: "Weather Gear Tip",        color: "#38BDF8" },
   { key: "healthNote",     icon: Activity,   label: "Health & Wellness Note",  color: "#EC4899" },
-  { key: "activityWindow", icon: Droplets,   label: "Optimal Activity Window", color: "#22C55E" },
+  { key: "activityWindow", icon: Droplets,   label: "Optimal Activity Window", color: "#34D399" },
 ];
 
 export default function OutfitRecommender({ weather, selectedCity }) {
@@ -75,7 +67,6 @@ export default function OutfitRecommender({ weather, selectedCity }) {
   const [loading, setLoading] = useState(false);
   const [aiMode, setAiMode] = useState(false);
 
-  // Always show rule-based immediately
   useEffect(() => {
     if (weather) {
       const fallback = buildFallbackWardrobe(weather, selectedCity);
@@ -83,7 +74,6 @@ export default function OutfitRecommender({ weather, selectedCity }) {
     }
   }, [weather, selectedCity]);
 
-  // Enrich with AI after delay
   useEffect(() => {
     if (weather) {
       const timer = setTimeout(() => fetchAIRecommendation(), 8000);
@@ -94,7 +84,7 @@ export default function OutfitRecommender({ weather, selectedCity }) {
   const fetchAIRecommendation = async () => {
     if (!API_KEY) return;
 
-    const cacheKey = `outfit_v2_${selectedCity}_${new Date().getHours()}`;
+    const cacheKey = `outfit_v3_${selectedCity}_${new Date().getHours()}`;
     const cached = sessionStorage.getItem(cacheKey);
     if (cached) {
       try {
@@ -104,26 +94,14 @@ export default function OutfitRecommender({ weather, selectedCity }) {
       return;
     }
 
-    const minuteKey = `ai_outfit_calls_${new Date().getMinutes()}`;
-    const minuteCalls = parseInt(localStorage.getItem(minuteKey) || "0");
-    if (minuteCalls >= 3) return;
-
     setLoading(true);
     try {
       const prompt = `
 You are an AI fashion and health advisor specialized in Indian climate.
 Analyze weather in ${selectedCity || "India"}: Temp ${weather.temperature}°C, Feels like ${weather.feels_like}°C, Condition ${weather.weather_condition}, Humidity ${weather.humidity}%, Wind ${(weather.wind_speed * 3.6).toFixed(0)} km/h.
 
-Return a JSON object with exactly these 6 keys (each 30-60 words):
-{
-  "outfit": "Specific clothing recommendation for this weather",
-  "fabric": "Best fabric type and why it suits these conditions",
-  "uvProtection": "UV risk level and sun protection advice with SPF recommendation",
-  "monsoonTip": "Rain/wind/weather gear advice specific to current conditions",
-  "healthNote": "Health and wellness advisory relevant to this climate",
-  "activityWindow": "Best hours for outdoor activity today with reasoning"
-}
-Return ONLY valid JSON, no markdown.
+Return a JSON object with: outfit, fabric, uvProtection, monsoonTip, healthNote, activityWindow.
+Return ONLY valid JSON.
       `;
 
       const response = await fetch(
@@ -141,16 +119,12 @@ Return ONLY valid JSON, no markdown.
       if (!response.ok) throw new Error(`API ${response.status}`);
       const data = await response.json();
       const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!rawText) throw new Error("Empty response");
-
       const parsed = JSON.parse(rawText);
       setRecommendation(parsed);
       setAiMode(true);
       sessionStorage.setItem(cacheKey, JSON.stringify(parsed));
-      localStorage.setItem(minuteKey, (minuteCalls + 1).toString());
     } catch (err) {
       console.error("Outfit AI Error:", err.message);
-      // Keep rule-based recommendation
     } finally {
       setLoading(false);
     }
@@ -160,64 +134,82 @@ Return ONLY valid JSON, no markdown.
 
   return (
     <motion.div 
-      className="outfit-card-v2 glass-panel premium-card shadow-lg hover:shadow-xl transition-all duration-300"
+      className="relative overflow-hidden bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl p-6"
+      style={{ borderRadius: '24px' }}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      whileHover={{ scale: 1.01 }}
-      style={{ borderRadius: '24px' }}
+      whileHover={{ scale: 1.005 }}
+      transition={{ duration: 0.6 }}
     >
-      <div className="card-header">
-        <Shirt className="card-icon" size={20} />
-        <div>
-          <h3>AI Smart Wardrobe</h3>
-          <p className="outfit-mode-tag">
-            {loading ? "🔄 AI consulting…" : aiMode ? "✨ AI-Enhanced" : "⚡ Climate-Based"}
-          </p>
+      <div className="absolute top-0 left-0 w-64 h-64 bg-purple-500/5 rounded-full blur-[100px] -ml-32 -mt-32 pointer-events-none" />
+      
+      <div className="flex justify-between items-center mb-6 relative z-10">
+        <div className="flex items-center gap-3">
+          <div className="p-2.5 bg-indigo-500/10 rounded-xl text-indigo-400 border border-indigo-500/20 shadow-lg shadow-indigo-500/5">
+            <Shirt size={20} />
+          </div>
+          <div>
+            <h3 className="text-white font-bold text-xl tracking-tight">AI Smart Wardrobe</h3>
+            <div className="flex items-center gap-2 mt-0.5">
+              <div className={`w-1.5 h-1.5 rounded-full ${loading ? 'bg-indigo-400 animate-pulse' : 'bg-emerald-400'}`} />
+              <p className="text-indigo-200/50 text-[10px] font-black uppercase tracking-widest">
+                {loading ? "Optimizing Selection…" : aiMode ? "Personalized Neural Fit" : "Climate-Adaptive Logic"}
+              </p>
+            </div>
+          </div>
         </div>
-        <Sparkles className="ai-badge-icon" size={14} />
+        <Sparkles size={16} className={`text-indigo-400 ${loading ? 'animate-pulse' : 'opacity-50'}`} />
       </div>
 
-      <div className="outfit-weather-strip">
-        <span className="outfit-temp-badge">{weather.temperature?.toFixed(0)}°C</span>
-        <span className="outfit-cond-badge">{weather.weather_condition}</span>
-        <span className="outfit-humidity-badge">💧 {weather.humidity}%</span>
+      <div className="flex gap-2 mb-8 relative z-10">
+        <div className="bg-white/5 border border-white/5 px-4 py-2 rounded-2xl flex items-center gap-3">
+          <span className="text-2xl font-black text-white">{weather.temperature?.toFixed(0)}°</span>
+          <div className="h-6 w-[1px] bg-white/10" />
+          <span className="text-xs font-bold text-blue-200/60 uppercase tracking-widest">{weather.weather_condition}</span>
+        </div>
+        <div className="bg-white/5 border border-white/5 px-4 py-2 rounded-2xl flex items-center gap-2">
+          <Droplets size={14} className="text-blue-400" />
+          <span className="text-xs font-bold text-white/80">{weather.humidity}% Humidity</span>
+        </div>
       </div>
 
-      <AnimatePresence mode="wait">
-        {recommendation ? (
-          <motion.div
-            key="content"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="outfit-details-grid"
-          >
-            {WARDROBE_FIELDS.map(({ key, icon: Icon, label, color }, i) => (
+      <div className="space-y-4 relative z-10 max-h-[450px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-white/10">
+        <AnimatePresence mode="popLayout">
+          {recommendation ? (
+            WARDROBE_FIELDS.map(({ key, icon: Icon, label, color }, i) => (
               recommendation[key] && (
                 <motion.div
                   key={key}
-                  className="wardrobe-detail-row"
-                  initial={{ opacity: 0, x: -10 }}
+                  className="group relative bg-white/[0.03] border border-white/5 p-4 rounded-2xl hover:bg-white/[0.05] transition-colors duration-300"
+                  initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.07 }}
-                  style={{ borderLeft: `3px solid ${color}30` }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
                 >
-                  <div className="wardrobe-row-icon" style={{ color, background: `${color}18` }}>
-                    <Icon size={13} />
-                  </div>
-                  <div className="wardrobe-row-content">
-                    <div className="wardrobe-row-label" style={{ color }}>{label}</div>
-                    <p className="wardrobe-row-value">{recommendation[key]}</p>
+                  <div className="flex gap-4">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-inner" style={{ background: `${color}15`, color: color, border: `1px solid ${color}20` }}>
+                      <Icon size={18} />
+                    </div>
+                    <div className="space-y-1">
+                      <div className="text-[10px] font-black uppercase tracking-[0.15em]" style={{ color }}>{label}</div>
+                      <p className="text-sm text-blue-100/70 leading-relaxed font-medium">{recommendation[key]}</p>
+                    </div>
                   </div>
                 </motion.div>
               )
-            ))}
-          </motion.div>
-        ) : (
-          <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="loading-shimmer">
-            Building wardrobe profile…
-          </motion.div>
-        )}
-      </AnimatePresence>
+            ))
+          ) : (
+            <div className="py-20 text-center animate-pulse text-blue-200/30 text-sm font-bold uppercase tracking-widest">
+              Curating your climate profile…
+            </div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <div className="mt-6 pt-4 border-t border-white/5 flex items-center gap-2 text-[10px] font-bold text-blue-200/30 uppercase tracking-wider relative z-10">
+        <Info size={10} />
+        <span>Health-aware suggestions for {selectedCity}.</span>
+      </div>
     </motion.div>
   );
 }
+

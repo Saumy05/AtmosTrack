@@ -82,7 +82,7 @@ export default function CityComparison({ lightMode }) {
   }, [cityA, cityB]);
 
   const chartData = compared && dataA && dataB
-    ? METRICS.map(m => ({
+    ? METRICS.filter(m => m.key !== 'pressure').map(m => ({
         metric: m.label,
         [cityA]: parseFloat((dataA[m.key] || 0).toFixed(1)),
         [cityB]: parseFloat((dataB[m.key] || 0).toFixed(1)),
@@ -228,6 +228,7 @@ export default function CityComparison({ lightMode }) {
                   <Tooltip
                     contentStyle={{ background: tooltipBg, border: "1px solid rgba(120,180,255,0.2)", borderRadius: 10 }}
                     labelStyle={{ color: textColor }}
+                    cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }}
                   />
                   <Legend wrapperStyle={{ fontSize: 11, color: textColor }} />
                   <Bar dataKey={cityA} fill="#F97316" radius={[4, 4, 0, 0]} maxBarSize={40} />

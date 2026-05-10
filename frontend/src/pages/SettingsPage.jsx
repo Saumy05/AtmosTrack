@@ -4,7 +4,7 @@ import { Moon, Sun, Monitor, Bell, Shield, Database, Trash2, FlaskConical } from
 import { useWeatherContext } from "../context/WeatherContext";
 
 export default function SettingsPage() {
-  const { isLightMode, toggleTheme } = useTheme();
+  const { isLightMode, toggleTheme, brightness, setBrightness, primaryColor, setPrimaryColor } = useTheme();
   const { trackedCities, removeCityData } = useWeatherContext();
 
   const container = {
@@ -52,6 +52,45 @@ export default function SettingsPage() {
               {isLightMode ? <Sun size={20} /> : <Moon size={20} />}
               {isLightMode ? "Light Mode" : "Dark Mode"}
             </button>
+          </div>
+
+          <div className="flex items-center justify-between p-6 rounded-2xl border mt-4" style={{ background: "var(--bg-2)", borderColor: "var(--card-border)" }}>
+            <div className="w-full">
+              <p className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>Display Brightness</p>
+              <div className="flex items-center gap-4 mt-4">
+                <input 
+                  type="range" 
+                  min="50" 
+                  max="100" 
+                  value={brightness} 
+                  onChange={(e) => setBrightness(e.target.value)}
+                  className="w-full accent-orange-500"
+                />
+                <span className="font-bold" style={{ color: "var(--text-primary)" }}>{brightness}%</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between p-6 rounded-2xl border mt-4" style={{ background: "var(--bg-2)", borderColor: "var(--card-border)" }}>
+            <div className="flex-1">
+              <p className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>Theme Color</p>
+              <p className="text-sm" style={{ color: "var(--text-muted)" }}>Choose a custom default color for the application.</p>
+            </div>
+            <div className="flex items-center gap-3">
+              <input 
+                type="color" 
+                value={primaryColor || "#ff9933"} 
+                onChange={(e) => setPrimaryColor(e.target.value)}
+                className="w-10 h-10 rounded cursor-pointer border-0 p-0"
+                style={{ background: "transparent" }}
+              />
+              <button 
+                onClick={() => setPrimaryColor("")} 
+                className="text-xs px-3 py-1 bg-slate-200 text-slate-800 rounded-lg hover:bg-slate-300 font-bold"
+              >
+                Reset
+              </button>
+            </div>
           </div>
         </motion.section>
 
