@@ -125,9 +125,9 @@ export default function PredictionChart({
     if (!hasHistory || !predictionValues.length) return null;
 
     const historySeries = historicalData.slice(-28).map((row) => ({
-      label: format(new Date(row.fetched_at), "MMM d"),
+      label: format(new Date(row.timestamp || row.fetched_at), "MMM d"),
       value: row.temperature,
-      date: row.fetched_at,
+      date: row.timestamp || row.fetched_at,
     }));
 
     const lastDate = historySeries.at(-1)?.date

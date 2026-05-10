@@ -20,15 +20,16 @@ export default function TrackedCities({
   return (
     <div className="tracked-wrap">
       {cities.map((c) => {
-        const active = selectedCity?.toLowerCase() === c.city.toLowerCase();
+        const active = selectedCity?.toLowerCase() === c?.city?.toLowerCase();
         return (
           <div
-            key={c.city}
-            className={`tracked-city ${active ? "active" : ""}`}
-            onClick={() => onSelect(c.city)}
+            key={c?.city || Math.random()}
+            className={`tracked-city shadow-sm hover:shadow-md transition-all duration-300 ${active ? "active shadow-md" : ""}`}
+            style={{ borderRadius: '16px', border: '1px solid var(--border)' }}
+            onClick={() => c?.city && onSelect(c.city)}
           >
             <div className="tracked-city-info">
-              <div className="tracked-city-name">{getIndianCityLabel(c.city)}</div>
+              <div className="tracked-city-name">{c?.city ? getIndianCityLabel(c.city) : "Unknown"}</div>
               <div className="tracked-city-meta">
                 {c.record_count} snapshots · {formatDateTime(c.last_updated)}
               </div>

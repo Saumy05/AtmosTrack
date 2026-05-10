@@ -25,6 +25,8 @@ export const fetchPrediction = (temps) =>
   api.post("/predict", { temps });
 export const fetchSuggestions = (q) =>
   api.get("/api/weather/search", { params: { q } });
+export const fetchAnalysis = (city) =>
+  api.get(`/analysis/${city}`);
 
 // --- OpenWeather direct helpers ---
 const OW_BASE = "https://api.openweathermap.org";

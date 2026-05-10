@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
+const MODEL_NAME = "gemini-3-flash-preview";
 
 const parseMarkdown = (text) => {
   if (!text) return "";
@@ -52,7 +53,7 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
 
     try {
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${API_KEY}`,
         {
           method: "POST",
           headers: {
@@ -77,8 +78,11 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
       );
 
       if (!response.ok) {
+        if (response.status === 429) {
+          return "🔄 **Free Tier Limit Reached**: The AI is taking a quick break. Google's free tier allows a limited number of requests per minute. Please try again in about 60 seconds!";
+        }
         const error = await response.json();
-        return `❌ API Error: ${error.error?.message || "Failed to get response"}`;
+        return `❌ AI Service Error: ${error.error?.message || "Failed to get response"}`;
       }
 
       const data = await response.json();

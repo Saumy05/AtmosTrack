@@ -260,9 +260,9 @@ export default function WeatherChart({ data, metric = "temperature", title, ligh
 
   const labels = data.map((r) => {
     try {
-      return format(new Date(r.fetched_at), "MMM d HH:mm");
+      return format(new Date(r.timestamp || r.fetched_at), "MMM d HH:mm");
     } catch {
-      return r.fetched_at;
+      return r.timestamp || r.fetched_at;
     }
   });
 

@@ -146,7 +146,7 @@ export default function AQICard({ aqi, lightMode }) {
   }, []);
 
   return (
-    <div className={`advanced-aqi ${mounted ? "visible" : ""}`}>
+    <div className={`advanced-aqi shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 ${mounted ? "visible" : ""}`} style={{ borderRadius: '24px' }}>
       {/* 🎨 Header with status */}
       <div className="aqi-header">
         <div>

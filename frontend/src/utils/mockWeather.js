@@ -1,4 +1,5 @@
 import sampleOneCall from "../data/sample_onecall.json";
+import { subDays, format } from "date-fns";
 
 function hashLocation(lat, lon, city = "") {
   const input = `${city}|${Number(lat).toFixed(3)}|${Number(lon).toFixed(3)}`;
@@ -90,4 +91,93 @@ export function buildMockOneCall(lat, lon, city = "") {
   });
 
   return data;
+}
+
+/**
+ * Generate rich demo historical data for when no real records exist.
+ * Provides 14 days of realistic-looking snapshots so charts never appear empty.
+ */
+export function buildDemoHistoricalData(city = "Delhi", days = 14) {
+  const hash = hashLocation(28.6, 77.2, city);
+  const baseTemp = 22 + (hash % 12);
+  const baseHumidity = 40 + (hash % 40);
+  const basePressure = 1008 + (hash % 15);
+  const baseWind = 1.5 + (hash % 50) / 10;
+
+  const conditions = ["Clear", "Clouds", "Clear", "Haze", "Clouds", "Clear", "Rain", "Clouds"];
+  const descriptions = ["clear sky", "scattered clouds", "clear sky", "haze", "few clouds", "sunny", "light rain", "overcast clouds"];
+
+  const records = [];
+  for (let d = days; d >= 0; d--) {
+    // 2 snapshots per day
+    for (let t = 0; t < 2; t++) {
+      const dayShift = Math.sin((d / days) * Math.PI * 1.5) * 4;
+      const hourShift = t === 0 ? -2 : 2;
+      const noise = ((hash + d * 13 + t * 7) % 30 - 15) / 10;
+      const temp = parseFloat((baseTemp + dayShift + hourShift + noise).toFixed(1));
+      const condIdx = (hash + d * 3) % conditions.length;
+      const date = subDays(new Date(), d);
+      date.setHours(t === 0 ? 10 : 16, 0, 0, 0);
+
+      records.push({
+        id: d * 100 + t,
+        city,
+        fetched_at: date.toISOString(),
+        temperature: temp,
+        feels_like: parseFloat((temp + 2 + noise).toFixed(1)),
+        humidity: Math.min(99, Math.max(10, baseHumidity + Math.round(noise * 5))),
+        pressure: basePressure + Math.round(noise * 2),
+        wind_speed: parseFloat((baseWind + Math.abs(noise)).toFixed(1)),
+        wind_direction: (hash + d * 17) % 360,
+        weather_condition: conditions[condIdx],
+        weather_description: descriptions[condIdx],
+        cloudiness: Math.min(100, Math.max(0, (condIdx * 15 + d * 3) % 100)),
+      });
+    }
+  }
+  return records;
+}
+
+/**
+ * Build demo trend aggregates for when no real trend data exists.
+ */
+export function buildDemoTrendsData(city = "Delhi", days = 14) {
+  const hash = hashLocation(28.6, 77.2, city);
+  const baseTemp = 22 + (hash % 12);
+  const baseHumidity = 40 + (hash % 40);
+  const basePressure = 1008 + (hash % 15);
+
+  const trends = [];
+  for (let d = days; d >= 1; d--) {
+    const date = subDays(new Date(), d);
+    const dayShift = Math.sin((d / days) * Math.PI * 1.5) * 4;
+    const noise = ((hash + d * 11) % 20 - 10) / 5;
+    const avg = parseFloat((baseTemp + dayShift + noise).toFixed(1));
+
+    trends.push({
+      date: format(date, "yyyy-MM-dd"),
+      avg_temp: avg,
+      min_temp: parseFloat((avg - 4 - Math.abs(noise)).toFixed(1)),
+      max_temp: parseFloat((avg + 5 + Math.abs(noise)).toFixed(1)),
+      avg_humidity: Math.min(99, Math.max(10, baseHumidity + Math.round(noise * 3))),
+      avg_pressure: basePressure + Math.round(noise),
+      avg_wind_speed: parseFloat((1.5 + Math.abs(noise * 0.5)).toFixed(1)),
+      record_count: 2,
+    });
+  }
+  return trends;
+}
+
+/**
+ * Build demo city stats for when no real stats exist.
+ */
+export function buildDemoCityStats(city = "Delhi") {
+  const hash = hashLocation(28.6, 77.2, city);
+  const baseTemp = 22 + (hash % 12);
+  return {
+    total_records: 28 + (hash % 20),
+    avg_temp: parseFloat(baseTemp.toFixed(1)),
+    min_temp: parseFloat((baseTemp - 6).toFixed(1)),
+    max_temp: parseFloat((baseTemp + 10).toFixed(1)),
+  };
 }

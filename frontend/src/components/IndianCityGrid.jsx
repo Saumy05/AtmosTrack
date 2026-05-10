@@ -18,13 +18,16 @@ export default function IndianCityGrid({ onSelect, selectedCity }) {
       <div className="region-scroller">
         <div className="region-tabs">
           {REGIONS.map((r) => (
-            <button
+            <motion.button
               key={r}
-              className={`region-tab ${region === r ? 'active' : ''}`}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className={`region-tab shadow-sm hover:shadow-md transition-all duration-300 ${region === r ? 'active' : ''}`}
+              style={{ borderRadius: '20px' }}
               onClick={() => setRegion(r)}
             >
               {r}
-            </button>
+            </motion.button>
           ))}
         </div>
       </div>
@@ -32,7 +35,8 @@ export default function IndianCityGrid({ onSelect, selectedCity }) {
       <div className="city-search-box">
         <Search size={14} className="search-icon-inline" />
         <input
-          className="city-filter"
+          className="city-filter shadow-sm transition-all duration-300 focus:shadow-md"
+          style={{ borderRadius: '24px', paddingLeft: '36px' }}
           placeholder="Filter cities..."
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
@@ -48,9 +52,12 @@ export default function IndianCityGrid({ onSelect, selectedCity }) {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              className={`city-item-card ${
-                selectedCity?.toLowerCase() === c.name.toLowerCase() ? 'active' : ''
+              whileHover={{ scale: 1.02, y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className={`city-item-card shadow-sm hover:shadow-md transition-all duration-300 ${
+                selectedCity?.toLowerCase() === c.name.toLowerCase() ? 'active shadow-md' : ''
               }`}
+              style={{ borderRadius: '16px', border: '1px solid var(--border)' }}
               onClick={() => onSelect(c.name)}
             >
               <div className="city-card-main">

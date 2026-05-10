@@ -13,7 +13,7 @@ export default function UVCard({ uvi }) {
   const message = uvi >= 3 ? 'Use sun protection until 4PM' : 'Low risk of sun exposure';
 
   return (
-    <div className="glass-panel uv-card">
+    <div className="glass-panel uv-card shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1" style={{ borderRadius: '24px' }}>
       <div className="uv-header">
         <div className="uv-title-wrap">
           <h3 className="card-title">UV Index</h3>

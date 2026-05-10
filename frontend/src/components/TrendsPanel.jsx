@@ -11,6 +11,7 @@ import {
   Filler,
 } from "chart.js";
 import { Line, Bar } from "react-chartjs-2";
+import { buildDemoTrendsData, buildDemoCityStats } from "../utils/mockWeather";
 
 ChartJS.register(
   CategoryScale,
@@ -69,7 +70,12 @@ function chartOpts(yLabel, lightMode) {
 }
 
 export default function TrendsPanel({ trends, city, stats, lightMode }) {
-  if (!trends?.length) {
+  // Use demo data if no real trends
+  const displayTrends = trends?.length > 0 ? trends : buildDemoTrendsData(city, 14);
+  const displayStats = stats || buildDemoCityStats(city);
+  const isDemo = !trends?.length;
+
+  if (!displayTrends.length) {
     return (
       <div className="section-empty">
         <span className="section-empty-icon">📉</span>
@@ -81,14 +87,14 @@ export default function TrendsPanel({ trends, city, stats, lightMode }) {
     );
   }
 
-  const labels = trends.map((t) => t.date);
+  const labels = displayTrends.map((t) => t.date);
 
   const tempData = {
     labels,
     datasets: [
       {
         label: "Max °C",
-        data: trends.map((t) => t.max_temp),
+        data: displayTrends.map((t) => t.max_temp),
         borderColor: "#EF4444",
         backgroundColor: "transparent",
         tension: 0.4,
@@ -98,7 +104,7 @@ export default function TrendsPanel({ trends, city, stats, lightMode }) {
       },
       {
         label: "Avg °C",
-        data: trends.map((t) => t.avg_temp),
+        data: displayTrends.map((t) => t.avg_temp),
         borderColor: "#FF9933",
         backgroundColor: lightMode ? "rgba(255,153,51,0.25)" : "rgba(255,153,51,0.15)",
         fill: true,
@@ -108,7 +114,7 @@ export default function TrendsPanel({ trends, city, stats, lightMode }) {
       },
       {
         label: "Min °C",
-        data: trends.map((t) => t.min_temp),
+        data: displayTrends.map((t) => t.min_temp),
         borderColor: "#4F9CFF",
         backgroundColor: lightMode ? "rgba(79,156,255,0.15)" : "rgba(79,156,255,0.08)",
         fill: "-1",
@@ -124,7 +130,7 @@ export default function TrendsPanel({ trends, city, stats, lightMode }) {
     datasets: [
       {
         label: "Humidity %",
-        data: trends.map((t) => t.avg_humidity),
+        data: displayTrends.map((t) => t.avg_humidity),
         backgroundColor: lightMode ? "rgba(6,182,212,0.8)" : "rgba(6,182,212,0.7)",
         borderColor: "#06B6D4",
         borderWidth: 1,
@@ -136,7 +142,7 @@ export default function TrendsPanel({ trends, city, stats, lightMode }) {
     datasets: [
       {
         label: "Pressure hPa",
-        data: trends.map((t) => t.avg_pressure),
+        data: displayTrends.map((t) => t.avg_pressure),
         borderColor: "#A855F7",
         backgroundColor: lightMode ? "rgba(168,85,247,0.2)" : "rgba(168,85,247,0.12)",
         fill: true,
@@ -151,7 +157,7 @@ export default function TrendsPanel({ trends, city, stats, lightMode }) {
     datasets: [
       {
         label: "Wind m/s",
-        data: trends.map((t) => t.avg_wind_speed),
+        data: displayTrends.map((t) => t.avg_wind_speed),
         borderColor: "#22C55E",
         backgroundColor: lightMode ? "rgba(34,197,94,0.2)" : "rgba(34,197,94,0.12)",
         fill: true,
@@ -164,23 +170,26 @@ export default function TrendsPanel({ trends, city, stats, lightMode }) {
 
   return (
     <div className="trends-wrap">
-      {/* Summary tiles */}
-      {stats && (
-        <div className="trends-summary">
-          {[
-            { emoji: "📊", val: stats.total_records, lbl: "Snapshots" },
-            { emoji: "🌡️", val: `${stats.avg_temp}°C`, lbl: "Avg Temp" },
-            { emoji: "🥶", val: `${stats.min_temp}°C`, lbl: "All-time Low" },
-            { emoji: "🥵", val: `${stats.max_temp}°C`, lbl: "All-time High" },
-          ].map(({ emoji, val, lbl }) => (
-            <div key={lbl} className="sum-tile">
-              <span className="sum-emoji">{emoji}</span>
-              <div className="sum-val">{val}</div>
-              <div className="sum-lbl">{lbl}</div>
-            </div>
-          ))}
-        </div>
+      {/* Demo badge */}
+      {isDemo && (
+        <div className="demo-notice">⚡ Showing representative climate data. Real trend data builds automatically as you query cities over time.</div>
       )}
+
+      {/* Summary tiles */}
+      <div className="trends-summary">
+        {[
+          { emoji: "📊", val: displayStats.total_records, lbl: "Snapshots" },
+          { emoji: "🌡️", val: `${displayStats.avg_temp}°C`, lbl: "Avg Temp" },
+          { emoji: "🥶", val: `${displayStats.min_temp}°C`, lbl: "All-time Low" },
+          { emoji: "🥵", val: `${displayStats.max_temp}°C`, lbl: "All-time High" },
+        ].map(({ emoji, val, lbl }) => (
+          <div key={lbl} className="sum-tile">
+            <span className="sum-emoji">{emoji}</span>
+            <div className="sum-val">{val}</div>
+            <div className="sum-lbl">{lbl}</div>
+          </div>
+        ))}
+      </div>
 
       {/* Charts grid */}
       <div className="trend-charts-grid">
@@ -214,8 +223,11 @@ export default function TrendsPanel({ trends, city, stats, lightMode }) {
       {/* Daily summary table */}
       <div className="hist-wrap">
         <div className="hist-header">
-          <span className="hist-title">Daily Aggregates</span>
-          <span className="hist-count">{trends.length} days</span>
+          <span className="hist-title">Daily Climate Aggregates</span>
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            {isDemo && <span className="demo-badge">📊 Demo</span>}
+            <span className="hist-count">{displayTrends.length} days</span>
+          </div>
         </div>
         <div className="table-scroll">
           <table className="data-table">
@@ -232,7 +244,7 @@ export default function TrendsPanel({ trends, city, stats, lightMode }) {
               </tr>
             </thead>
             <tbody>
-              {trends.map((t) => (
+              {displayTrends.map((t) => (
                 <tr key={t.date}>
                   <td>{t.date}</td>
                   <td className="temp-val">{t.avg_temp}</td>

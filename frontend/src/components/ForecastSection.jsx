@@ -81,12 +81,13 @@ export default function ForecastSection({ forecast }) {
             return (
               <div
                 key={d.date}
-                className={`forecast-card advanced-card ${
-                  d.isToday ? "active" : ""
+                className={`forecast-card advanced-card shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 ${
+                  d.isToday ? "active shadow-lg" : ""
                 } ${mounted ? "visible" : ""}`}
                 style={{
                   "--delay": `${idx * 0.06}s`,
                   animationDelay: `${idx * 0.06}s`,
+                  borderRadius: '20px'
                 }}
               >
                 {/* Today badge */}

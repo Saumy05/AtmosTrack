@@ -103,10 +103,10 @@ export function useWeather() {
 
   const rememberTrackedCity = useCallback(
     (city) => {
-      if (!city?.trim()) return;
-      const list = readLocalTracked();
+      if (!city || typeof city !== "string" || !city.trim() || city === "undefined") return;
+      const list = readLocalTracked().filter(c => c && typeof c === "string" && c.trim() && c !== "undefined");
       const filtered = list.filter(
-        (c) => c.toLowerCase() !== city.toLowerCase(),
+        (c) => c?.toLowerCase() !== city.toLowerCase(),
       );
       writeLocalTracked([city, ...filtered].slice(0, 20));
     },
@@ -117,7 +117,7 @@ export function useWeather() {
     (city) => {
       writeLocalTracked(
         readLocalTracked().filter(
-          (c) => c.toLowerCase() !== city.toLowerCase(),
+          (c) => c?.toLowerCase() !== city.toLowerCase(),
         ),
       );
     },
@@ -126,18 +126,25 @@ export function useWeather() {
 
   const buildTrackedFallback = useCallback(() => {
     const now = new Date().toISOString();
-    return readLocalTracked().map((city) => ({
-      city,
-      record_count: 0,
-      last_updated: now,
-    }));
+    return readLocalTracked()
+      .filter(c => c && typeof c === "string" && c.trim() && c !== "undefined")
+      .map((city) => ({
+        city,
+        record_count: 0,
+        last_updated: now,
+      }));
   }, [readLocalTracked]);
 
   const loadCities = useCallback(async () => {
     try {
       const res = await fetchCities();
       if (!mountedRef.current) return;
-      setTrackedCities(res.data || []);
+      
+      const validCities = (res.data || []).filter(
+        c => c && c.city && typeof c.city === "string" && c.city.trim() !== "" && c.city !== "undefined"
+      );
+      
+      setTrackedCities(validCities);
     } catch {
       setTrackedCities(buildTrackedFallback());
     }
@@ -289,6 +296,7 @@ export function useWeather() {
         if (!isActiveRequest(reqId)) return;
 
         setError(
+          err?.response?.data?.error ||
           err?.response?.data?.detail ||
             err?.message ||
             "Failed to fetch weather data.",
@@ -345,7 +353,7 @@ export function useWeather() {
 
     forgetTrackedCity(city);
     setTrackedCities((prev) =>
-      prev.filter((c) => c.city.toLowerCase() !== city.toLowerCase()),
+      prev.filter((c) => c?.city?.toLowerCase() !== city.toLowerCase()),
     );
 
     cacheRef.current.forEach((_, key) => {

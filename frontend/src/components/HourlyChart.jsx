@@ -30,7 +30,7 @@ export default function HourlyChart({ hourly = [], lightMode }) {
   const gridColor = lightMode ? "rgba(15, 23, 42, 0.06)" : "rgba(255, 255, 255, 0.04)";
 
   return (
-    <div className="glass-panel hourly-chart-card">
+    <div className="glass-panel hourly-chart-card shadow-lg hover:shadow-xl transition-all duration-300" style={{ borderRadius: '24px' }}>
       <div className="chart-header">
         <h3 className="card-title">Next 12 Hours</h3>
         <div className="chart-toggles">

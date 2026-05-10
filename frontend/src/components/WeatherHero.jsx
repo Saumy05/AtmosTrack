@@ -55,8 +55,8 @@ export default function WeatherHero({ data, lightMode }) {
 
   return (
     <div
-      className={`weather-hero advanced-hero ${data.weather_condition.toLowerCase()}`}
-      style={{ background: lightMode ? cfg.lightGradient : cfg.gradient }}
+      className={`weather-hero advanced-hero shadow-2xl transition-all duration-500 hover:shadow-3xl transform hover:-translate-y-1 ${(data.weather_condition || "Clouds").toLowerCase()}`}
+      style={{ background: lightMode ? cfg.lightGradient : cfg.gradient, borderRadius: '24px', overflow: 'hidden' }}
     >
       {/* 🌫 Dynamic animated background layers */}
       <div className={`hero-overlay ${data.weather_condition}`} />
