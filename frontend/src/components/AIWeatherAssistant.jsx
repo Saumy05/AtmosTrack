@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "../context/ThemeContext";
 
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
-const MODEL_NAME = "gemini-1.5-flash";
+const OPENAI_KEY = import.meta.env.VITE_OPENAI_API_KEY;
+const MODEL_NAME = "gemini-1.5-flash-latest";
 
 const parseMarkdown = (text) => {
   if (!text) return "";
@@ -48,65 +49,59 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
   }, [messages]);
 
   const callGeminiAPI = async (userMessage) => {
-    if (!API_KEY) {
-      return "⚠️ Gemini API key not configured. Please add VITE_GEMINI_API_KEY to your .env file.";
-    }
+    if (!API_KEY) throw new Error("Gemini Key Missing");
 
-    // 🛑 QUOTA PROTECTION
-    const minuteKey = `ai_chat_calls_${new Date().getMinutes()}`;
-    const minuteCalls = parseInt(localStorage.getItem(minuteKey) || "0");
-    if (minuteCalls >= 10) {
-      return "AI is busy handling other requests. Please wait about 30 seconds and try again.";
-    }
-
-    try {
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${API_KEY}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            contents: [
-              {
-                parts: [
-                  {
-                    text: `You are "AtmosBot", a professional weather scientist. IMPORTANT: You must respond in the ${language === "hi" ? "HINDI" : "ENGLISH"} language. Context: City: ${selectedCity || "Unknown"}, Current Weather: ${JSON.stringify(currentWeather || {})}. User Question: ${userMessage}`,
-                  },
-                ],
-              },
-            ],
-            generationConfig: {
-              maxOutputTokens: 800,
-              temperature: 0.7,
-            },
-          }),
-        }
-      );
-
-      if (!response.ok) {
-        if (response.status === 429) {
-          return "🔄 **Free Tier Limit Reached**: The AI is taking a quick break. Google's free tier allows a limited number of requests per minute. Please try again in about 60 seconds!";
-        }
-        const error = await response.json();
-        return `❌ AI Service Error: ${error.error?.message || "Failed to get response"}`;
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1/models/${MODEL_NAME}:generateContent?key=${API_KEY}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: `You are "AtmosBot", a weather expert. Respond in ${language === "hi" ? "HINDI" : "ENGLISH"}. Context: ${selectedCity}, ${JSON.stringify(currentWeather)}. User: ${userMessage}`
+            }]
+          }],
+          generationConfig: { maxOutputTokens: 800, temperature: 0.7 }
+        })
       }
+    );
 
-      const data = await response.json();
+    if (!response.ok) throw new Error("Gemini Service Error");
+    const data = await response.json();
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response";
+  };
 
-      localStorage.setItem(minuteKey, (minuteCalls + 1).toString());
+  const callChatGPTAPI = async (userMessage) => {
+    if (!OPENAI_KEY) throw new Error("ChatGPT Key Missing");
 
-      return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response from AI";
-    } catch (error) {
-      return `❌ Error: ${error.message}`;
-    }
+    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${OPENAI_KEY}`
+      },
+      body: JSON.stringify({
+        model: "gpt-3.5-turbo",
+        messages: [
+          {
+            role: "system",
+            content: `You are "AtmosBot", a weather expert. Respond in ${language === "hi" ? "HINDI" : "ENGLISH"}. Context: ${selectedCity}, ${JSON.stringify(currentWeather)}.`
+          },
+          { role: "user", content: userMessage }
+        ],
+        max_tokens: 500
+      })
+    });
+
+    if (!response.ok) throw new Error("ChatGPT Service Error");
+    const data = await response.json();
+    return data.choices?.[0]?.message?.content || "No response";
   };
 
   const handleSendMessage = async () => {
     if (!input.trim()) return;
 
-    // Add user message
     const userMessage = {
       id: messages.length + 1,
       type: "user",
@@ -118,8 +113,20 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
     setInput("");
     setLoading(true);
 
-    // Get AI response
-    const aiResponse = await callGeminiAPI(input);
+    let aiResponse = "";
+    try {
+      // Priority 1: Gemini
+      aiResponse = await callGeminiAPI(input);
+    } catch (err) {
+      console.warn("Gemini failed, falling back to ChatGPT:", err);
+      try {
+        // Priority 2: ChatGPT
+        aiResponse = await callChatGPTAPI(input);
+      } catch (err2) {
+        aiResponse = `❌ Both AI services are currently unavailable. Error: ${err2.message}`;
+      }
+    }
+
     const assistantMessage = {
       id: messages.length + 2,
       type: "assistant",
@@ -129,8 +136,6 @@ export default function AIWeatherAssistant({ selectedCity, currentWeather }) {
 
     setMessages((prev) => [...prev, assistantMessage]);
     setLoading(false);
-
-    // Automatically speak if needed, or just provide the button
   };
 
   const speakText = (text) => {
