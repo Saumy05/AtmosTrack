@@ -74,7 +74,11 @@ export default function RegisterPage() {
 
       navigate("/dashboard");
     } catch (err) {
-      setError(err.message?.replace("Firebase: ", "") || "Google login failed");
+      let msg = err.message?.replace("Firebase: ", "") || "Google login failed";
+      if (msg.includes("unauthorized-domain")) {
+        msg = "Unauthorized Domain: Please add 'localhost' to Authorized Domains in your Firebase Console -> Authentication -> Settings.";
+      }
+      setError(msg);
     } finally {
       setLoading(false);
     }

@@ -4,7 +4,10 @@ import { Moon, Sun, Monitor, Bell, Shield, Database, Trash2, FlaskConical } from
 import { useWeatherContext } from "../context/WeatherContext";
 
 export default function SettingsPage() {
-  const { isLightMode, toggleTheme, brightness, setBrightness, primaryColor, setPrimaryColor } = useTheme();
+  const { 
+    isLightMode, toggleTheme, brightness, setBrightness, 
+    primaryColor, setPrimaryColor, t, language, setLanguage 
+  } = useTheme();
   const { trackedCities, removeCityData } = useWeatherContext();
 
   const container = {
