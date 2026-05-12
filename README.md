@@ -1,38 +1,49 @@
 # 🌍 AtmosTrack: AI-Powered Atmospheric Intelligence Platform
 
-[![Status](https://img.shields.io/badge/Status-Production--Ready-blue.svg)](https://github.com/your-username/atmostrack)
+![AtmosTrack Banner](banner.png)
+
+[![Status](https://img.shields.io/badge/Status-Production--Ready-blue.svg)](https://github.com/Saumy05/AtmosTrack-main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Backend-Node.js-339933.svg)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/Frontend-React_18-61DAFB.svg)](https://reactjs.org/)
 [![MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248.svg)](https://www.mongodb.com/)
 [![AI](https://img.shields.io/badge/AI-Google_Gemini-4285F4.svg)](https://ai.google.dev/)
 
-**AtmosTrack** is a high-fidelity atmospheric intelligence and climate analytics platform designed to bridge the gap between raw meteorological data and actionable insights. Leveraging the **Google Gemini-1.5-Flash** engine, the platform provides predictive risk modeling, real-time threshold monitoring, and advanced geospatial visualizations for researchers and public safety enthusiasts.
+**AtmosTrack** is a high-fidelity atmospheric intelligence and climate analytics platform designed to bridge the gap between raw meteorological data and actionable insights. Engineered for the **B.Tech Final Year Viva**, it leverages the **Google Gemini-1.5-Flash** engine to provide predictive risk modeling, real-time threshold monitoring, and advanced geospatial visualizations.
 
 ---
 
-## 🚀 Key Features
+## ✨ Premium UI/UX Experience
+The platform features a **"Pearl & Royal Blue"** design system, focusing on a professional SaaS aesthetic:
+- **Glassmorphic Interfaces**: Modern, semi-transparent elements with frosted-glass effects.
+- **Bento-Grid Dashboard**: Optimized layout for high-density information display.
+- **Dynamic Themes**: Integrated brightness and color accent customization for a personalized researcher experience.
+- **Micro-Animations**: Smooth transitions powered by Framer Motion and TSParticles.
 
-### 🎙️ Full-Stack Conversational AI
-*   **Bimodal Voice Loop:** Integrated **Speech-to-Text (STT)** and **Text-to-Speech (TTS)** for a completely hands-free conversational experience.
-*   **Bilingual Intelligence:** Native support for **English** and **Hindi**, including localized AI reasoning and vocal synthesis.
+---
 
-### 🔬 Climate Intelligence Lab
-*   **Anomaly Detection:** Automated identification of atmospheric deviations based on regional seasonal norms across India.
-*   **Historical Time Machine:** Comparative analysis of current conditions against 10-year seasonal averages.
-*   **Branded PDF Export:** Generate high-fidelity research reports with institutional branding, unique Report IDs, and watermarks.
+## 🚀 Key Modules
+
+### 🎙️ Voice Intelligence (VIVA)
+*   **Direct Conversational AI**: Integrated **Speech-to-Text (STT)** and **Text-to-Speech (TTS)** for hands-free intelligence gathering.
+*   **Bilingual Reasoning**: Full support for **English** and **Hindi**, providing localized atmospheric insights and vocal feedback.
+
+### 🔬 Atmospheric Research Lab
+*   **Predictive Analytics**: AI-driven forecasting of air quality and climate shifts using neural reasoning.
+*   **Anomaly Detection**: Automated identification of deviations from 10-year seasonal averages.
+*   **High-Fidelity Reporting**: Generate branded PDF reports with unique Report IDs, QR codes, and institutional watermarks (PDF/Canvas integration).
 
 ### 🗺️ Geospatial Observatory
-*   **Dynamic Tile Overlays:** Real-time visualization of Wind, Precipitation, and Temperature heatmaps powered by OpenWeatherMap Tile API.
-*   **Interactive Mapping:** Fully responsive, localized mapping using React-Leaflet with custom layer controls.
+*   **Real-time Tile Overlays**: Interactive heatmaps for Precipitation, Temperature, and Wind using the OpenWeatherMap Tile API.
+*   **Interactive Mapping**: Fluid geospatial navigation with React-Leaflet and custom layer controls.
 
-### 📱 Progressive Web App (PWA)
-*   **Standalone Experience:** Native-app feel on mobile and desktop with offline caching and standalone installation capabilities.
-*   **Cross-Platform:** Responsive UI/UX optimized for smartphones, tablets, and desktops.
+### 📱 Enterprise PWA
+*   **Native-Grade Experience**: Fully installable as a standalone app on Mobile and Desktop with offline caching capabilities.
+*   **Adaptive Layout**: Fluid responsiveness across ultra-wide monitors, tablets, and smartphones.
 
-### ⚠️ Intelligent Alert Engine
-*   **Smart Thresholds:** Background monitoring of AQI, Temperature, and Wind limits with automated **SMTP (Nodemailer)** email dispatch.
-*   **Real-time Insights:** AI-generated "Environmental Severity Scores" for instant safety assessment.
+### ⚠️ Smart Alert Engine
+*   **Background Monitoring**: Node-Cron powered backend that tracks hazardous thresholds (AQI > 200, Temp > 45°C).
+*   **Automated Notifications**: Real-time email alerts via **Nodemailer (Gmail SMTP)** for critical climate events.
 
 ---
 
@@ -40,41 +51,29 @@
 
 | Layer | Technology |
 | :--- | :--- |
-| **Frontend** | React 18, Vite, Framer Motion, Recharts, Lucide Icons |
-| **Backend** | Node.js, Express.js, Node-Cron (Background Tasks) |
-| **Database** | MongoDB Atlas (Mongoose ODM) |
-| **AI / ML** | Google Gemini AI API |
-| **Auth** | Firebase Authentication (Google OAuth & Email/Pass) |
-| **Messaging** | Nodemailer (Gmail SMTP Integration) |
-| **Styling** | Vanilla CSS3 (Custom Design System with "Pearl & Royal Blue" Theme) |
+| **Frontend** | React 18, Vite, Framer Motion, Recharts, Lucide Icons, TSParticles |
+| **Backend** | Node.js, Express.js (Monolithic Architecture) |
+| **Intelligence** | Google Gemini 1.5 Flash (Bimodal Vision & Text) |
+| **Database** | MongoDB Atlas (Cloud Persistence) |
+| **Auth** | Firebase Authentication (OAuth & Email Verification) |
+| **Messaging** | Nodemailer (Enterprise SMTP Integration) |
+| **Geospatial** | Leaflet.js & OpenWeatherMap API |
 
 ---
 
-## 📦 Installation & Setup
+## 📦 Installation & Quick Start
 
 ### 1. Prerequisites
-*   Node.js (v18+)
-*   MongoDB Atlas Account
-*   Google Gemini API Key
-*   Firebase Project (Web Configuration)
+- Node.js v18+
+- MongoDB Instance (Atlas or Local)
+- Google Gemini API Key
+- Firebase Configuration
 
 ### 2. Backend Setup
 ```bash
 cd backend
 npm install
-```
-Create a `.env` file:
-```env
-PORT=8000
-MONGODB_URI=your_mongodb_uri
-OPENWEATHERMAP_API_KEY=your_weather_key
-GEMINI_API_KEY=your_gemini_key
-EMAIL_USER=your_gmail@gmail.com
-EMAIL_PASS=your_app_password
-FRONTEND_URL=http://localhost:5173
-```
-Start the server:
-```bash
+# Configure your .env (see .env.example)
 npm run dev
 ```
 
@@ -82,43 +81,33 @@ npm run dev
 ```bash
 cd frontend
 npm install
-```
-Create a `.env` file:
-```env
-VITE_API_URL=http://localhost:8000
-VITE_OPENWEATHERMAP_API_KEY=your_weather_key
-VITE_GEMINI_API_KEY=your_gemini_key
-```
-Start the development server:
-```bash
+# Configure your .env (VITE_API_URL, VITE_GEMINI_KEY)
 npm run dev
 ```
 
 ---
 
-## 📁 Architecture
+## 📁 Project Architecture
 ```text
 AtmosTrack/
 ├── backend/                  # Intelligence Engine & API
 │   ├── src/
-│   │   ├── services/         # AI Logic, Email Service, Data Fetchers
-│   │   ├── routes/           # REST Endpoints
-│   │   └── utils/            # Background Schedulers (Cron)
-└── frontend/                 # Client Application (SPA)
+│   │   ├── services/         # AI Logic, Email (Nodemailer), Weather Fetchers
+│   │   ├── routes/           # RESTful API Endpoints
+│   │   └── config/           # Database & Firebase Connections
+└── frontend/                 # Client Application (React/Vite)
     ├── src/
-    │   ├── context/          # State Management (Theme, Auth, Weather)
-    │   ├── pages/            # Research Lab, Dashboard, Analytics
-    │   ├── components/       # Reusable UI Widgets & Voice Modules
-    │   └── utils/            # i18n Translations & Helpers
+    │   ├── pages/            # Dashboard, Lab, Alerts, Settings
+    │   ├── components/       # VoiceAssistant, BentoGrid, Maps
+    │   └── context/          # Global State (Auth, Theme, Climate)
 ```
-
 
 ---
 
 ## 👨‍💻 Author
 **Saumya Tiwari**
 *2026 B.Tech Final Year*
-*Full-Stack & AI Developer*
+*Specialization in AI & Full-Stack Systems*
 
 ---
-*© 2026 AtmosTrack India. Built for professional climate monitoring.*
+*© 2026 AtmosTrack Intelligence. Built for professional research and public safety.*
