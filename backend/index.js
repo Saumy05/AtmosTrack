@@ -7,6 +7,7 @@ const connectDB = require('./src/config/db');
 const weatherRoutes = require('./src/routes/weather');
 const predictionRoutes = require('./src/routes/prediction');
 const alertRoutes = require('./src/routes/alerts');
+const userRoutes = require('./src/routes/user');
 
 // Start scheduler
 require('./src/utils/scheduler');
@@ -27,6 +28,7 @@ app.use(express.json());
 // Routes
 app.use('/api/weather', weatherRoutes);
 app.use('/api/alerts', alertRoutes);
+app.use('/api/user', userRoutes);
 // The frontend calls `/predict` directly so we expose it at root
 app.use('/', predictionRoutes);
 

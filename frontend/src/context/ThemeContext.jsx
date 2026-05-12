@@ -20,6 +20,14 @@ export function ThemeProvider({ children }) {
     return localStorage.getItem("atmostrack_language") || "en";
   });
 
+  const [smartAlerts, setSmartAlerts] = useState(() => {
+    return localStorage.getItem("atmostrack_smart_alerts") !== "false";
+  });
+
+  const [healthIntelligence, setHealthIntelligence] = useState(() => {
+    return localStorage.getItem("atmostrack_health_intel") !== "false";
+  });
+
   useEffect(() => {
     if (isLightMode) {
       document.documentElement.classList.add("light-mode");
@@ -49,6 +57,14 @@ export function ThemeProvider({ children }) {
     localStorage.setItem("atmostrack_language", language);
   }, [language]);
 
+  useEffect(() => {
+    localStorage.setItem("atmostrack_smart_alerts", smartAlerts);
+  }, [smartAlerts]);
+
+  useEffect(() => {
+    localStorage.setItem("atmostrack_health_intel", healthIntelligence);
+  }, [healthIntelligence]);
+
   const toggleTheme = () => setIsLightMode(!isLightMode);
 
   // Helper to get translated string
@@ -59,7 +75,9 @@ export function ThemeProvider({ children }) {
   return (
     <ThemeContext.Provider value={{ 
       isLightMode, toggleTheme, brightness, setBrightness, 
-      primaryColor, setPrimaryColor, language, setLanguage, t 
+      primaryColor, setPrimaryColor, language, setLanguage,
+      smartAlerts, setSmartAlerts, healthIntelligence, setHealthIntelligence,
+      t 
     }}>
       {children}
     </ThemeContext.Provider>

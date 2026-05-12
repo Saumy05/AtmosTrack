@@ -130,6 +130,19 @@ const fetchForecast = async (city) => {
     }
 };
 
+const getTrackedCities = async () => {
+    const citiesWithData = await Weather.distinct('city');
+    return citiesWithData.map(cityName => {
+        const metadata = INDIAN_CITIES_DATA.find(c => c.name.toLowerCase() === cityName.toLowerCase());
+        return {
+            city: cityName,
+            state: metadata?.state || "India",
+            region: metadata?.region || "Unknown",
+            icon: metadata?.icon || "📍"
+        };
+    });
+};
+
 module.exports = {
     fetchAndSaveCurrentWeather,
     getHistoricalData,
@@ -137,5 +150,6 @@ module.exports = {
     getCityStats,
     deleteCityRecords,
     fetchAQI,
-    fetchForecast
+    fetchForecast,
+    getTrackedCities
 };

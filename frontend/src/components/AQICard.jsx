@@ -1,4 +1,4 @@
-import { getAQIDescription } from "../utils/helpers";
+import { getAQIDescription, getAQILabel } from "../utils/helpers";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Activity, Shield, AlertTriangle, Info, Wind } from "lucide-react";
@@ -149,14 +149,14 @@ export default function AQICard({ aqi, lightMode }) {
           <div className="text-blue-200/60 text-sm mt-1">Real-time Atmospheric Quality</div>
         </div>
         <div
-          className="px-4 py-1.5 rounded-full text-xs font-black tracking-widest border"
+          className="px-4 py-1.5 rounded-full text-[10px] font-black tracking-[0.2em] border"
           style={{
             background: aqiColor.bg,
             color: aqiColor.color,
             borderColor: `${aqiColor.color}40`,
           }}
         >
-          {getAQIDescription(aqi.aqi).toUpperCase()}
+          {getAQILabel(aqi.aqi).toUpperCase()}
         </div>
       </div>
 

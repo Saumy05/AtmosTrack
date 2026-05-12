@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { WeatherProvider, PageErrorBoundary } from "./context/WeatherContext";
@@ -16,6 +16,7 @@ import AlertsPage from "./pages/AlertsPage";
 import SettingsPage from "./pages/SettingsPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import WelcomeScreen from "./components/WelcomeScreen";
 
 // Minimal loading fallback
 function PageLoader() {
@@ -46,6 +47,20 @@ function SafePage({ children }) {
 }
 
 function AppContent() {
+  const [showWelcome, setShowWelcome] = useState(() => {
+    // Show welcome screen once per session
+    return !sessionStorage.getItem("at_welcome_shown");
+  });
+
+  const handleWelcomeComplete = () => {
+    setShowWelcome(false);
+    sessionStorage.setItem("at_welcome_shown", "true");
+  };
+
+  if (showWelcome) {
+    return <WelcomeScreen onComplete={handleWelcomeComplete} />;
+  }
+
   return (
     <Routes>
       {/* Auth pages (no sidebar) */}

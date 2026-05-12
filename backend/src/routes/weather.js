@@ -37,9 +37,13 @@ router.get('/trends', async (req, res) => {
     }
 });
 
-router.get('/cities', (req, res) => {
-    // Return unique tracked cities - for simplicity returning constants or we can query db
-    res.json(INDIAN_CITIES_DATA);
+router.get('/cities', async (req, res) => {
+    try {
+        const cities = await weatherService.getTrackedCities();
+        res.json(cities);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 });
 
 router.get('/stats/:city', async (req, res) => {

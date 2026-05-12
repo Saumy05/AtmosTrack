@@ -1,5 +1,5 @@
-import { formatDateTime } from "../utils/helpers";
-import { getIndianCityLabel } from "../utils/helpers";
+import { formatDateTime, getIndianCityLabel } from "../utils/helpers";
+import { Trash2 } from "lucide-react";
 
 export default function TrackedCities({
   cities,
@@ -24,7 +24,7 @@ export default function TrackedCities({
         return (
           <div
             key={c?.city || Math.random()}
-            className={`tracked-city shadow-sm hover:shadow-md transition-all duration-300 ${active ? "active shadow-md" : ""}`}
+            className={`tracked-city group shadow-sm hover:shadow-md transition-all duration-300 ${active ? "active shadow-md" : ""}`}
             style={{ borderRadius: '16px', border: '1px solid var(--border)' }}
             onClick={() => c?.city && onSelect(c.city)}
           >
@@ -34,18 +34,16 @@ export default function TrackedCities({
                 {c.record_count} snapshots · {formatDateTime(c.last_updated)}
               </div>
             </div>
-            {active && onDelete && (
-              <button
-                className="tracked-delete"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onDelete(c.city);
-                }}
-                title="Delete all records for this city"
-              >
-                🗑️
-              </button>
-            )}
+            <button
+              className="tracked-delete opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 hover:bg-red-500/10 rounded-lg"
+              onClick={(e) => {
+                e.stopPropagation();
+                onDelete(c.city);
+              }}
+              title="Delete all records for this city"
+            >
+              <Trash2 size={14} className="text-red-500/50 group-hover:text-red-500" />
+            </button>
           </div>
         );
       })}

@@ -214,3 +214,13 @@ export function getAQIDescription(aqi) {
     5: 'Emergency conditions — serious risk for the entire population.',
   })[aqi] || '';
 }
+
+export function getAQILabel(aqi) {
+  return ({
+    1: 'Good',
+    2: 'Fair',
+    3: 'Moderate',
+    4: 'Poor',
+    5: 'Severe',
+  })[aqi] || 'Unknown';
+}

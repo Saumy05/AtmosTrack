@@ -30,26 +30,52 @@ cron.schedule('0 * * * *', async () => {
             }
         }
         
-        const currentHour = new Date().getHours().toString().padStart(2, '0') + ':00';
+        // Use India Timezone for the hour check to match the user's expectations
+        const now = new Date();
+        const indiaTime = new Intl.DateTimeFormat('en-IN', {
+            hour: '2-digit',
+            hour12: false,
+            timeZone: 'Asia/Kolkata'
+        }).format(now);
+        const currentHour = indiaTime.padStart(2, '0') + ':00';
+        
+        console.log(`Scheduler checking time: ${currentHour}`);
         
         for (const sub of subscriptions) {
             const current = currentWeatherDataMap[sub.city];
             const upcoming = forecastDataMap[sub.city];
             
-            // 1. Standard Threshold Checks (at preferred time)
+            // 1. Daily Intelligence Briefing (at preferred time)
             if (sub.preferred_time === currentHour && current) {
-                if (sub.alert_type === 'HEATWAVE' && current.temperature > sub.threshold) {
-                    await sendEmail(sub.email, `🔥 HEATWAVE ALERT: ${sub.city}`, templates.heatwave(sub.city, current.temperature, sub.threshold));
-                } else if (sub.alert_type === 'RAIN' && current.weather_condition?.toLowerCase().includes('rain')) {
-                    await sendEmail(sub.email, `🌧️ RAIN ALERT: ${sub.city}`, templates.rain(sub.city, current.weather_condition));
-                } else if (sub.alert_type === 'AQI') {
-                    // Fetch AQI separately if needed or if available in current
-                    const aqi = current.aqi || (await weatherService.fetchAQI(current.lat, current.lon))?.list[0]?.main.aqi;
-                    if (aqi >= 4) { // Poor or Very Poor
-                        const status = aqi === 5 ? "Very Poor" : "Poor";
-                        await sendEmail(sub.email, `🌫️ AQI ALERT: ${sub.city}`, templates.aqi(sub.city, aqi, status));
-                    }
-                }
+                console.log(`Sending scheduled briefing to ${sub.email} for ${sub.city}`);
+                
+                // Construct a comprehensive briefing
+                const aqi = current.aqi || (await weatherService.fetchAQI(current.lat, current.lon))?.list[0]?.main.aqi;
+                const aqiStatus = aqi >= 5 ? "Very Poor" : aqi >= 4 ? "Poor" : aqi >= 3 ? "Moderate" : "Good";
+                
+                const briefingData = {
+                    city: sub.city,
+                    temp: current.temperature,
+                    condition: current.weather_condition,
+                    humidity: current.humidity,
+                    aqi: aqi,
+                    aqiStatus: aqiStatus,
+                    recommendation: aqi >= 4 ? "High pollution detected. Avoid outdoor activities." : "Atmospheric conditions are stable."
+                };
+
+                // Send a rich summary instead of just conditional alerts
+                await sendEmail(
+                    sub.email, 
+                    `📅 Daily Intelligence Briefing: ${sub.city}`, 
+                    templates.dailySummary ? templates.dailySummary(briefingData) : templates.instant(`
+                        Your daily atmospheric report for ${sub.city} is ready.
+                        Temperature: ${briefingData.temp}°C
+                        Condition: ${briefingData.condition}
+                        Air Quality: ${briefingData.aqiStatus}
+                        
+                        Recommendation: ${briefingData.recommendation}
+                    `)
+                );
             }
 
             // 2. Proactive "Upcoming 3-Hour" Emergency Alerts (Always active for subscribers)

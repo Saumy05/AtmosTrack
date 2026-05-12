@@ -1,23 +1,33 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { LogIn, Mail, Lock, Eye, EyeOff, AlertCircle } from "lucide-react";
+import { LogIn, Mail, Lock, Eye, EyeOff, AlertCircle, CheckCircle2 } from "lucide-react";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
-  const { signInWithEmail, signInWithGoogle } = useAuth() || {};
+  const { user, signInWithEmail, signInWithGoogle, authLoading } = useAuth() || {};
   const navigate = useNavigate();
+
+  // Redirect if already logged in
+  useEffect(() => {
+    if (user && !authLoading) {
+      navigate("/dashboard");
+    }
+  }, [user, authLoading, navigate]);
 
   const handleEmailLogin = async (e) => {
     e.preventDefault();
     setError("");
+    setSuccess("");
     setLoading(true);
     try {
       await signInWithEmail(email, password);
+      setSuccess("Login successful! Redirecting...");
       
       // Trigger Login Email (Once per session/local)
       const loginEmailSent = localStorage.getItem(`at_login_email_${email}`);
@@ -34,7 +44,7 @@ export default function LoginPage() {
         }
       }
 
-      navigate("/dashboard");
+      setTimeout(() => navigate("/dashboard"), 1000);
     } catch (err) {
       setError(err.message?.replace("Firebase: ", "") || "Login failed");
     } finally {
@@ -44,37 +54,50 @@ export default function LoginPage() {
 
   const handleGoogleLogin = async () => {
     setError("");
+    setSuccess("");
     setLoading(true);
     try {
       const result = await signInWithGoogle();
-      const userEmail = result.user.email;
       
-      // Trigger Login Email for Google User
-      const loginEmailSent = localStorage.getItem(`at_login_email_${userEmail}`);
-      if (!loginEmailSent) {
-        try {
-          await fetch("http://localhost:8000/api/alerts/login-email", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: userEmail, name: result.user.displayName || userEmail.split('@')[0] })
-          });
-          localStorage.setItem(`at_login_email_${userEmail}`, "true");
-        } catch (err) {
-          console.error("Failed to send login notification:", err);
+      // result will be null if signInWithRedirect was used (mobile)
+      if (result && result.user) {
+        const userEmail = result.user.email;
+        setSuccess("Google login successful!");
+        
+        // Trigger Login Email for Google User
+        const loginEmailSent = localStorage.getItem(`at_login_email_${userEmail}`);
+        if (!loginEmailSent) {
+          try {
+            await fetch("http://localhost:8000/api/alerts/login-email", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email: userEmail, name: result.user.displayName || userEmail.split('@')[0] })
+            });
+            localStorage.setItem(`at_login_email_${userEmail}`, "true");
+          } catch (err) {
+            console.error("Failed to send login notification:", err);
+          }
         }
+        navigate("/dashboard");
       }
-
-      navigate("/dashboard");
+      // If result is null, the browser is likely redirecting now (mobile flow)
     } catch (err) {
       let msg = err.message?.replace("Firebase: ", "") || "Google login failed";
       if (msg.includes("unauthorized-domain")) {
-        msg = "Unauthorized Domain: Please add 'localhost' to Authorized Domains in your Firebase Console -> Authentication -> Settings.";
+        msg = "Unauthorized Domain: Please add 'localhost' to Authorized Domains in your Firebase Console.";
       }
       setError(msg);
-    } finally {
       setLoading(false);
     }
   };
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#0b0f19] flex items-center justify-center">
+        <div className="w-12 h-12 border-4 border-orange-500/20 border-t-orange-500 rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#0b0f19] p-4 relative overflow-hidden">
@@ -96,25 +119,17 @@ export default function LoginPage() {
         <h1 className="text-3xl font-bold text-white mb-2">Welcome Back</h1>
         <p className="text-slate-400 text-sm mb-6">Sign in to unlock personalized weather alerts.</p>
 
-        {/* Feature Highlights */}
-        <div className="mb-8 grid grid-cols-2 gap-2">
-          {[
-            { icon: "📉", label: "7-Day History" },
-            { icon: "🔬", label: "Research Lab" },
-            { icon: "📄", label: "AI Reports" },
-            { icon: "📧", label: "Email Alerts" }
-          ].map(f => (
-            <div key={f.label} className="flex items-center gap-2 p-2 rounded-lg bg-white/5 border border-white/5">
-              <span className="text-sm">{f.icon}</span>
-              <span className="text-[10px] font-bold text-slate-300 uppercase tracking-wider">{f.label}</span>
-            </div>
-          ))}
-        </div>
-
         {error && (
-          <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center gap-2">
+          <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
             <AlertCircle size={16} className="shrink-0" />
             <p>{error}</p>
+          </div>
+        )}
+
+        {success && (
+          <div className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
+            <CheckCircle2 size={16} className="shrink-0" />
+            <p>{success}</p>
           </div>
         )}
 
@@ -208,3 +223,4 @@ export default function LoginPage() {
     </div>
   );
 }
+

@@ -112,7 +112,7 @@ const templates = {
             </div>
             
             <div style="text-align: center; margin-top: 30px;">
-                <a href="${process.env.FRONTEND_URL || 'http://localhost:5173'}/dashboard" style="background: #ef4444; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-block;">Open Monitoring Dashboard</a>
+                <a href="${process.env.FRONTEND_URL || 'https://atmostracking.vercel.app'}/dashboard" style="background: #ef4444; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-block;">Open Monitoring Dashboard</a>
             </div>
 
             <hr style="border: 0; border-top: 1px solid #f1f5f9; margin: 30px 0;">
@@ -137,7 +137,7 @@ const templates = {
                 <li>Automated Reporting & Data Export</li>
             </ul>
             <div style="text-align: center; margin: 30px 0;">
-                <a href="${process.env.FRONTEND_URL || 'http://localhost:5173'}/dashboard" style="background: #1e40af; color: #ffffff; padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 600;">Explore Dashboard</a>
+                <a href="${process.env.FRONTEND_URL || 'https://atmostracking.vercel.app'}/dashboard" style="background: #1e40af; color: #ffffff; padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 600;">Explore Dashboard</a>
             </div>
             <p style="font-size: 13px; color: #94a3b8; text-align: center;">© 2026 AtmosTrack Intelligence Platform</p>
         </div>

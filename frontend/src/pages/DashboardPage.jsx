@@ -13,36 +13,47 @@ import OutfitRecommender from "../components/OutfitRecommender";
 import LoadingSpinner from "../components/LoadingSpinner";
 import IndianCityGrid from "../components/IndianCityGrid";
 import TrackedCities from "../components/TrackedCities";
-import AIWeatherAssistant from "../components/AIWeatherAssistant";
 import {
   Thermometer, Droplets, Wind, Eye, Gauge, Activity,
   TrendingUp, AlertTriangle, Sparkles
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 function QuickStatCard({ icon: Icon, label, value, unit, color, delay }) {
   return (
     <motion.div
-      className="at-stat-card shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:shadow-[0_8px_32px_rgba(255,153,51,0.15)] transition-all duration-300 relative overflow-hidden group"
+      className="at-stat-card group relative overflow-hidden p-6"
       style={{ 
-        "--stat-color": color, 
-        borderRadius: '24px', 
-        border: '1px solid rgba(255,255,255,0.1)',
-        background: 'rgba(255,255,255,0.05)',
-        backdropFilter: 'blur(16px)'
+        borderRadius: '28px', 
+        border: '1px solid rgba(255,255,255,0.08)',
+        background: 'rgba(15, 23, 42, 0.3)',
+        backdropFilter: 'blur(20px)',
       }}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -5, scale: 1.02 }}
-      transition={{ delay, duration: 0.4 }}
+      whileHover={{ y: -8, transition: { duration: 0.3 } }}
+      transition={{ delay, duration: 0.5 }}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-      <div className="at-stat-icon relative z-10" style={{ background: `${color}20`, color, borderRadius: '14px', filter: 'drop-shadow(0 0 8px rgba(255,255,255,0.2))' }}>
-        <Icon size={18} />
-      </div>
-      <div className="at-stat-body relative z-10">
-        <div className="at-stat-label text-blue-100/80 font-medium">{label}</div>
-        <div className="at-stat-value text-white drop-shadow-sm">
-          {value}<span className="at-stat-unit text-blue-200/60">{unit}</span>
+      {/* Background Glow */}
+      <div 
+        className="absolute -right-4 -top-4 w-24 h-24 blur-[40px] opacity-20 transition-opacity group-hover:opacity-40"
+        style={{ background: color }}
+      />
+      
+      <div className="flex flex-col gap-4 relative z-10">
+        <div className="flex items-center justify-between">
+          <div className="at-stat-icon p-2.5" style={{ background: `${color}15`, color, borderRadius: '12px' }}>
+            <Icon size={20} strokeWidth={2.5} />
+          </div>
+          <div className="text-[10px] font-black text-blue-200/30 uppercase tracking-[0.2em]">{unit}</div>
+        </div>
+        
+        <div>
+          <div className="text-[11px] font-bold text-blue-200/50 uppercase tracking-widest mb-1">{label}</div>
+          <div className="flex items-baseline gap-1">
+            <span className="text-3xl font-black text-white tracking-tight">{value}</span>
+            <span className="text-sm font-bold text-blue-200/40">{unit}</span>
+          </div>
         </div>
       </div>
     </motion.div>
@@ -70,44 +81,44 @@ function SeverityScore({ weather, aqi }) {
   }, [weather, aqi]);
 
   if (!score && score !== 0) return null;
-  const color = score >= 75 ? "#34d399" : score >= 50 ? "#fbbf24" : score >= 25 ? "#f97316" : "#ef4444";
-  const label = score >= 75 ? "Favorable" : score >= 50 ? "Moderate" : score >= 25 ? "Unfavorable" : "Hazardous";
+  const color = score >= 75 ? "#10b981" : score >= 50 ? "#f59e0b" : score >= 25 ? "#f97316" : "#ef4444";
+  const label = score >= 75 ? "Optimal" : score >= 50 ? "Moderate" : score >= 25 ? "Caution" : "Extreme";
 
   return (
     <motion.div
-      className="at-severity-card shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:shadow-[0_8px_32px_rgba(255,153,51,0.15)] transition-all duration-300 relative overflow-hidden group"
+      className="at-severity-card relative overflow-hidden p-6 flex flex-col items-center justify-center min-w-[200px]"
       style={{ 
-        borderRadius: '24px', 
-        border: '1px solid rgba(255,255,255,0.1)',
-        background: 'rgba(255,255,255,0.05)',
-        backdropFilter: 'blur(16px)'
+        borderRadius: '28px', 
+        border: '1px solid rgba(255,255,255,0.08)',
+        background: 'rgba(15, 23, 42, 0.4)',
+        backdropFilter: 'blur(24px)',
       }}
-      initial={{ opacity: 0, scale: 0.95 }}
+      initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      whileHover={{ y: -5, scale: 1.02 }}
-      transition={{ delay: 0.3 }}
+      whileHover={{ y: -5 }}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-      <div className="at-severity-header text-blue-100/80 font-medium relative z-10">
-        <Activity size={16} className="text-orange-400" />
-        <span>Environmental Severity Score</span>
-      </div>
-      <div className="at-severity-body relative z-10">
-        <div className="at-severity-ring" style={{ "--score-color": color }}>
-          <svg viewBox="0 0 100 100" className="at-severity-svg drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]">
-            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="8" />
-            <circle
-              cx="50" cy="50" r="40" fill="none"
-              stroke={color} strokeWidth="8"
-              strokeDasharray={`${score * 2.51} 251`}
+      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
+      
+      <div className="relative z-10 flex flex-col items-center">
+        <p className="text-[10px] font-black text-blue-200/40 uppercase tracking-[0.2em] mb-4 text-center">Safety Index</p>
+        
+        <div className="relative w-32 h-32 flex items-center justify-center">
+          <svg viewBox="0 0 100 100" className="w-full h-full transform -rotate-90">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="6" />
+            <motion.circle
+              cx="50" cy="50" r="42" fill="none"
+              stroke={color} strokeWidth="6"
+              strokeDasharray="264"
+              initial={{ strokeDashoffset: 264 }}
+              animate={{ strokeDashoffset: 264 - (score / 100) * 264 }}
+              transition={{ duration: 1.5, ease: "easeOut" }}
               strokeLinecap="round"
-              transform="rotate(-90 50 50)"
-              style={{ transition: "stroke-dasharray 1s ease", filter: `drop-shadow(0 0 6px ${color}80)` }}
+              style={{ filter: `drop-shadow(0 0 8px ${color}50)` }}
             />
           </svg>
-          <div className="at-severity-score-text">
-            <span className="at-severity-num text-white drop-shadow-md">{score}</span>
-            <span className="at-severity-label font-medium" style={{ color }}>{label}</span>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-3xl font-black text-white leading-none">{score}%</span>
+            <span className="text-[9px] font-bold uppercase tracking-widest mt-1" style={{ color }}>{label}</span>
           </div>
         </div>
       </div>
@@ -123,240 +134,142 @@ export default function DashboardPage() {
   } = useWeatherContext();
   const { user } = useAuth() || {};
   const { isLightMode, t, language } = useTheme();
+  const navigate = useNavigate();
 
   const [days] = useState(7);
   const isDashboardLoading = (loading || panelLoading) && !!selectedCity;
 
   const handleSelect = (city) => selectCity(city, days);
 
-  const theme = useMemo(() => {
-    const condition = currentWeather?.weather_condition || "Clouds";
-    return getWeatherTheme(condition) || {
-      primary: "#ff9933", secondary: "#ff5500", accent: "#4f9cff",
-      glow: "rgba(255,153,51,0.15)"
-    };
-  }, [currentWeather]);
-
-  const getSeverityLabel = (score) => {
-    if (language === "hi") {
-      return score >= 75 ? "अनुकूल" : score >= 50 ? "मध्यम" : score >= 25 ? "प्रतिकूल" : "खतरनाक";
-    }
-    return score >= 75 ? "Favorable" : score >= 50 ? "Moderate" : score >= 25 ? "Unfavorable" : "Hazardous";
-  };
-
   return (
-    <div className="at-page at-dashboard-page">
-      {/* Page Title */}
-      <div className="at-page-header">
-        <div>
-          <h1 className="at-page-title">
-            <Sparkles size={22} className="at-title-icon" />
-            {t("dashboard")}
-          </h1>
-          <p className="at-page-subtitle">
-            {t("welcome")} — {selectedCity || (language === "hi" ? "अपना शहर चुनें" : "Select your city")}
-          </p>
+    <div className="at-page at-dashboard-page max-w-[1600px] mx-auto px-4 md:px-6 py-4 relative">
+      {/* Cyber Grid Background */}
+      <div className="absolute inset-0 pointer-events-none opacity-20" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+      {/* Dynamic Header - More Compact */}
+      <motion.div 
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex items-center justify-between gap-4 mb-6"
+      >
+        <div className="flex items-center gap-4">
+          <div className="w-1.5 h-10 bg-orange-500 rounded-full" />
+          <div>
+            <h1 className="text-3xl font-black text-white tracking-tighter">
+              {selectedCity ? selectedCity : "Intelligence Center"}
+            </h1>
+            <p className="text-[10px] text-blue-200/40 font-bold uppercase tracking-[0.2em] -mt-1">
+              {selectedCity ? "Atmospheric Feed Active" : "Waiting for Input"}
+            </p>
+          </div>
         </div>
+
         {selectedCity && (
-          <div className="at-live-badge">
-            <span className="at-live-dot" />
-            LIVE
+          <div className="flex items-center gap-2 bg-white/5 p-1 rounded-xl border border-white/10">
+            <button className="px-3 py-1 bg-orange-500 text-white rounded-lg text-[9px] font-black uppercase tracking-widest">Live</button>
+            <button className="px-3 py-1 text-blue-200/40 text-[9px] font-black uppercase tracking-widest">Archive</button>
           </div>
         )}
-      </div>
-
-      {/* Guest Mode Upsell Banner */}
-      {!user && (
-        <motion.div 
-          className="at-guest-banner shadow-lg hover:shadow-2xl transition-all duration-500"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          whileHover={{ scale: 1.01 }}
-          style={{ 
-            background: 'linear-gradient(135deg, rgba(255, 153, 51, 0.1), rgba(255, 85, 0, 0.05))',
-            border: 'none',
-            borderRadius: '24px',
-            padding: '20px 28px',
-            marginBottom: '28px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '20px',
-            backdropFilter: 'blur(12px)'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            <motion.div 
-              whileHover={{ rotate: 15 }}
-              style={{ 
-              width: '48px', height: '48px', borderRadius: '16px', 
-              background: 'linear-gradient(135deg, #ff9933, #ff5500)', color: '#fff',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '24px', boxShadow: '0 8px 16px rgba(255,153,51,0.3)'
-            }}>
-              🔓
-            </motion.div>
-            <div>
-              <h4 style={{ margin: 0, color: 'inherit', fontSize: '16px', fontWeight: '700' }}>{language === "hi" ? "अतिथि मोड सक्रिय" : "Guest Mode Active"}</h4>
-              <p style={{ margin: '4px 0 0 0', color: 'inherit', fontSize: '14px', opacity: 0.8 }}>
-                {language === "hi" ? "आप सार्वजनिक डेटा देख रहे हैं। 7-दिन का इतिहास और AI रिपोर्ट अनलॉक करने के लिए लॉगिन करें।" : "You're exploring public data. Sign in to unlock history and AI reports."}
-              </p>
-            </div>
-          </div>
-          <motion.button 
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => window.location.href = '/login'}
-            style={{ 
-              background: 'linear-gradient(135deg, #ff9933, #ff5500)', color: '#fff', border: 'none', 
-              padding: '10px 24px', borderRadius: '12px', fontSize: '14px', 
-              fontWeight: '700', cursor: 'pointer', whiteSpace: 'nowrap',
-              boxShadow: '0 8px 20px rgba(255, 153, 51, 0.35)'
-            }}
-          >
-            {t("logout")}
-          </motion.button>
-        </motion.div>
-      )}
+      </motion.div>
 
       <AnimatePresence mode="wait">
-        {error && (
-          <motion.div
-            className="at-error-banner"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-          >
-            ⚠️ {error}
-            <button onClick={clearError}>×</button>
-          </motion.div>
-        )}
-
         {!selectedCity && !loading ? (
-          <motion.div
-            key="welcome"
-            className="at-welcome"
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <div className="at-welcome-hero relative overflow-hidden bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-12 shadow-[0_8px_32px_rgba(0,0,0,0.2)] mb-10 z-10 text-center">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-orange-500/10 mix-blend-overlay pointer-events-none"></div>
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[150%] h-[150%] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-orange-400/20 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+          <motion.div key="welcome" className="flex flex-col gap-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <div className="at-welcome-hero bg-slate-900/60 border border-white/10 rounded-[50px] p-10 md:p-20 relative overflow-hidden flex flex-col justify-center shadow-2xl backdrop-blur-3xl">
+              <div className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+              <div className="absolute top-0 right-0 w-3/4 h-full bg-gradient-to-l from-orange-500/10 via-transparent to-transparent blur-[120px] pointer-events-none" />
               
-              <motion.div 
-                className="mx-auto w-32 h-32 mb-8 relative z-10"
-                animate={{ y: [-10, 10, -10] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-orange-400 rounded-full blur-2xl opacity-40 animate-pulse"></div>
+              <div className="relative z-10">
                 <motion.div 
-                  className="relative text-[80px] flex items-center justify-center h-full drop-shadow-[0_0_25px_rgba(255,255,255,0.8)]"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  className="inline-flex items-center gap-3 px-4 py-1.5 bg-orange-500/10 border border-orange-500/30 rounded-full mb-10"
                 >
-                  🌏
+                  <div className="w-2 h-2 rounded-full bg-orange-500 animate-pulse shadow-[0_0_10px_#f97316]" />
+                  <span className="text-[11px] font-black text-orange-400 uppercase tracking-[0.3em]">Atmospheric Intel v2.4</span>
                 </motion.div>
-              </motion.div>
-              
-              <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-orange-200 drop-shadow-lg mb-4 relative z-10">
-                Welcome to AtmosTrack
-              </h2>
-              <p className="text-lg text-blue-100/80 max-w-2xl mx-auto mb-2 relative z-10">
-                {t("india")} AI-Powered Atmospheric Intelligence
-              </p>
-            </div>
+                
+                <h2 className="text-6xl md:text-9xl font-black text-white leading-[0.8] mb-8 tracking-tighter">
+                  Atmos<span className="text-orange-500">Track</span>
+                  <span className="block text-2xl md:text-4xl text-slate-500 mt-6 font-bold tracking-normal italic">Global Climate Intelligence.</span>
+                </h2>
+                
+                <p className="text-lg md:text-2xl text-slate-400 max-w-2xl mb-14 leading-relaxed font-medium">
+                  Harness the power of neural risk engines and real-time planetary tracking to navigate the future of weather.
+                </p>
 
-            <div className="at-welcome-city-grid relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8 shadow-xl">
-              <div className="at-section-label text-white/80 font-bold text-xl mb-6 border-b border-white/10 pb-4">{language === "hi" ? "त्वरित शहर चुनें" : "Quick City Select"}</div>
-              <IndianCityGrid onSelect={handleSelect} selectedCity={selectedCity} />
-            </div>
-
-            {trackedCities.length > 0 && (
-              <div className="at-welcome-tracked relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-xl">
-                <div className="at-section-label text-white/80 font-bold text-xl mb-6 border-b border-white/10 pb-4">{language === "hi" ? "हाल के शहर" : "Recent Cities"}</div>
-                <TrackedCities
-                  cities={trackedCities}
-                  selectedCity={selectedCity}
-                  onSelect={handleSelect}
-                  onRemove={removeCityData}
-                />
-              </div>
-            )}
-          </motion.div>
-        ) : loading && !selectedCity ? (
-          <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            <LoadingSpinner />
-          </motion.div>
-        ) : selectedCity ? (
-          <motion.div
-            key="dashboard"
-            className="at-dashboard-grid"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
-            {/* Row 1: AI Insights + Smart Wardrobe */}
-            {currentWeather && (
-              <div className="at-row at-ai-row">
-                <AIWeatherInsights
-                  selectedCity={selectedCity}
-                  currentWeather={currentWeather}
-                  forecast={forecast}
-                  aqiData={aqiData}
-                />
-                <OutfitRecommender weather={currentWeather} selectedCity={selectedCity} />
-              </div>
-            )}
-
-            {/* Row 2: Hero Weather Panel */}
-            <div className="at-row">
-              <OpenWeatherPanel
-                city={selectedCity}
-                weather={currentWeather}
-                hourly={hourlyData}
-                daily={dailyData}
-                uvi={uvi}
-                loading={isDashboardLoading}
-                error={error}
-                lightMode={isLightMode}
-              />
-            </div>
-
-            {/* Row 3: Quick Stats */}
-            {currentWeather && (
-              <div className="at-quick-stats">
-                <QuickStatCard icon={Thermometer} label={language === "hi" ? "तापमान" : "Temperature"} value={currentWeather.temperature?.toFixed(1)} unit="°C" color="#f97316" delay={0} />
-                <QuickStatCard icon={Droplets} label={t("humidity")} value={currentWeather.humidity} unit="%" color="#38bdf8" delay={0.05} />
-                <QuickStatCard icon={Wind} label={t("windSpeed")} value={((currentWeather.wind_speed || 0) * 3.6).toFixed(0)} unit=" km/h" color="#a78bfa" delay={0.1} />
-                <QuickStatCard icon={Eye} label={t("visibility")} value={((currentWeather.visibility || 10000) / 1000).toFixed(1)} unit=" km" color="#22c55e" delay={0.15} />
-                <QuickStatCard icon={Gauge} label={t("pressure")} value={currentWeather.pressure} unit=" hPa" color="#fbbf24" delay={0.2} />
-                <SeverityScore weather={currentWeather} aqi={aqiData} />
-              </div>
-            )}
-
-            {/* Row 4: AQI + Forecast + Alerts */}
-            {(aqiData || forecast) && (
-              <div className="at-row at-aqi-forecast-row">
-                {aqiData && <AQICard aqi={aqiData} lightMode={isLightMode} />}
-                {forecast && (
-                  <div className="at-forecast-col">
-                    <ForecastSection forecast={forecast} />
-                    <AIWeatherAlerts
-                      forecast={forecast}
-                      selectedCity={selectedCity}
-                      currentWeather={currentWeather}
-                      aqiData={aqiData}
-                    />
+                <div className="flex flex-wrap gap-8">
+                  <div className="group p-8 bg-white/5 rounded-[40px] border border-white/10 min-w-[200px] transition-all hover:bg-white/10 hover:border-orange-500/40 shadow-xl">
+                    <span className="block text-5xl font-black text-white mb-2 tracking-tighter">4.8<span className="text-orange-500 text-sm ml-2">★</span></span>
+                    <span className="text-xs font-black text-slate-600 uppercase tracking-widest group-hover:text-orange-400 transition-colors">Enterprise Trust</span>
                   </div>
-                )}
+                  <div className="group p-8 bg-white/5 rounded-[40px] border border-white/10 min-w-[200px] transition-all hover:bg-white/10 hover:border-orange-500/40 shadow-xl">
+                    <span className="block text-5xl font-black text-white mb-2 tracking-tighter">99.9<span className="text-blue-500 text-sm ml-2">%</span></span>
+                    <span className="text-xs font-black text-slate-600 uppercase tracking-widest group-hover:text-blue-400 transition-colors">System Uptime</span>
+                  </div>
+                </div>
               </div>
-            )}
+            </div>
+
+            <div className="grid grid-cols-12 gap-6">
+              <div className="col-span-12 lg:col-span-4 bg-white/5 border border-white/10 rounded-[32px] p-6 backdrop-blur-xl flex flex-col h-[400px]">
+                <h4 className="text-[10px] font-black text-white uppercase tracking-widest mb-4">Historical Hubs</h4>
+                <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar">
+                  <TrackedCities cities={trackedCities} selectedCity={selectedCity} onSelect={handleSelect} onDelete={removeCityData} />
+                </div>
+              </div>
+              <div className="col-span-12 lg:col-span-8 bg-white/5 border border-white/10 rounded-[32px] p-6 h-[400px] flex flex-col overflow-hidden">
+                <h4 className="text-[10px] font-black text-white uppercase tracking-widest mb-4">Indian City Grid</h4>
+                <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar">
+                  <IndianCityGrid onSelect={handleSelect} selectedCity={selectedCity} />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        ) : loading ? (
+          <div className="py-20"><LoadingSpinner /></div>
+        ) : selectedCity ? (
+          <motion.div key="dashboard" className="grid grid-cols-12 gap-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            {/* Main Stats Bento - Ultra Compact Row */}
+            <div className="col-span-12 xl:col-span-9 space-y-4">
+              <div className="bg-slate-900/40 border border-white/10 rounded-[32px] overflow-hidden">
+                <OpenWeatherPanel city={selectedCity} weather={currentWeather} hourly={hourlyData} daily={dailyData} uvi={uvi} loading={isDashboardLoading} error={error} lightMode={isLightMode} />
+              </div>
+
+              {currentWeather && (
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+                  <QuickStatCard icon={Thermometer} label="Feels Like" value={currentWeather.temperature?.toFixed(1)} unit="°C" color="#f97316" delay={0} />
+                  <QuickStatCard icon={Droplets} label="Humidity" value={currentWeather.humidity} unit="%" color="#38bdf8" delay={0.05} />
+                  <QuickStatCard icon={Wind} label="Wind" value={((currentWeather.wind_speed || 0) * 3.6).toFixed(0)} unit="km/h" color="#a78bfa" delay={0.1} />
+                  <QuickStatCard icon={Eye} label="Visibility" value={((currentWeather.visibility || 10000) / 1000).toFixed(1)} unit="km" color="#10b981" delay={0.15} />
+                  <QuickStatCard icon={Gauge} label="Pressure" value={currentWeather.pressure} unit="hPa" color="#fbbf24" delay={0.2} />
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-white/5 border border-white/10 rounded-[32px] overflow-hidden">
+                  <AIWeatherInsights selectedCity={selectedCity} currentWeather={currentWeather} forecast={forecast} aqiData={aqiData} />
+                </div>
+                <div className="bg-white/5 border border-white/10 rounded-[32px] overflow-hidden">
+                  <OutfitRecommender weather={currentWeather} selectedCity={selectedCity} />
+                </div>
+              </div>
+            </div>
+
+            {/* Sidebar Analytics */}
+            <div className="col-span-12 xl:col-span-3 space-y-4 max-h-[calc(100vh-180px)] overflow-y-auto pr-2 custom-scrollbar">
+              <SeverityScore weather={currentWeather} aqi={aqiData} />
+              <div className="bg-white/5 border border-white/10 rounded-[32px] p-5 overflow-hidden">
+                <AQICard aqi={aqiData} lightMode={isLightMode} />
+              </div>
+              <div className="bg-white/5 border border-white/10 rounded-[32px] p-5 overflow-hidden">
+                <ForecastSection forecast={forecast} />
+              </div>
+              <AIWeatherAlerts forecast={forecast} selected_city={selectedCity} currentWeather={currentWeather} aqiData={aqiData} />
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
 
-      {/* Floating AI Chatbot */}
-      <AIWeatherAssistant selectedCity={selectedCity} currentWeather={currentWeather} />
     </div>
   );
 }

@@ -302,28 +302,63 @@ export default function AlertsPage() {
           gap: '12px', 
           background: isLightMode ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
           padding: '12px 20px', 
-          borderRadius: '12px', 
-          border: `1px solid ${isLightMode ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255,255,255,0.08)'}` 
+          borderRadius: '16px', 
+          border: `1px solid ${isLightMode ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255,255,255,0.08)'}`,
+          boxShadow: '0 4px 12px rgba(0,0,0,0.05)'
         }}>
-          <Clock size={16} style={{ color: '#ff9933' }} />
-          <span style={{ fontSize: '14px', color: isLightMode ? '#475569' : '#e2e8f0' }}>Preferred Alert Time:</span>
-          <select 
-            value={preferredTime} 
-            onChange={(e) => setPreferredTime(e.target.value)}
-            style={{ 
-              background: isLightMode ? '#ffffff' : 'rgba(0,0,0,0.3)', 
-              border: `1px solid ${isLightMode ? 'rgba(15, 23, 42, 0.1)' : 'rgba(255,255,255,0.1)'}`, 
-              color: isLightMode ? '#0f172a' : 'white', 
-              padding: '6px 12px', 
-              borderRadius: '6px', 
-              outline: 'none' 
-            }}
-          >
-            {Array.from({length: 24}).map((_, i) => {
-              const hour = i.toString().padStart(2, '0') + ":00";
-              return <option key={hour} value={hour}>{hour}</option>
-            })}
-          </select>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <Clock size={18} style={{ color: '#ff9933' }} />
+            <span style={{ fontSize: '14px', fontWeight: '700', color: isLightMode ? '#0f172a' : '#e2e8f0' }}>Daily Intelligence Briefing:</span>
+          </div>
+          
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <select 
+              value={preferredTime} 
+              onChange={(e) => setPreferredTime(e.target.value)}
+              style={{ 
+                background: isLightMode ? '#ffffff' : '#0f172a', 
+                border: `1px solid ${isLightMode ? 'rgba(15, 23, 42, 0.1)' : 'rgba(255,255,255,0.1)'}`, 
+                color: isLightMode ? '#0f172a' : 'white', 
+                padding: '8px 16px', 
+                borderRadius: '10px', 
+                outline: 'none',
+                fontWeight: '600',
+                fontSize: '14px',
+                cursor: 'pointer'
+              }}
+            >
+              {Array.from({length: 24}).map((_, i) => {
+                const hour = i.toString().padStart(2, '0') + ":00";
+                return <option key={hour} value={hour}>{hour}</option>
+              })}
+            </select>
+
+            <button 
+              onClick={async () => {
+                await savePreferences();
+                addToast(`Intelligence briefing scheduled for ${preferredTime} daily.`, "success");
+              }}
+              style={{
+                background: 'linear-gradient(135deg, #ff9933, #ff5500)',
+                color: 'white',
+                border: 'none',
+                padding: '8px 16px',
+                borderRadius: '10px',
+                fontSize: '12px',
+                fontWeight: '800',
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                boxShadow: '0 4px 12px rgba(255, 85, 0, 0.2)'
+              }}
+            >
+              <Save size={14} />
+              Save Schedule
+            </button>
+          </div>
         </div>
 
         <div style={{ display: 'flex', gap: '16px' }}>
@@ -364,30 +399,58 @@ export default function AlertsPage() {
               addToast("Preparing atmospheric intelligence report...", "info");
               
               try {
-                  const location = selectedCity || "your monitored region";
-                  const temp = currentWeather?.temperature ? `${currentWeather.temperature.toFixed(1)}°C` : "Analyzing...";
-                  const cond = currentWeather?.weather_condition || "Analyzing...";
-                  const aqiCategory = aqiData?.aqi ? (AQI_CATEGORIES[aqiData.aqi] || "Unknown") : "Monitoring...";
-                  const aqiVal = aqiData?.aqi ? `Level ${aqiData.aqi} (${aqiCategory})` : "Monitoring...";
+                  // Identify target city for report
+                  const targetCity = selectedCity || (monitoredCities.length > 0 ? monitoredCities[0] : "Delhi");
+                  
+                  // Fetch fresh data if needed (if currently showing placeholders)
+                  let reportTemp = "Analyzing...";
+                  let reportCond = "Analyzing...";
+                  let reportAQI = "Monitoring...";
+                  let reportAQICategory = "Analyzing...";
+
+                  // Check if current context matches target city and has data
+                  if (selectedCity?.toLowerCase() === targetCity.toLowerCase() && currentWeather) {
+                    reportTemp = `${currentWeather.temperature.toFixed(1)}°C`;
+                    reportCond = currentWeather.weather_condition || "Active";
+                    if (aqiData) {
+                      reportAQI = `Level ${aqiData.aqi}`;
+                      reportAQICategory = AQI_CATEGORIES[aqiData.aqi] || "Unknown";
+                    }
+                  } else {
+                    // Quick one-off fetch for the report
+                    const api = await import("../services/api");
+                    const weatherRes = await api.fetchWeather(targetCity);
+                    if (weatherRes && weatherRes.data) {
+                      const wData = weatherRes.data;
+                      reportTemp = `${wData.temp.toFixed(1)}°C`;
+                      reportCond = wData.condition || "Stable";
+                      
+                      const aqiRes = await api.fetchAQI(wData.lat, wData.lon);
+                      if (aqiRes && aqiRes.data && aqiRes.data.aqi) {
+                        reportAQI = `Level ${aqiRes.data.aqi}`;
+                        reportAQICategory = AQI_CATEGORIES[aqiRes.data.aqi] || "Normal";
+                      }
+                    }
+                  }
 
                   const richDescription = `
-📍 LOCATION: ${location.toUpperCase()}
+📍 LOCATION: ${targetCity.toUpperCase()}
 🕒 STATUS: ACTIVE ATMOSPHERIC THREAT
 
 CURRENT ENVIRONMENTAL METRICS:
-• Temperature: ${temp}
-• Weather Condition: ${cond}
-• Air Quality Index: ${aqiVal}
+• Temperature: ${reportTemp}
+• Weather Condition: ${reportCond}
+• Air Quality Index: ${reportAQI} (${reportAQICategory})
 
 ASSESSMENT:
-Our predictive models have identified significant atmospheric instability in your region. This priority notification has been triggered to ensure immediate situational awareness.
+Our predictive models have identified significant atmospheric instability in ${targetCity}. This priority notification has been triggered to ensure immediate situational awareness.
 
 RECOMMENDED SAFETY ACTIONS:
 1. AIR QUALITY: Stay indoors if AQI levels are 'Poor' or 'Very Poor'.
 2. MONITORING: Review real-time satellite imagery on your dashboard.
 3. PREPARATION: Secure outdoor equipment if high wind speeds are expected.
 
-Live Intelligence Report: ${window.location.origin}/dashboard
+Live Intelligence Report: https://atmostracking.vercel.app/dashboard
                   `.trim();
 
                   const res = await fetch("http://localhost:8000/api/alerts/send-instant", {

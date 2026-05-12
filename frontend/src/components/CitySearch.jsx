@@ -3,7 +3,7 @@ import { fetchSuggestionsOpenWeather as fetchSuggestions } from "../services/api
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Mic, MicOff } from "lucide-react";
 
-export default function CitySearch({ onSearch, loading }) {
+export default function CitySearch({ onSearch, loading, isVoiceActive }) {
   const [value, setValue] = useState("");
   const [suggestions, setSuggestions] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
@@ -19,16 +19,52 @@ export default function CitySearch({ onSearch, loading }) {
       alert("Voice Search not supported in this browser.");
       return;
     }
+
+    // Stop other instances if possible (e.g. if we have a global one)
+    if (window.recognition && typeof window.recognition.stop === 'function') {
+      try { window.recognition.stop(); } catch(e) {}
+    }
+
     const recognition = new SpeechRecognition();
     recognition.lang = "en-IN";
-    recognition.onstart = () => setIsListening(true);
-    recognition.onend = () => setIsListening(false);
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      setValue(transcript);
-      onSearch(transcript);
+    recognition.interimResults = true;
+    
+    recognition.onstart = () => {
+      setIsListening(true);
     };
-    recognition.start();
+
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+
+    recognition.onerror = (event) => {
+      console.error("City Search Voice Error:", event.error);
+      setIsListening(false);
+      if (event.error === 'not-allowed') {
+        alert("Please allow microphone access for voice search.");
+      }
+    };
+
+    recognition.onresult = (event) => {
+      const transcript = Array.from(event.results)
+        .map(result => result[0])
+        .map(result => result.transcript)
+        .join('');
+      
+      setValue(transcript);
+      
+      if (event.results[0].isFinal) {
+        onSearch(transcript);
+        recognition.stop();
+      }
+    };
+
+    try {
+      recognition.start();
+    } catch (e) {
+      console.error("Failed to start city voice search:", e);
+      setIsListening(false);
+    }
   };
 
   // 🔍 Debounced fetch
@@ -142,14 +178,48 @@ export default function CitySearch({ onSearch, loading }) {
               value.trim().length >= 2 && setShowDropdown(true)
             }
           />
-          <button
-            type="button"
-            className={`voice-search-btn ${isListening ? "listening" : ""}`}
-            onClick={startVoiceSearch}
-            title="Search by voice"
-          >
-            {isListening ? <MicOff size={18} /> : <Mic size={18} />}
-          </button>
+          {true && (
+            <div className="relative flex items-center">
+              <button
+                type="button"
+                className={`voice-search-btn ${isListening ? "listening" : ""}`}
+                onClick={startVoiceSearch}
+                title="Search by voice"
+              >
+                {isListening ? <MicOff size={18} /> : <Mic size={18} />}
+              </button>
+              
+              <AnimatePresence>
+                {isListening && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    className="fixed top-0 left-0 right-0 z-[2000] flex justify-center pointer-events-none"
+                  >
+                    <div className="relative w-full max-w-2xl h-12 flex items-center justify-center gap-1 px-10">
+                      <div className="absolute inset-0 bg-gradient-to-b from-blue-500/20 via-blue-500/5 to-transparent blur-xl" />
+                      {[...Array(30)].map((_, i) => (
+                        <motion.div
+                          key={i}
+                          animate={{ 
+                            height: [4, Math.random() * 24 + 8, 4],
+                            opacity: [0.3, 1, 0.3],
+                          }}
+                          transition={{ 
+                            duration: 0.5 + Math.random() * 0.3, 
+                            repeat: Infinity, 
+                            delay: i * 0.05 
+                          }}
+                          className="w-1 bg-blue-400 rounded-full shadow-[0_0_10px_rgba(56,189,248,0.5)]"
+                        />
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
         </div>
 
         <button

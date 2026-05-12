@@ -112,9 +112,15 @@ export function buildDemoHistoricalData(city = "Delhi", days = 14) {
     // 2 snapshots per day
     for (let t = 0; t < 2; t++) {
       const dayShift = Math.sin((d / days) * Math.PI * 1.5) * 4;
-      const hourShift = t === 0 ? -2 : 2;
-      const noise = ((hash + d * 13 + t * 7) % 30 - 15) / 10;
-      const temp = parseFloat((baseTemp + dayShift + hourShift + noise).toFixed(1));
+      // Use current hour for more accurate simulation if it's "today"
+      const currentHour = new Date().getHours();
+      const isToday = d === 0;
+      
+      // If it's today and afternoon (12-17h), make it significantly hotter
+      const effectiveHourShift = (isToday && currentHour >= 12 && currentHour <= 17 && t === 1) ? 8 : (t === 0 ? -1 : 5);
+      
+      const noise = ((hash + d * 13 + t * 7) % 40 - 20) / 10;
+      const temp = parseFloat((baseTemp + dayShift + effectiveHourShift + noise).toFixed(1));
       const condIdx = (hash + d * 3) % conditions.length;
       const date = subDays(new Date(), d);
       date.setHours(t === 0 ? 10 : 16, 0, 0, 0);
