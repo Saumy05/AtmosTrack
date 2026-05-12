@@ -33,7 +33,7 @@ const calculateAtmosphericScores = (weatherData, aqiData) => {
     const temp = weatherData.main.temp;
     const humidity = weatherData.main.humidity;
     const windSpeed = weatherData.wind.speed;
-    const aqi = aqiData ? aqiData.list[0].main.aqi : 1; // 1-5
+    const aqi = aqiData ? (aqiData.aqi || (aqiData.list && aqiData.list[0]?.main?.aqi) || 1) : 1; // 1-5
     
     // Heatwave Probability (0-100%)
     let heatwaveProb = 0;

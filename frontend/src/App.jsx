@@ -76,6 +76,7 @@ function AppContent() {
               {/* Public Core Features (Freemium) */}
               <Route path="/dashboard" element={<SafePage><DashboardPage /></SafePage>} />
               <Route path="/predictions" element={<SafePage><PredictionsPage /></SafePage>} />
+              <Route path="/prediction" element={<Navigate to="/predictions" replace />} />
               <Route path="/comparison" element={<SafePage><ComparisonPage /></SafePage>} />
               <Route path="/maps" element={<SafePage><MapsPage /></SafePage>} />
               <Route path="/alerts" element={<SafePage><AlertsPage /></SafePage>} />

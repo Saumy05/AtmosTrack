@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard, TrendingUp, FlaskConical, GitCompare,
@@ -35,6 +35,7 @@ export default function AppLayout({ children }) {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [isVoiceEnabled, setVoiceEnabled] = useState(true);
   const location = useLocation();
+  const navigate = useNavigate();
   const { user, logout } = useAuth() || {};
   const { searchCity, loading, panelLoading, selectedCity, currentWeather } = useWeatherContext();
   const season = getIndianSeason(new Date().getMonth());

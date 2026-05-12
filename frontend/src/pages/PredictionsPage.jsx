@@ -144,22 +144,22 @@ export default function PredictionsPage() {
         <div>
           <h1 className="at-page-title">
             <TrendingUp size={22} className="at-title-icon" />
-            Predictive Analytics
+            Atmospheric Analytics
           </h1>
           <p className="at-page-subtitle">
-            Machine learning atmospheric risk engine · Real-time multi-hazard prediction
+            Atmospheric risk modeling engine · Real-time multi-hazard analysis
           </p>
         </div>
         <div className="at-page-header-badge">
-          <Brain size={14} /> ML Engine v2.0
+          <Brain size={14} /> Analytics v2.0
         </div>
       </div>
 
       {!selectedCity && !loading ? (
         <div className="at-empty-state">
           <TrendingUp size={48} className="at-empty-icon" />
-          <h3>Select a City to Activate Prediction Engine</h3>
-          <p>The ML risk assessment engine requires real-time atmospheric data from a selected city.</p>
+          <h3>Select a City to Activate Analysis Engine</h3>
+          <p>The risk assessment engine requires real-time atmospheric data from a selected city.</p>
         </div>
       ) : (
         <div className="at-predictions-grid">
@@ -180,7 +180,7 @@ export default function PredictionsPage() {
             <div className="at-prediction-chart-wrap">
               <div className="at-section-header">
                 <BarChart3 size={16} />
-                <span>AI Temperature Forecast Model</span>
+                <span>Statistical Temperature Forecast</span>
               </div>
               <PredictionChart
                 city={selectedCity}
@@ -192,17 +192,17 @@ export default function PredictionsPage() {
             </div>
           )}
 
-          {/* ML Engine Documentation */}
+          {/* Analytics Engine Documentation */}
           <div className="at-ml-engine-section">
             <div className="at-section-header">
               <Brain size={16} />
-              <span>Machine Learning Prediction Engine</span>
+              <span>Predictive Modeling Engine</span>
               <span className="at-section-badge">5 Active Models</span>
             </div>
             <div className="at-info-banner">
               <Info size={14} />
               <span>
-                All predictions use <strong>rule-based ML simulation</strong> with calibrated confidence intervals.
+                All analytics use <strong>rule-based modeling</strong> with calibrated confidence intervals.
                 Models are designed for academic demonstration with real atmospheric data from OpenWeatherMap API.
               </span>
             </div>
